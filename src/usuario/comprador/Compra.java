@@ -54,7 +54,6 @@ public class Compra extends Transaccion {
 	    for (Tiquete t : emitidos) {
 	    		comprador.agregarTiquete(t);
 	    	}
-
 	    // TODO finanzas: postear venta aquí sin tocar compra (hook futuro)
 	    return tx;
 	}

@@ -74,7 +74,7 @@ public class Comprador extends Usuario {
             int cantidad,
             double cuotaEmisionFija,
             String medioPago) throws Exception {
-	return Compra.realizarBasica(this, admin, evento, loc, cantidad, cuotaEmisionFija, medioPago);
+		return Compra.realizarBasica(this, admin, evento, loc, cantidad, cuotaEmisionFija, medioPago);
 	}
 	
 	public Compra comprarNumerada(Administrador admin,
@@ -83,7 +83,7 @@ public class Comprador extends Usuario {
 	              List<String> asientos,
 	              double cuotaEmisionFija,
 	              String medioPago) throws Exception {
-	return Compra.realizarNumerada(this, admin, evento, loc, asientos, cuotaEmisionFija, medioPago);
+		return Compra.realizarNumerada(this, admin, evento, loc, asientos, cuotaEmisionFija, medioPago);
 	}
 	
 	public Compra comprarPalco(Administrador admin,
@@ -93,7 +93,7 @@ public class Comprador extends Usuario {
 	           double precioPaquete,
 	           double cuotaEmisionFija,
 	           String medioPago) throws Exception {
-	return Compra.realizarPalco(this, admin, evento, loc, idPalco, precioPaquete, cuotaEmisionFija, medioPago);
+		return Compra.realizarPalco(this, admin, evento, loc, idPalco, precioPaquete, cuotaEmisionFija, medioPago);
 	}
 	
 	public List<Compra> comprarPaseTemporada(Administrador admin,
@@ -103,7 +103,7 @@ public class Comprador extends Usuario {
 	                   double precioPaquete,
 	                   double cuotaEmisionFija,
 	                   String medioPago) throws Exception {
-	return Compra.realizarPaseTemporada(this, admin, eventos, cantidadesPorEvento, precioPaquete, cuotaEmisionFija, medioPago);
+		return Compra.realizarPaseTemporada(this, admin, eventos, cantidadesPorEvento, precioPaquete, cuotaEmisionFija, medioPago);
 	}
 	
 	//---------- TRANSFERENCIAS ----------
@@ -113,7 +113,7 @@ public class Comprador extends Usuario {
 	                            String loginReceptor,
 	                            List<Comprador> usuarios,
 	                            List<Tiquete> inventario) {
-	return Transferencia.realizarIndividual(idTiquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
+		return Transferencia.realizarIndividual(idTiquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
 	}
 	
 	/** Transferir TODO un paquete (p. ej. palco) por id del paquete. */
@@ -122,27 +122,27 @@ public class Comprador extends Usuario {
 	                                    String loginReceptor,
 	                                    List<Comprador> usuarios,
 	                                    List<Tiquete> inventario) {
-	return Transferencia.realizarPaqueteCompleto(idPaquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
+		return Transferencia.realizarPaqueteCompleto(idPaquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
 	}
 	
 	/** Variante directa si ya tienes el receptor y el tiquete cargados. */
 	public Transferencia transferirTiqueteA(Comprador receptor,
 	                        String miPassword,
 	                        Tiquete t) {
-	return Transferencia.realizarIndividual(this, miPassword, receptor, t);
+		return Transferencia.realizarIndividual(this, miPassword, receptor, t);
 	}
 	
 	//---------- REEMBOLSOS ----------
 	/** Pedir reembolso con el objeto Tiquete ya cargado. */
 	public Reembolso solicitarReembolso(Tiquete t, String motivo) {
-	return Reembolso.solicitar(t, this, motivo);
+		return Reembolso.solicitar(t, this, motivo);
 	}
 	
 	/** Pedir reembolso buscando el tiquete por id en un inventario simple. */
 	public Reembolso solicitarReembolsoPorId(String idTiquete,
 	                         String motivo,
 	                         List<Tiquete> inventario) {
-	return Reembolso.solicitar(idTiquete, this, motivo, inventario);
+		return Reembolso.solicitar(idTiquete, this, motivo, inventario);
 	}
 		
 }

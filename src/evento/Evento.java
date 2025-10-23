@@ -213,6 +213,11 @@ public class Evento {
 		return comprasRealizadas;
 	}
 	
+	public void registrarCompra(Transaccion tx) {              
+	    if (tx != null) {
+	    		comprasRealizadas.add(tx);
+	    }
+	}
 	
 
 }

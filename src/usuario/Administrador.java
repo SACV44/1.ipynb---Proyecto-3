@@ -9,6 +9,7 @@ import usuario.comprador.Transaccion;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 //import finanzas.EstadosFinanciero;
@@ -22,7 +23,7 @@ public class Administrador extends Usuario{
 	private Map<String, Double> sobrecargosPorTipo;
 	private String adminId;
 	
-	private List<Transaccion> transaccionesRealizadas;
+	private static List<Transaccion> transaccionesRealizadas = new ArrayList<>();
 	
 	private static List<String> adminIds = new ArrayList<String>();
 	
@@ -42,7 +43,6 @@ public class Administrador extends Usuario{
         sobrecargosPorTipo.put("religioso", 0.1);
 		
 		this.adminId = generarAdminId();
-		this.transaccionesRealizadas = new ArrayList<>();
 	}
 
 	
@@ -147,7 +147,7 @@ public class Administrador extends Usuario{
 		return sobrecargosPorTipo;
 	}
 
-	public List<Transaccion> getTransaccionesRealizadas() {
+	public List<? extends Transaccion> getTransaccionesRealizadas() {
 		return transaccionesRealizadas;
 	}
 
@@ -158,6 +158,12 @@ public class Administrador extends Usuario{
 	public Reembolso aprobarReembolsoComoAdmin(Reembolso solicitud,
             double cuotaEmisionFija) throws Exception {
 		return Reembolso.resolver(solicitud, this, true, cuotaEmisionFija);
+	}
+	
+	public static void registrarTransaccion(Transaccion tx) { // NUEVO
+	    if (tx != null) {
+	    	transaccionesRealizadas.add(tx);
+	    }
 	}
 	
 }

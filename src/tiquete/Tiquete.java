@@ -54,11 +54,11 @@ public abstract class Tiquete {
 		this.propietarioActual = c; 
 	}
 	
-	protected void marcarAnulado() { 
+	public void marcarAnulado() { 
 		this.estado = EstadoTiquete.ANULADO; 
 	}   
 	
-	protected void marcarTransferido() { 
+	public void marcarTransferido() { 
 		this.estado = EstadoTiquete.TRANSFERIDO; 
 	} 
 	

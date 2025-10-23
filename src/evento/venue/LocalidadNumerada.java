@@ -1,12 +1,12 @@
 package evento.venue;
 
 import java.util.ArrayList;
+
 import java.util.List;
 
 import evento.Evento;
 import tiquete.Tiquete;
 import tiquete.TiqueteNumerado;
-import tiquete.TiqueteSimple;
 
 public class LocalidadNumerada extends Localidad {
 	

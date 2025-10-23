@@ -23,14 +23,12 @@ public class Administrador extends Usuario{
 	private String adminId;
 	
 	private List<Transaccion> transaccionesRealizadas;
-	private List<Venue> venuesPorAprobar;
 	
 	private static List<String> adminIds = new ArrayList<String>();
 	
 	public Administrador(String nombre, String apellidos, LocalDate fechaNacimiento, String login, String password,
 			String correo, double cargoServicio, int maxTiquetesTransaccion, double costoEmisionFijo,
-			Map<String, Double> sobrecargosPorTipo, List<Transaccion> transaccionesRealizadas,
-			List<Venue> venuesPorAprobar) throws Exception {
+			Map<String, Double> sobrecargosPorTipo) throws Exception {
 		
 		super(nombre, apellidos, fechaNacimiento, login, password, correo);
 		this.cargoServicio = cargoServicio;
@@ -38,15 +36,13 @@ public class Administrador extends Usuario{
 		this.costoEmisionFijo = costoEmisionFijo;
 		this.sobrecargosPorTipo = new HashMap<String, Double>();
 		
-		sobrecargosPorTipo.put("musical", 0.10);
+		sobrecargosPorTipo.put("musical", 0.1);
         sobrecargosPorTipo.put("cultural", 0.1);
         sobrecargosPorTipo.put("deportivo", 0.1);
         sobrecargosPorTipo.put("religioso", 0.1);
 		
 		this.adminId = generarAdminId();
-		
-		this.transaccionesRealizadas = transaccionesRealizadas;
-		this.venuesPorAprobar = venuesPorAprobar;
+		this.transaccionesRealizadas = new ArrayList<>();
 	}
 
 	
@@ -153,10 +149,6 @@ public class Administrador extends Usuario{
 
 	public List<Transaccion> getTransaccionesRealizadas() {
 		return transaccionesRealizadas;
-	}
-
-	public List<Venue> getVenuesPorAprobar() {
-		return venuesPorAprobar;
 	}
 
 	public static List<String> getAdminIds() {

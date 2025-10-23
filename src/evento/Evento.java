@@ -11,9 +11,7 @@ import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
 import evento.venue.Venue;
-import tiquete.Tiquete;
-import tiquete.TiqueteNumerado;
-import tiquete.TiqueteSimple;
+
 import usuario.comprador.Organizador;
 import usuario.comprador.Transaccion;
 
@@ -209,5 +207,12 @@ public class Evento {
 	    if (n <= 0) return;
 	    this.disponibles = this.disponibles + n;
 	}
+
+
+	public List<Transaccion> getComprasRealizadas() {
+		return comprasRealizadas;
+	}
+	
+	
 
 }

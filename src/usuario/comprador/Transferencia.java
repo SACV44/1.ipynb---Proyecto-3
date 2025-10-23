@@ -66,7 +66,7 @@ public class Transferencia extends Transaccion{
 	}
 
 	// ---------- 3.1) Transferencia de UN tiquete (simple o componente suelto) ----------
-	public static Transferencia realizarIndividual(String idTiquete, String loginEmisor, char[] passEmisor, String loginReceptor, List<Comprador> usuarios, List<Tiquete> inventario) {
+	public static Transferencia realizarIndividual(String idTiquete, String loginEmisor, String passEmisor, String loginReceptor, List<Comprador> usuarios, List<Tiquete> inventario) {
 	    if (idTiquete == null || idTiquete.isEmpty()) {
 	    		throw new IllegalArgumentException("idTiquete vacío");
 	    }
@@ -106,7 +106,7 @@ public class Transferencia extends Transaccion{
 
 	// ---------- 3.2) Transferencia de un paquete ----------
 	public static Transferencia realizarPaqueteCompleto(String idPaquete,
-	                                                    String loginEmisor, char[] passEmisor,
+	                                                    String loginEmisor, String passEmisor,
 	                                                    String loginReceptor,
 	                                                    List<Comprador> usuarios,
 	                                                    List<Tiquete> inventario) {
@@ -155,7 +155,7 @@ public class Transferencia extends Transaccion{
 	}
 
 	// ---------- 3.3) Variante directa con objetos (sin listas/búsquedas) ----------
-	public static Transferencia realizarIndividual(Comprador emisor, char[] passEmisor,
+	public static Transferencia realizarIndividual(Comprador emisor, String passEmisor,
 	                                               Comprador receptor, Tiquete t) {
 	    if (emisor == null || receptor == null || t == null) {
 	    		throw new IllegalArgumentException("Parámetros inválidos");

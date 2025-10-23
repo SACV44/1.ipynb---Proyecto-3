@@ -109,7 +109,7 @@ public class Comprador extends Usuario {
 	//---------- TRANSFERENCIAS ----------
 	/** Transferir un tiquete individual buscando en listas simples (sin repos). */
 	public Transferencia transferirTiquetePorId(String idTiquete,
-	                            char[] miPassword,
+	                            String miPassword,
 	                            String loginReceptor,
 	                            List<Comprador> usuarios,
 	                            List<Tiquete> inventario) {
@@ -118,7 +118,7 @@ public class Comprador extends Usuario {
 	
 	/** Transferir TODO un paquete (p. ej. palco) por id del paquete. */
 	public Transferencia transferirPaqueteCompletoPorId(String idPaquete,
-	                                    char[] miPassword,
+	                                    String miPassword,
 	                                    String loginReceptor,
 	                                    List<Comprador> usuarios,
 	                                    List<Tiquete> inventario) {
@@ -127,7 +127,7 @@ public class Comprador extends Usuario {
 	
 	/** Variante directa si ya tienes el receptor y el tiquete cargados. */
 	public Transferencia transferirTiqueteA(Comprador receptor,
-	                        char[] miPassword,
+	                        String miPassword,
 	                        Tiquete t) {
 	return Transferencia.realizarIndividual(this, miPassword, receptor, t);
 	}

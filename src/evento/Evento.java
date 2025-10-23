@@ -1,6 +1,7 @@
 package evento;
 //pruebita
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +21,7 @@ public class Evento {
 	
 	private String tipo;
 	private LocalDate fecha;
-	private int hora;
+	private LocalTime hora;
 	private String idEvento;
 	
 	private Venue venueAsignado;
@@ -39,7 +40,7 @@ public class Evento {
 	private static List<Evento> eventosPublicados = new ArrayList<>();
 	
 	
-	public Evento(String tipo, LocalDate fecha, int hora, String idEvento, Venue venueAsignado, Organizador organizadorAsignado, int capacidadEvento) {
+	public Evento(String tipo, LocalDate fecha, LocalTime hora, String idEvento, Venue venueAsignado, Organizador organizadorAsignado, int capacidadEvento) {
 		
 		this.tipo = tipo;
 		this.fecha = fecha;
@@ -77,7 +78,7 @@ public class Evento {
 	}
 
 
-	public int getHora() {
+	public LocalTime getHora() {
 		return hora;
 	}
 

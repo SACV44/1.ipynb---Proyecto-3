@@ -1,6 +1,7 @@
 package tiquete;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import evento.Evento;
@@ -12,7 +13,7 @@ public class TiqueteDeluxe extends TiqueteSimple{
 	private List<Object> mercancia;
 	
 	
-	public TiqueteDeluxe(String idTiquete, double precio, LocalDate fecha, int hora, Evento eventoAsociado,
+	public TiqueteDeluxe(String idTiquete, double precio, LocalDate fecha, LocalTime hora, Evento eventoAsociado,
 			Localidad localidadTiquete, List<Object> beneficios, List<Object> mercancia) {
 		super(idTiquete, precio, fecha, hora, eventoAsociado, localidadTiquete);
 		this.beneficios = beneficios;

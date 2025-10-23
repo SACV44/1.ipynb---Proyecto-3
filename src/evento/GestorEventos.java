@@ -1,6 +1,7 @@
 package evento;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,7 +50,7 @@ public class GestorEventos {
 	
 	
 	public static String crearBorradorEvento(Organizador organizador, String tipo, String idEvento, Venue venue, 
-			LocalDate fecha, int hora, int capacidadEvento) throws Exception {
+			LocalDate fecha, LocalTime hora, int capacidadEvento) throws Exception {
 		
 		if(venue.getEstado() != true) {
 			throw new Exception("El Venue no ha sido aprobado. Busque otro o contacte al Administrador");

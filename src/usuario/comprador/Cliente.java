@@ -1,9 +1,6 @@
 package usuario.comprador;
 
 import java.time.LocalDate;
-import java.util.List;
-
-import evento.Evento;
 
 public class Cliente extends Comprador {
 	// Funciona el fork?

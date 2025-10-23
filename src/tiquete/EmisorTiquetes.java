@@ -166,7 +166,7 @@ public class EmisorTiquetes {
 	    // Crea el paquete del palco con su precio propio (puede diferir de la suma)
 	    String idPaquete = generarIdPaquete();
 	    
-	    TiqueteEntradaMultipleLugar paquete = new TiqueteEntradaMultipleLugar(idPaquete, precioPropio, generados, localidad);
+	    TiqueteEntradaMultipleLugar paquete = new TiqueteEntradaMultipleLugar(idPaquete, precioPropio, generados, localidad, idPalco);
 
 	    evento.reservarAsientos(n);
 	    localidad.reservarPalco(idPalco);

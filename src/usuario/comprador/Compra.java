@@ -1,6 +1,5 @@
 package usuario.comprador;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import evento.Evento;
@@ -12,12 +11,6 @@ import usuario.Administrador;
 import java.util.*;
 
 public class Compra extends Transaccion {
-	
-	public Compra(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, Evento evento,
-			List<? extends Tiquete> tiquetesComprados) {
-		super(fecha, tipoPago, montoTotal, usuario, evento, tiquetesComprados);
-		// TODO Auto-generated constructor stub
-	}
 	
 	private static void verificarTope(Administrador admin, int unidades) { 
 	    int tope = admin.getMaxTiquetesTransaccion();
@@ -55,7 +48,7 @@ public class Compra extends Transaccion {
 	}
 
 	private static Compra registrar(Comprador comprador, String medioPago, double total, List<? extends Tiquete> emitidos, Evento evento) {
-	    Compra tx = new Compra(LocalDate.now(), medioPago, total, comprador, evento, emitidos);
+	    Compra tx = new Compra();
 	    tx.sellarCabecera(medioPago, total, comprador, emitidos);
 	    comprador.agregarTransaccion(tx);
 	    for (Tiquete t : emitidos) {

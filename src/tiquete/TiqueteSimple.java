@@ -1,6 +1,7 @@
 package tiquete;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 import evento.Evento;
 import evento.venue.Localidad;
@@ -9,7 +10,7 @@ public class TiqueteSimple extends Tiquete {
 	
 	
 	private LocalDate fecha;
-	private int hora;
+	private LocalTime hora;
 	
 	private Evento eventoAsociado;
 	private Localidad localidadTiquete;
@@ -17,7 +18,7 @@ public class TiqueteSimple extends Tiquete {
 	private TiqueteCompuesto paqueteAsociado;
 
 	
-	public TiqueteSimple(String idTiquete, double precio, LocalDate fecha, int hora, Evento eventoAsociado,
+	public TiqueteSimple(String idTiquete, double precio, LocalDate fecha, LocalTime hora, Evento eventoAsociado,
 			Localidad localidadTiquete) {
 		
 		super(idTiquete, precio);
@@ -39,7 +40,7 @@ public class TiqueteSimple extends Tiquete {
 		return fecha;
 	}
 
-	public int getHora() {
+	public LocalTime getHora() {
 		return hora;
 	}
 

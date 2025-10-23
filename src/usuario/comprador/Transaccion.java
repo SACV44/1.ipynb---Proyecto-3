@@ -1,12 +1,12 @@
 package usuario.comprador;
 
 import java.time.LocalDate;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import evento.Evento;
-import finanzas.GestorFinanciero;
 import tiquete.Tiquete;
 import java.util.UUID;
 
@@ -22,16 +22,6 @@ public class Transaccion {
 	
 	protected String idTransaccion;
 	protected LocalDateTime fechaHora;
-	
-	public Transaccion(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, Evento evento, List<? extends Tiquete> tiquetesComprados) {
-		this.fecha = fecha;
-		this.tipoPago = tipoPago;
-		this.montoTotal = montoTotal;
-		this.usuario = usuario;
-		this.evento = evento;
-		this.tiquetesComprados = tiquetesComprados;
-		GestorFinanciero.registrarTransaccion(this);
-	}
 	
 	protected void sellarCabecera(String tipoPago, double monto, Comprador usuarioRef, List<? extends Tiquete> tiqs) {           // NUEVO
 		this.idTransaccion = generarIdTx();

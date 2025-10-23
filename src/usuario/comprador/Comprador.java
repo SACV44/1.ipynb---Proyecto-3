@@ -42,8 +42,12 @@ public class Comprador extends Usuario {
 	}
 	
 	public void debitarSaldo(int monto) {          
-	    if (monto < 0) throw new IllegalArgumentException("Monto negativo");
-	    if (this.saldoVirtual < monto) throw new IllegalStateException("Saldo insuficiente");
+	    if (monto < 0) {
+	    	throw new IllegalArgumentException("Monto negativo");
+	    }
+	    if (this.saldoVirtual < monto) {
+	    	throw new IllegalStateException("Saldo insuficiente");
+	    }
 	    this.saldoVirtual -= monto;
 	}
 	

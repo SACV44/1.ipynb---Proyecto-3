@@ -2,6 +2,7 @@ package usuario.comprador;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import evento.Evento;
@@ -11,25 +12,35 @@ import java.util.UUID;
 
 public class Transaccion {
 
-	private LocalDate fecha;	
-	private String tipoPago;
-	private double montoTotal;
+	protected LocalDate fecha;	
+	protected String tipoPago;
+	protected double montoTotal;
 	
-	private Comprador usuario;
-    private List<Evento> eventos;        
-	private List<Tiquete> tiquetesComprados;
+	protected Comprador usuario;
+    protected Evento evento;        
+	protected List<? extends Tiquete> tiquetesComprados;
 	
 	protected String idTransaccion;
 	protected LocalDateTime fechaHora;
 	
-	public Transaccion(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, List<Evento> eventos, List<Tiquete> tiquetesComprados) {
+	public Transaccion(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, Evento evento, List<? extends Tiquete> tiquetesComprados) {
 		this.fecha = fecha;
 		this.tipoPago = tipoPago;
 		this.montoTotal = montoTotal;
 		this.usuario = usuario;
-		this.eventos = eventos;
+		this.evento = evento;
 		this.tiquetesComprados = tiquetesComprados;
 		GestorFinanciero.registrarTransaccion(this);
+	}
+	
+	protected void sellarCabecera(String tipoPago, double monto, Comprador usuarioRef, List<? extends Tiquete> tiqs) {           // NUEVO
+		this.idTransaccion = generarIdTx();
+		this.fechaHora = LocalDateTime.now();
+		this.fecha = LocalDate.now();
+		this.tipoPago = tipoPago;
+		this.montoTotal = monto;
+		this.usuario = usuarioRef;
+		this.tiquetesComprados = new ArrayList<>(tiqs);
 	}
 	
 	protected static String generarIdTx() { 
@@ -52,11 +63,19 @@ public class Transaccion {
 		return usuario;
 	}
 
-	public List<Evento> getEventos() {
-		return eventos;
+	public Evento getEventos() {
+		return evento;
 	}
 
-	public List<Tiquete> getTiquetesComprados() {
+	public List<? extends Tiquete> getTiquetesComprados() {
 		return tiquetesComprados;
+	}
+	
+	public String getId() { 
+		return idTransaccion; 
+	}     
+
+	public LocalDateTime getFechaHora() {
+		return fechaHora;
 	}
 }

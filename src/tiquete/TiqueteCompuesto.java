@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class TiqueteCompuesto extends Tiquete {
 	
-	private List<TiqueteSimple> tiquetes = new ArrayList<>();
+	private List<TiqueteSimple> tiquetes;
 
 	public TiqueteCompuesto(String idTiquete, double precio, List<TiqueteSimple> tiquetes) {
 		super(idTiquete, precio);
@@ -35,6 +35,11 @@ public class TiqueteCompuesto extends Tiquete {
 	    return false;
 	}
 
+	public List<TiqueteSimple> getTiquetes() {
+		return tiquetes;
+	}
+
+	
 }
 	
 

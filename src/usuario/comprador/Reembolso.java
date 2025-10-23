@@ -11,9 +11,9 @@ public class Reembolso extends Transaccion {
 	private String estado;
 	private double cantidad;
 	
-	public Reembolso(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, List<Evento> eventos,
+	public Reembolso(LocalDate fecha, String tipoPago, double montoTotal, Comprador usuario, Evento evento,
 			List<Tiquete> tiquetesComprados) {
-		super(fecha, tipoPago, montoTotal, usuario, eventos, tiquetesComprados);
+		super(fecha, tipoPago, montoTotal, usuario, evento, tiquetesComprados);
 		// TODO Auto-generated constructor stub
 	}
 	

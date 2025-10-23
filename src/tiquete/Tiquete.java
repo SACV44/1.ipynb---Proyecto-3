@@ -6,8 +6,8 @@ import usuario.comprador.Comprador;
 
 public abstract class Tiquete {
 	
-	private String idTiquete;
-	private double precio;
+	protected String idTiquete;
+	protected double precio;
 	
 	public enum EstadoTiquete { EMITIDO, ANULADO, TRANSFERIDO }
 	

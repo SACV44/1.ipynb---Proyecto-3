@@ -36,7 +36,7 @@ public class GestorFinanciero {
         double precioTotal = transaccion.getMontoTotal();
         double precioSinRecargosTotal = 0; // Para organizadorrr
         
-        List<Tiquete> listaTiquetes = transaccion.getTiquetesComprados();
+        List<? extends Tiquete> listaTiquetes = transaccion.getTiquetesComprados();
         for (Tiquete tiquete : listaTiquetes) {
             precioSinRecargosTotal += tiquete.getPrecio();  // Para organizadorrr
         }	

@@ -53,7 +53,7 @@ public class Transaccion {
 		return usuario;
 	}
 
-	public Evento getEventos() {
+	public Evento getEvento() {
 		return evento;
 	}
 

@@ -6,7 +6,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry kind="lib" path="C:/Users/Sergi/Downloads/json-20231013.jar"/>
 	<classpathentry kind="lib" path="/Users/AlejoAA/Desktop/UNIANDES/QUINTO SEMESTRE (V)/DISEÑO Y PROGRAMACIÓN ORIENTADA A OBJETOS (ISIS 1226)/json-20231013.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

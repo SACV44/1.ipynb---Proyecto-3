@@ -2,6 +2,7 @@ package usuario;
 
 import java.util.List;
 
+
 import evento.venue.Venue;
 import usuario.comprador.Transaccion;
 
@@ -9,8 +10,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import finanzas.EstadosFinanciero;
-import finanzas.GestorFinanciero;
+//import finanzas.EstadosFinanciero;
+//import finanzas.GestorFinanciero;
 
 public class Administrador extends Usuario{
 	

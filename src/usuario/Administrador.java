@@ -4,6 +4,7 @@ import java.util.List;
 
 
 import evento.venue.Venue;
+import usuario.comprador.Reembolso;
 import usuario.comprador.Transaccion;
 
 import java.time.LocalDate;
@@ -162,4 +163,9 @@ public class Administrador extends Usuario{
 		return adminIds;
 	} 
     
+	public Reembolso aprobarReembolsoComoAdmin(Reembolso solicitud,
+            double cuotaEmisionFija) throws Exception {
+		return Reembolso.resolver(solicitud, this, true, cuotaEmisionFija);
+	}
+	
 }

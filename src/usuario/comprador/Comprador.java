@@ -3,8 +3,15 @@ package usuario.comprador;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import evento.Evento;
+import evento.venue.Localidad;
+import evento.venue.LocalidadBasica;
+import evento.venue.LocalidadNumerada;
+import evento.venue.LocalidadPalco;
 import tiquete.Tiquete;
+import usuario.Administrador;
 import usuario.Usuario;
 
 public class Comprador extends Usuario {
@@ -60,4 +67,82 @@ public class Comprador extends Usuario {
 	    if (t == null) return;
 	    this.historicoTiquetes.add(t);
 	}
+	
+	public Compra comprarBasica(Administrador admin,
+            Evento evento,
+            LocalidadBasica loc,
+            int cantidad,
+            double cuotaEmisionFija,
+            String medioPago) throws Exception {
+	return Compra.realizarBasica(this, admin, evento, loc, cantidad, cuotaEmisionFija, medioPago);
+	}
+	
+	public Compra comprarNumerada(Administrador admin,
+	              Evento evento,
+	              LocalidadNumerada loc,
+	              List<String> asientos,
+	              double cuotaEmisionFija,
+	              String medioPago) throws Exception {
+	return Compra.realizarNumerada(this, admin, evento, loc, asientos, cuotaEmisionFija, medioPago);
+	}
+	
+	public Compra comprarPalco(Administrador admin,
+	           Evento evento,
+	           LocalidadPalco loc,
+	           int idPalco,
+	           double precioPaquete,
+	           double cuotaEmisionFija,
+	           String medioPago) throws Exception {
+	return Compra.realizarPalco(this, admin, evento, loc, idPalco, precioPaquete, cuotaEmisionFija, medioPago);
+	}
+	
+	public List<Compra> comprarPaseTemporada(Administrador admin,
+	                   List<Evento> eventos,
+	                   Map<Evento, Integer> cantidadesPorEvento,
+	                   Map<Evento, Localidad> localidadPorEvento,
+	                   double precioPaquete,
+	                   double cuotaEmisionFija,
+	                   String medioPago) throws Exception {
+	return Compra.realizarPaseTemporada(this, admin, eventos, cantidadesPorEvento, precioPaquete, cuotaEmisionFija, medioPago);
+	}
+	
+	//---------- TRANSFERENCIAS ----------
+	/** Transferir un tiquete individual buscando en listas simples (sin repos). */
+	public Transferencia transferirTiquetePorId(String idTiquete,
+	                            char[] miPassword,
+	                            String loginReceptor,
+	                            List<Comprador> usuarios,
+	                            List<Tiquete> inventario) {
+	return Transferencia.realizarIndividual(idTiquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
+	}
+	
+	/** Transferir TODO un paquete (p. ej. palco) por id del paquete. */
+	public Transferencia transferirPaqueteCompletoPorId(String idPaquete,
+	                                    char[] miPassword,
+	                                    String loginReceptor,
+	                                    List<Comprador> usuarios,
+	                                    List<Tiquete> inventario) {
+	return Transferencia.realizarPaqueteCompleto(idPaquete, this.getLogin(), miPassword, loginReceptor, usuarios, inventario);
+	}
+	
+	/** Variante directa si ya tienes el receptor y el tiquete cargados. */
+	public Transferencia transferirTiqueteA(Comprador receptor,
+	                        char[] miPassword,
+	                        Tiquete t) {
+	return Transferencia.realizarIndividual(this, miPassword, receptor, t);
+	}
+	
+	//---------- REEMBOLSOS ----------
+	/** Pedir reembolso con el objeto Tiquete ya cargado. */
+	public Reembolso solicitarReembolso(Tiquete t, String motivo) {
+	return Reembolso.solicitar(t, this, motivo);
+	}
+	
+	/** Pedir reembolso buscando el tiquete por id en un inventario simple. */
+	public Reembolso solicitarReembolsoPorId(String idTiquete,
+	                         String motivo,
+	                         List<Tiquete> inventario) {
+	return Reembolso.solicitar(idTiquete, this, motivo, inventario);
+	}
+		
 }

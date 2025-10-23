@@ -100,4 +100,6 @@ public class Organizador extends Comprador {
 	 * 
 	 * return resultado; }
 	 */
+
+    
 }

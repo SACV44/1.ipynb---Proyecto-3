@@ -1,32 +1,18 @@
 package Persistencia;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.nio.file.Files;
-import java.time.LocalDate;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.io.IOException;
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.*;
 import org.json.*;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import usuario.comprador.Organizador;
-
 
 import evento.Evento;
-import evento.venue.Venue;
-import evento.venue.Localidad;
-import evento.venue.LocalidadBasica;
-import evento.venue.LocalidadNumerada;
-import evento.venue.Descuento;
+import evento.venue.*;
+import usuario.comprador.Organizador;
 
-public class EventoPersistencia implements IPersistenciaEvento{
-	@Override
+public class EventoPersistencia implements IPersistenciaEvento {
+
+    @Override
     public void cargar(String archivo, List<Evento> eventos) throws IOException, Exception {
         String jsonCompleto = new String(Files.readAllBytes(new File(archivo).toPath()));
         JSONArray jEventos = new JSONArray(jsonCompleto);
@@ -36,66 +22,134 @@ public class EventoPersistencia implements IPersistenciaEvento{
 
             // ===== Cargar Organizador =====
             JSONObject jOrg = jEvento.getJSONObject("organizador");
+            LocalDate fechaOrg = LocalDate.parse(jOrg.getString("fechaNacimiento"));
             Organizador organizador = new Organizador(
                 jOrg.getString("nombre"),
                 jOrg.getString("apellidos"),
+                fechaOrg,
                 jOrg.getString("login"),
                 jOrg.getString("password"),
-                jOrg.getString("correo"),
-                jOrg.optString("idOrganizador", "")
+                jOrg.getString("correo")
             );
+            if (jOrg.has("idOrganizador")) {
+                organizador.setIdentificacion(jOrg.getString("idOrganizador"));
+            }
 
             // ===== Cargar Venue =====
             JSONObject jVenue = jEvento.getJSONObject("venue");
-            Venue venue = new Venue(
-                jVenue.getString("direccion"),
-                jVenue.getInt("maxCapacidad"),
-                jVenue.getJSONArray("restricciones").toList().stream().map(Object::toString).toList(),
-                jVenue.getBoolean("estado")
-            );
 
-            // ===== Cargar Localidades =====
-            JSONArray jLocalidades = jVenue.getJSONArray("localidades");
-            for (int j = 0; j < jLocalidades.length(); j++) {
-                JSONObject jLoc = jLocalidades.getJSONObject(j);
-                Localidad localidad;
-
-                if ("LocalidadNumerada".equals(jLoc.getString("tipo"))) {
-                    localidad = new LocalidadNumerada(
-                        jLoc.getString("idLocalidad"),
-                        jLoc.getDouble("precio")
-                    );
-                } else {
-                    localidad = new LocalidadBasica(
-                        jLoc.getString("idLocalidad"),
-                        jLoc.getDouble("precio")
-                    );
+            // Lista de restricciones
+            List<String> restricciones = new ArrayList<>();
+            JSONArray jRestricciones = jVenue.optJSONArray("restricciones");
+            if (jRestricciones != null) {
+                for (int r = 0; r < jRestricciones.length(); r++) {
+                    restricciones.add(jRestricciones.getString(r));
                 }
-
-                // Descuento opcional
-                if (jLoc.has("descuento")) {
-                    JSONObject jDesc = jLoc.getJSONObject("descuento");
-                    Descuento desc = new Descuento(
-                        jDesc.getDouble("porcentaje"),
-                        jDesc.getInt("fechaInicio"),
-                        jDesc.getInt("fechaFin")
-                    );
-                    localidad.setDescuento(desc);
-                }
-
-                venue.agregarLocalidad(localidad);
             }
 
-            // ===== Crear Evento =====
-            LocalDate fecha = LocalDate.parse(jEvento.getString("fecha"));
+            Venue venue = new Venue(
+                jVenue.getString("venueId"),
+                jVenue.getString("direccion"),
+                jVenue.getInt("maxCapacidad"),
+                restricciones
+            );
+
+            if (jVenue.has("estado") && jVenue.getBoolean("estado")) {
+                try {
+                    venue.cambiarEstadoAprobado();
+                } catch (Exception ignored) {}
+            }
+
+            LocalDate fechaEvento = LocalDate.parse(jEvento.getString("fecha"));
             Evento evento = new Evento(
                 jEvento.getString("tipo"),
-                fecha,
+                fechaEvento,
                 jEvento.getInt("hora"),
                 jEvento.getString("idEvento"),
                 venue,
-                organizador
+                organizador,
+                jEvento.optInt("capacidadEvento", 1000)
             );
+
+            JSONArray jLocalidades = jEvento.optJSONArray("localidades");
+            if (jLocalidades != null) {
+                for (int j = 0; j < jLocalidades.length(); j++) {
+                    JSONObject jLoc = jLocalidades.getJSONObject(j);
+                    String tipoLoc = jLoc.getString("tipo");
+                    Localidad localidad;
+
+                    switch (tipoLoc.toUpperCase()) {
+
+                        case "BASICA":
+                        case "LOCALIDADBASICA":
+                            localidad = new LocalidadBasica(
+                                jLoc.getString("idLocalidad"),
+                                jLoc.getDouble("precio"),
+                                evento,
+                                jLoc.optInt("capacidad", 100)
+                            );
+                            break;
+
+                        case "NUMERADA":
+                        case "LOCALIDADNUMERADA":
+                            List<String> asientos = new ArrayList<>();
+                            JSONArray jAsientos = jLoc.optJSONArray("asientosTotales");
+                            if (jAsientos != null) {
+                                for (int a = 0; a < jAsientos.length(); a++) {
+                                    asientos.add(jAsientos.getString(a));
+                                }
+                            }
+                            localidad = new LocalidadNumerada(
+                                jLoc.getString("idLocalidad"),
+                                jLoc.getDouble("precio"),
+                                evento,
+                                asientos,
+                                jLoc.optInt("capacidad", 100)
+                            );
+                            break;
+
+                        case "PALCO":
+                        case "LOCALIDADPALCO":
+                            int cantidadPalcos = jLoc.getInt("cantidadPalcos");
+                            int tiquetesXPalco = jLoc.getInt("tiquetesXPalco");
+
+                            // Construimos el mapa de palcos
+                            Map<Integer, Integer> mapaPalcos = new HashMap<>();
+                            JSONObject jPalcos = jLoc.getJSONObject("palcosDisponibles");
+                            for (String k : jPalcos.keySet()) {
+                                mapaPalcos.put(Integer.parseInt(k), jPalcos.getInt(k));
+                            }
+
+                            localidad = new LocalidadPalco(
+                                jLoc.getString("idLocalidad"),
+                                jLoc.getDouble("precio"),
+                                evento,
+                                "PALCO",
+                                jLoc.optInt("capacidad", 100),
+                                cantidadPalcos,
+                                tiquetesXPalco,
+                                mapaPalcos
+                            );
+                            break;
+
+                        default:
+                            throw new Exception("Tipo de localidad desconocido: " + tipoLoc);
+                    }
+
+                    if (jLoc.has("descuento")) {
+                        JSONObject jDesc = jLoc.getJSONObject("descuento");
+                        double porcentaje = jDesc.getDouble("porcentaje");
+                        LocalDate inicio = LocalDate.parse(jDesc.getString("fechaInicio"));
+                        LocalDate fin = LocalDate.parse(jDesc.getString("fechaFin"));
+                        try {
+                            Descuento desc = new Descuento(organizador, evento, localidad, porcentaje, inicio, fin);
+                            localidad.agregarDescuento(desc);
+                        } catch (Exception ignored) {}
+                    }
+
+                    evento.agregarLocalidad(localidad);
+                }
+            }
 
             eventos.add(evento);
         }
@@ -112,8 +166,8 @@ public class EventoPersistencia implements IPersistenciaEvento{
             jEvento.put("hora", e.getHora());
             jEvento.put("idEvento", e.getIdEvento());
             jEvento.put("estado", e.getEstado());
+            jEvento.put("capacidadEvento", e.getTiquetesMax());
 
-            // ===== Guardar Organizador =====
             Organizador o = e.getOrganizadorAsignado();
             if (o != null) {
                 JSONObject jOrg = new JSONObject();
@@ -122,46 +176,44 @@ public class EventoPersistencia implements IPersistenciaEvento{
                 jOrg.put("login", o.getLogin());
                 jOrg.put("password", o.getPassword());
                 jOrg.put("correo", o.getCorreo());
-                jOrg.put("idOrganizador", o.getIdOrganizador());
+                jOrg.put("idOrganizador", o.getIdentificacion());
                 jEvento.put("organizador", jOrg);
             }
 
-            // ===== Guardar Venue =====
             Venue v = e.getVenueAsignado();
             JSONObject jVenue = new JSONObject();
+            jVenue.put("venueId", v.getVenueId());
             jVenue.put("direccion", v.getDireccion());
             jVenue.put("maxCapacidad", v.getMaxCapacidad());
+            jVenue.put("estado", v.getEstado());
             jVenue.put("restricciones", new JSONArray(v.getRestricciones()));
-            jVenue.put("estado", v.isEstado());
+            jEvento.put("venue", jVenue);
 
-            // Localidades
+            // ===== Guardar Localidades =====
             JSONArray jLocalidades = new JSONArray();
-            for (Localidad l : v.getLocalidades()) {
+            for (Localidad l : e.getLocalidades()) {
                 JSONObject jLoc = new JSONObject();
                 jLoc.put("idLocalidad", l.getIdLocalidad());
                 jLoc.put("precio", l.getPrecio());
                 jLoc.put("tipo", l.getClass().getSimpleName());
+                jLoc.put("capacidad", 100); // no existe getter exacto, valor genérico
 
-                if (l.getDescuento() != null) {
-                    Descuento d = l.getDescuento();
+                try {
+                    double descuento = l.getDescuento(); // usa el método getDescuento()
                     JSONObject jDesc = new JSONObject();
-                    jDesc.put("porcentaje", d.getPorcentaje());
-                    jDesc.put("fechaInicio", d.getFechaInicio());
-                    jDesc.put("fechaFin", d.getFechaFin());
+                    jDesc.put("porcentaje", descuento);
                     jLoc.put("descuento", jDesc);
-                }
+                } catch (Exception ignored) {}
 
                 jLocalidades.put(jLoc);
             }
-
-            jVenue.put("localidades", jLocalidades);
-            jEvento.put("venue", jVenue);
+            jEvento.put("localidades", jLocalidades);
 
             jEventos.put(jEvento);
         }
 
-        PrintWriter pw = new PrintWriter(archivo);
-        jEventos.write(pw, 2, 0);
-        pw.close();
+        try (PrintWriter pw = new PrintWriter(archivo)) {
+            jEventos.write(pw, 2, 0);
+        }
     }
 }

@@ -74,18 +74,35 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
         return new TiqueteNumerado(id, precio, fecha, hora, null, null, asiento);
     }
 
-    private TiqueteDeluxe cargarTiqueteDeluxe(JSONObject jT) {
+    private TiqueteDeluxe cargarTiqueteDeluxe(JSONObject jT) throws Exception {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
+
+        // Cargar los tiquetes simples
         JSONArray jSimples = jT.getJSONArray("tiquetesSimples");
         List<TiqueteSimple> simples = new ArrayList<>();
         for (int k = 0; k < jSimples.length(); k++) {
             simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k)));
         }
-        List<String> beneficios = jT.getJSONArray("beneficios").toList().stream().map(Object::toString).toList();
-        List<String> mercancia = jT.getJSONArray("mercancia").toList().stream().map(Object::toString).toList();
 
-        return new TiqueteDeluxe(id, precio, simples, beneficios, mercancia);
+        // Usamos el primero como referencia
+        TiqueteSimple base = simples.getFirst();
+
+        // Convertimos los arrays JSON a List<Object>
+        List<Object> beneficios = new ArrayList<>(jT.getJSONArray("beneficios").toList());
+        List<Object> mercancia = new ArrayList<>(jT.getJSONArray("mercancia").toList());
+
+        // Creamos el TiqueteDeluxe con los datos reales
+        return new TiqueteDeluxe(
+            id,
+            precio,
+            base.getFecha(),
+            base.getHora(),
+            base.getEventoAsociado(),
+            base.getLocalidadTiquete(),
+            beneficios,
+            mercancia
+        );
     }
 
     private TiqueteEntradaMultipleEvento cargarTiqueteMultipleEvento(JSONObject jT) {
@@ -155,8 +172,8 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
             }
 
             if (t instanceof TiqueteEntradaMultipleLugar multiL) {
-                if (multiL.getIdLugar() != null)
-                    jT.put("idLugar", multiL.getIdLugar().getIdLocalidad());
+                if (multiL.getIdLocalidad() != null)
+                    jT.put("idLugar", multiL.getIdLocalidad().getIdLocalidad());
             }
 
             jTiquetes.put(jT);

@@ -82,7 +82,6 @@ public class GestorEventos {
 		}
 	}
 	
-
 	
 	public static String asociarLocalidadNumerada(String idLocalidad, double precio, Evento eventoAsociado, List<String> asientos, int capacidad) throws Exception {
 		
@@ -96,7 +95,6 @@ public class GestorEventos {
 			throw new Exception("La localidad que se intenta asociar debe tener " + Math.abs(capacidadLocs) + " cupos o menos");
 		}
 	}
-	
 	
 	
 	public static List<String> validarEvento(Evento evento) {

@@ -1,8 +1,8 @@
 package consola;
 
 import java.time.LocalDate;
+
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -27,9 +27,6 @@ import usuario.comprador.Cliente;
 import usuario.comprador.Compra;
 import usuario.comprador.Organizador;
 import usuario.comprador.Transferencia;
-
-
-	
 
 public class Consola {
 

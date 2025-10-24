@@ -795,8 +795,8 @@ public class Consola {
 	        Cliente cli = new Cliente("Rosa", "Cliente", LocalDate.of(2001, 1, 1), "cliRef", "pass", "cli.ref@c.com");
 	        
 	        int cuposAntes = loc.getCuposDisponibles();
-	        int txAntes = cli.getTransaccionesRealizadas().size();
-	        int tiqAntes = cli.getHistoricoTiquetes().size();
+	        //int txAntes = cli.getTransaccionesRealizadas().size();
+	        //int tiqAntes = cli.getHistoricoTiquetes().size();
 
 	        Administrador admin = new Administrador("Ada","AdminR",java.time.LocalDate.of(1990,1,1),"adminR","pass","a@a.com",0.10,10,5000.0,new java.util.HashMap<>());
 	        Compra compra = Compra.realizarBasica(cli, admin, ev, loc, 1, admin.getCostoEmisionFijo(), "TARJETA");

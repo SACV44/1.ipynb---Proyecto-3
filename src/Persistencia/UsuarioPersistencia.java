@@ -10,8 +10,6 @@ import usuario.Usuario;
 import usuario.Administrador;
 import usuario.comprador.Cliente;
 import usuario.comprador.Organizador;
-import usuario.comprador.Transaccion;
-import evento.venue.Venue;
 
 public class UsuarioPersistencia implements IPersistenciaUsuario {
 

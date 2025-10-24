@@ -1,3 +1,4 @@
+
 package Persistencia;
 
 import java.io.File;
@@ -5,19 +6,33 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+
 import evento.Evento;
 import evento.venue.Localidad;
 import tiquete.*;
 
-public class TiquetePersistencia implements IPersistenciaTiquete{
-	
-	@Override
+
+public class TiquetePersistencia implements IPersistenciaTiquete {
+
+    @Override
     public void cargar(String archivo, List<Tiquete> tiquetes) throws IOException, Exception {
+        cargar(archivo, tiquetes, null);
+    }
+
+    /**
+     * Nuevo: carga tiquetes y, si se pasa la lista de eventos, intenta enlazarlos (evento/localidad).
+     *
+     * @param archivo  ruta al json de tiquetes
+     * @param tiquetes lista destino donde se agregarán los tiquetes creados
+     * @param eventos  lista de eventos previamente cargada (puede ser null para comportamiento legacy)
+     */
+    public void cargar(String archivo, List<Tiquete> tiquetes, List<Evento> eventos) throws IOException, Exception {
         String jsonCompleto = new String(Files.readAllBytes(new File(archivo).toPath()));
         JSONArray jTiquetes = new JSONArray(jsonCompleto);
 
@@ -28,23 +43,23 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
 
             switch (tipo) {
                 case "TiqueteSimple": {
-                    tiquete = cargarTiqueteSimple(jT);
+                    tiquete = cargarTiqueteSimple(jT, eventos);
                     break;
                 }
                 case "TiqueteNumerado": {
-                    tiquete = cargarTiqueteNumerado(jT);
+                    tiquete = cargarTiqueteNumerado(jT, eventos);
                     break;
                 }
                 case "TiqueteDeluxe": {
-                    tiquete = cargarTiqueteDeluxe(jT);
+                    tiquete = cargarTiqueteDeluxe(jT, eventos);
                     break;
                 }
                 case "TiqueteEntradaMultipleEvento": {
-                    tiquete = cargarTiqueteMultipleEvento(jT);
+                    tiquete = cargarTiqueteMultipleEvento(jT, eventos);
                     break;
                 }
                 case "TiqueteEntradaMultipleLugar": {
-                    tiquete = cargarTiqueteMultipleLugar(jT);
+                    tiquete = cargarTiqueteMultipleLugar(jT, eventos);
                     break;
                 }
                 default:
@@ -56,43 +71,95 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
         }
     }
 
-    private TiqueteSimple cargarTiqueteSimple(JSONObject jT) {
+
+    private TiqueteSimple cargarTiqueteSimple(JSONObject jT, List<Evento> eventos) {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
         LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
-        int hora = jT.getInt("hora");
-        // El evento y la localidad pueden enlazarse externamente si se requiere
-        return new TiqueteSimple(id, precio, fecha, hora, null, null);
-    }
+        LocalTime hora = LocalTime.of(jT.optInt("hora", 0), 0);
 
-    private TiqueteNumerado cargarTiqueteNumerado(JSONObject jT) {
-        String id = jT.getString("idTiquete");
-        double precio = jT.getDouble("precio");
-        LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
-        int hora = jT.getInt("hora");
-        String asiento = jT.getString("idAsiento");
-        return new TiqueteNumerado(id, precio, fecha, hora, null, null, asiento);
-    }
+        Evento evento = null;
+        Localidad localidad = null;
 
-    private TiqueteDeluxe cargarTiqueteDeluxe(JSONObject jT) throws Exception {
-        String id = jT.getString("idTiquete");
-        double precio = jT.getDouble("precio");
-
-        // Cargar los tiquetes simples
-        JSONArray jSimples = jT.getJSONArray("tiquetesSimples");
-        List<TiqueteSimple> simples = new ArrayList<>();
-        for (int k = 0; k < jSimples.length(); k++) {
-            simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k)));
+        if (eventos != null) {
+            String idEvento = jT.optString("idEvento", null);
+            if (idEvento != null && !idEvento.isBlank()) {
+                evento = buscarEventoPorId(idEvento, eventos);
+            }
+            String idLocalidad = jT.optString("idLocalidad", null);
+            if (evento != null && idLocalidad != null && !idLocalidad.isBlank()) {
+                localidad = buscarLocalidadEnEvento(evento, idLocalidad);
+            }
         }
 
-        // Usamos el primero como referencia
-        TiqueteSimple base = simples.getFirst();
+        return new TiqueteSimple(id, precio, fecha, hora, evento, localidad);
+    }
 
-        // Convertimos los arrays JSON a List<Object>
-        List<Object> beneficios = new ArrayList<>(jT.getJSONArray("beneficios").toList());
-        List<Object> mercancia = new ArrayList<>(jT.getJSONArray("mercancia").toList());
+    private TiqueteNumerado cargarTiqueteNumerado(JSONObject jT, List<Evento> eventos) {
+        String id = jT.getString("idTiquete");
+        double precio = jT.getDouble("precio");
+        LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
+        LocalTime hora = LocalTime.of(jT.optInt("hora", 0), 0);
+        String asiento = jT.optString("idAsiento", null);
 
-        // Creamos el TiqueteDeluxe con los datos reales
+        Evento evento = null;
+        Localidad localidad = null;
+
+        if (eventos != null) {
+            String idEvento = jT.optString("idEvento", null);
+            if (idEvento != null && !idEvento.isBlank()) {
+                evento = buscarEventoPorId(idEvento, eventos);
+            }
+            String idLocalidad = jT.optString("idLocalidad", null);
+            if (evento != null && idLocalidad != null && !idLocalidad.isBlank()) {
+                localidad = buscarLocalidadEnEvento(evento, idLocalidad);
+            }
+        }
+
+        return new TiqueteNumerado(id, precio, fecha, hora, evento, localidad, asiento);
+    }
+
+    private TiqueteDeluxe cargarTiqueteDeluxe(JSONObject jT, List<Evento> eventos) throws Exception {
+        String id = jT.getString("idTiquete");
+        double precio = jT.getDouble("precio");
+
+        JSONArray jSimples = jT.optJSONArray("tiquetesSimples");
+        List<TiqueteSimple> simples = new ArrayList<>();
+        if (jSimples != null) {
+            for (int k = 0; k < jSimples.length(); k++) {
+                JSONObject js = jSimples.getJSONObject(k);
+                simples.add(cargarTiqueteSimple(js, eventos));
+            }
+        }
+
+        if (simples.isEmpty()) {
+            LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
+            LocalTime hora = LocalTime.of(jT.optInt("hora", 0), 0);
+
+            Evento evento = null;
+            Localidad localidad = null;
+            if (eventos != null) {
+                String idEvento = jT.optString("idEvento", null);
+                if (idEvento != null && !idEvento.isBlank()) evento = buscarEventoPorId(idEvento, eventos);
+                String idLocalidad = jT.optString("idLocalidad", null);
+                if (evento != null && idLocalidad != null && !idLocalidad.isBlank()) localidad = buscarLocalidadEnEvento(evento, idLocalidad);
+            }
+
+            List<Object> beneficiosEmpty = new ArrayList<>();
+            List<Object> mercanciaEmpty = new ArrayList<>();
+            return new TiqueteDeluxe(id, precio, fecha, hora, evento, localidad, beneficiosEmpty, mercanciaEmpty);
+        }
+
+        TiqueteSimple base = simples.get(0);
+
+        List<Object> beneficios = new ArrayList<>();
+        JSONArray jBeneficios = jT.optJSONArray("beneficios");
+        if (jBeneficios != null) beneficios.addAll(jBeneficios.toList());
+
+        List<Object> mercancia = new ArrayList<>();
+        JSONArray jMerc = jT.optJSONArray("mercancia");
+        if (jMerc != null) mercancia.addAll(jMerc.toList());
+
         return new TiqueteDeluxe(
             id,
             precio,
@@ -105,29 +172,73 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
         );
     }
 
-    private TiqueteEntradaMultipleEvento cargarTiqueteMultipleEvento(JSONObject jT) {
+    private TiqueteEntradaMultipleEvento cargarTiqueteMultipleEvento(JSONObject jT, List<Evento> eventos) {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
-        JSONArray jSimples = jT.getJSONArray("tiquetesSimples");
+
+        JSONArray jSimples = jT.optJSONArray("tiquetesSimples");
         List<TiqueteSimple> simples = new ArrayList<>();
-        for (int k = 0; k < jSimples.length(); k++) {
-            simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k)));
+        if (jSimples != null) {
+            for (int k = 0; k < jSimples.length(); k++) {
+                simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k), eventos));
+            }
         }
-        List<String> idEventos = jT.getJSONArray("idEventos").toList().stream().map(Object::toString).toList();
-        int cantidadEventos = jT.getInt("cantidadEventos");
+
+        List<String> idEventos = new ArrayList<>();
+        JSONArray jIdEv = jT.optJSONArray("idEventos");
+        if (jIdEv != null) {
+            for (int k = 0; k < jIdEv.length(); k++) idEventos.add(jIdEv.getString(k));
+        }
+        int cantidadEventos = jT.optInt("cantidadEventos", idEventos.size());
         return new TiqueteEntradaMultipleEvento(id, precio, simples, idEventos, cantidadEventos);
     }
 
-    private TiqueteEntradaMultipleLugar cargarTiqueteMultipleLugar(JSONObject jT) {
+    private TiqueteEntradaMultipleLugar cargarTiqueteMultipleLugar(JSONObject jT, List<Evento> eventos) {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
-        JSONArray jSimples = jT.getJSONArray("tiquetesSimples");
+
+        JSONArray jSimples = jT.optJSONArray("tiquetesSimples");
         List<TiqueteSimple> simples = new ArrayList<>();
-        for (int k = 0; k < jSimples.length(); k++) {
-            simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k)));
+        if (jSimples != null) {
+            for (int k = 0; k < jSimples.length(); k++) {
+                simples.add(cargarTiqueteSimple(jSimples.getJSONObject(k), eventos));
+            }
         }
-        return new TiqueteEntradaMultipleLugar(id, precio, simples, null);
+
+        Localidad localidad = null;
+        int idPalco = jT.optInt("idPalco", 0);
+
+        if (eventos != null) {
+            String idEvento = jT.optString("idEvento", null);
+            String idLocalidad = jT.optString("idLocalidad", null);
+            if (idEvento != null && !idEvento.isBlank()) {
+                Evento ev = buscarEventoPorId(idEvento, eventos);
+                if (ev != null && idLocalidad != null && !idLocalidad.isBlank()) {
+                    localidad = buscarLocalidadEnEvento(ev, idLocalidad);
+                }
+            }
+        }
+
+        return new TiqueteEntradaMultipleLugar(id, precio, simples, localidad, idPalco);
     }
+
+
+    private Evento buscarEventoPorId(String idEvento, List<Evento> eventos) {
+        if (eventos == null) return null;
+        for (Evento e : eventos) {
+            if (e.getIdEvento() != null && e.getIdEvento().equals(idEvento)) return e;
+        }
+        return null;
+    }
+
+    private Localidad buscarLocalidadEnEvento(Evento evento, String idLocalidad) {
+        if (evento == null || evento.getLocalidades() == null) return null;
+        for (Localidad l : evento.getLocalidades()) {
+            if (l.getIdLocalidad() != null && l.getIdLocalidad().equals(idLocalidad)) return l;
+        }
+        return null;
+    }
+
 
     @Override
     public void salvar(String archivo, List<Tiquete> tiquetes) throws IOException {
@@ -141,11 +252,15 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
 
             if (t instanceof TiqueteSimple simple) {
                 jT.put("fecha", simple.getFecha().toString());
-                jT.put("hora", simple.getHora());
+                jT.put("hora", simple.getHora().getHour());
+                if (simple.getEventoAsociado() != null) jT.put("idEvento", simple.getEventoAsociado().getIdEvento());
+                if (simple.getLocalidadTiquete() != null) jT.put("idLocalidad", simple.getLocalidadTiquete().getIdLocalidad());
             }
 
             if (t instanceof TiqueteNumerado num) {
                 jT.put("idAsiento", num.getIdAsiento());
+                if (num.getEventoAsociado() != null) jT.put("idEvento", num.getEventoAsociado().getIdEvento());
+                if (num.getLocalidadTiquete() != null) jT.put("idLocalidad", num.getLocalidadTiquete().getIdLocalidad());
             }
 
             if (t instanceof TiqueteCompuesto comp) {
@@ -155,7 +270,9 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
                     js.put("idTiquete", getId(s));
                     js.put("precio", getPrecio(s));
                     js.put("fecha", s.getFecha().toString());
-                    js.put("hora", s.getHora());
+                    js.put("hora", s.getHora().getHour());
+                    if (s.getEventoAsociado() != null) js.put("idEvento", s.getEventoAsociado().getIdEvento());
+                    if (s.getLocalidadTiquete() != null) js.put("idLocalidad", s.getLocalidadTiquete().getIdLocalidad());
                     jSimples.put(js);
                 }
                 jT.put("tiquetesSimples", jSimples);
@@ -173,18 +290,19 @@ public class TiquetePersistencia implements IPersistenciaTiquete{
 
             if (t instanceof TiqueteEntradaMultipleLugar multiL) {
                 if (multiL.getIdLocalidad() != null)
-                    jT.put("idLugar", multiL.getIdLocalidad().getIdLocalidad());
+                    jT.put("idLocalidad", multiL.getIdLocalidad().getIdLocalidad());
+                jT.put("idPalco", multiL.getIdPalco());
             }
 
             jTiquetes.put(jT);
         }
 
-        PrintWriter pw = new PrintWriter(archivo);
-        jTiquetes.write(pw, 2, 0);
-        pw.close();
+        try (PrintWriter pw = new PrintWriter(archivo)) {
+            jTiquetes.write(pw, 2, 0);
+        }
     }
 
-    // ===== Helpers =====
+
     private String getId(Tiquete t) {
         try {
             var field = Tiquete.class.getDeclaredField("idTiquete");

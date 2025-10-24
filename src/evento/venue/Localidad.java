@@ -33,7 +33,7 @@ public abstract class Localidad {
 		this.eventoAsociado = eventoAsociado;
 		this.tipo = tipo;
 		this.descuento = null;
-		this.capacidadLocalidad = capacidad;
+		this.setCapacidadLocalidad(capacidad);
 		
 	}
 
@@ -73,6 +73,14 @@ public abstract class Localidad {
 	
 	public void cancelarDescuento() {
 		this.descuento = null;
+	}
+
+	public int getCapacidadLocalidad() {
+		return capacidadLocalidad;
+	}
+
+	public void setCapacidadLocalidad(int capacidadLocalidad) {
+		this.capacidadLocalidad = capacidadLocalidad;
 	}
 	
 

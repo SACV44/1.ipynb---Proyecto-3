@@ -1,8 +1,10 @@
+
 package Persistencia;
 
 import java.io.*;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.*;
 import org.json.*;
 
@@ -20,7 +22,6 @@ public class EventoPersistencia implements IPersistenciaEvento {
         for (int i = 0; i < jEventos.length(); i++) {
             JSONObject jEvento = jEventos.getJSONObject(i);
 
-            // ===== Cargar Organizador =====
             JSONObject jOrg = jEvento.getJSONObject("organizador");
             LocalDate fechaOrg = LocalDate.parse(jOrg.getString("fechaNacimiento"));
             Organizador organizador = new Organizador(
@@ -61,14 +62,16 @@ public class EventoPersistencia implements IPersistenciaEvento {
             }
 
             LocalDate fechaEvento = LocalDate.parse(jEvento.getString("fecha"));
+            LocalTime horaEvento = LocalTime.of(jEvento.getInt("hora"), 0);
+
             Evento evento = new Evento(
                 jEvento.getString("tipo"),
                 fechaEvento,
-                jEvento.getInt("hora"),
+                horaEvento,
                 jEvento.getString("idEvento"),
                 venue,
                 organizador,
-                jEvento.optInt("capacidadEvento", 1000)
+                jEvento.getInt("capacidadEvento")
             );
 
             JSONArray jLocalidades = jEvento.optJSONArray("localidades");
@@ -86,7 +89,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
                                 jLoc.getString("idLocalidad"),
                                 jLoc.getDouble("precio"),
                                 evento,
-                                jLoc.optInt("capacidad", 100)
+                                jLoc.getInt("capacidad")
                             );
                             break;
 
@@ -104,7 +107,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
                                 jLoc.getDouble("precio"),
                                 evento,
                                 asientos,
-                                jLoc.optInt("capacidad", 100)
+                                jLoc.getInt("capacidad")
                             );
                             break;
 
@@ -163,7 +166,8 @@ public class EventoPersistencia implements IPersistenciaEvento {
             JSONObject jEvento = new JSONObject();
             jEvento.put("tipo", e.getTipo());
             jEvento.put("fecha", e.getFecha().toString());
-            jEvento.put("hora", e.getHora());
+            //jEvento.put("hora", e.getHora());
+            jEvento.put("hora", e.getHora().getHour());
             jEvento.put("idEvento", e.getIdEvento());
             jEvento.put("estado", e.getEstado());
             jEvento.put("capacidadEvento", e.getTiquetesMax());
@@ -196,7 +200,8 @@ public class EventoPersistencia implements IPersistenciaEvento {
                 jLoc.put("idLocalidad", l.getIdLocalidad());
                 jLoc.put("precio", l.getPrecio());
                 jLoc.put("tipo", l.getClass().getSimpleName());
-                jLoc.put("capacidad", 100); // no existe getter exacto, valor genérico
+                jLoc.put("capacidad", l.getCapacidadLocalidad());
+                jLoc.put("idEvento", e.getIdEvento());
 
                 try {
                     double descuento = l.getDescuento(); // usa el método getDescuento()

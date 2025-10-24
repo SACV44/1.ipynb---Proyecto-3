@@ -25,8 +25,8 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
             String tipo = j.optString("tipo", "Cliente");
 
             Usuario u;
+            //LocalDate fecha = LocalDate.parse(j.optString("fechaNacimiento", "2000-01-01"));
             LocalDate fecha = LocalDate.parse(j.optString("fechaNacimiento", "2000-01-01"));
-
             switch (tipo) {
                 case "Administrador":
                     u = new Administrador(
@@ -36,12 +36,10 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
                         j.getString("login"),
                         j.getString("password"),
                         j.getString("correo"),
-                        j.getDouble("cargoServicio"),                
-                        j.getInt("maxTiquetesTransaccion"),                  
-                        j.getDouble("costoEmisionFijo"),                 
-                        new HashMap<>(),     // sobrecargosPorTipo
-                        new ArrayList<Transaccion>(),
-                        new ArrayList<Venue>()
+                        j.optDouble("cargoServicio", 0.1),
+                        j.optInt("maxTiquetesTransaccion", 5),
+                        j.optDouble("costoEmisionFijo", 2000),
+                        new HashMap<>()
                     );
                     break;
 
@@ -97,5 +95,7 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
         try (PrintWriter pw = new PrintWriter(archivo)) {
             arr.write(pw, 2, 0);
         }
+        System.out.println("✅ Archivo guardado en: " + new File(archivo).getAbsolutePath());
+
     }
 }

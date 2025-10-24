@@ -50,9 +50,13 @@ public abstract class Localidad {
 	}
 
 	public double getDescuento() {
+		if (descuento == null) {
+			return 0.0;
+		}
 		return descuento.getPorcentaje();
 	}
-
+	
+	
 	public boolean verificadorAsociacionEvento(Evento evento) {
 		
 		if(this.eventoAsociado.getIdEvento().equals(evento.getIdEvento())) {

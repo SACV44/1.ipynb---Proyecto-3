@@ -78,7 +78,7 @@ public class GestorEventos {
 			eventoAsociado.agregarLocalidad(localidadprop);
 			return "La localidad con id: " + localidadprop.getIdLocalidad() + " fue añadida al evento con id " + eventoAsociado.getIdEvento();
 		} else {
-			throw new Exception("La localidad que se intenta asociar debe tener " + Math.abs(capacidadLocs) + " cupos o menos");
+			throw new Exception("El evento debe tener al menos " + Math.abs(capacidadLocs) + " cupos libres para poder asociar la localidad");
 		}
 	}
 	
@@ -92,7 +92,7 @@ public class GestorEventos {
 			eventoAsociado.agregarLocalidad(localidadprop);	
 			return "La localidad con id: " + localidadprop.getIdLocalidad() + " fue añadida al evento con id " + eventoAsociado.getIdEvento();
 		} else {
-			throw new Exception("La localidad que se intenta asociar debe tener " + Math.abs(capacidadLocs) + " cupos o menos");
+			throw new Exception("El evento debe tener al menos " + Math.abs(capacidadLocs) + " cupos libres para poder asociar la localidad");
 		}
 	}
 	

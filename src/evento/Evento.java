@@ -95,6 +95,10 @@ public class Evento {
 		return eventosBorrador;
 	}
 	
+	public static List<Evento> getEventosPublicados() {
+		return eventosPublicados;
+	}
+	
 	
 	public void addEventoBorrador() throws Exception {
 		
@@ -133,11 +137,20 @@ public class Evento {
 			throw new Exception("Este evento ya fue publicado");	
 		} 
 		
+		try {
 		this.getVenueAsignado().addEventotoVenue(this);
 		
 		this.Estado = "PUBLICADO";
 		eventosBorrador.remove(this);
 		eventosPublicados.add(this);
+		
+		} 
+		catch(Exception e) {
+			
+			throw e;
+			
+			
+		}
 	}
 	
 	

@@ -76,7 +76,7 @@ public class Venue {
 	public void cambiarEstadoAprobado() throws Exception {
 		
 		if(this.estado == true) {
-			throw new Exception("YUa se encuentra aprobado");
+			throw new Exception("Ya se encuentra aprobado");
 		}
 		
 		this.estado = true;

@@ -15,6 +15,7 @@ import evento.Evento;
 import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;
 import evento.venue.Venue;
+import usuario.Usuario;
 import usuario.comprador.Organizador;
 
 class EventoTests {
@@ -25,6 +26,9 @@ class EventoTests {
 	
 	
 	public void setUp() throws Exception {
+		
+    	Usuario.getCorreosRegistrados().clear();
+    	Usuario.getLoginsRegistrados().clear();
 		
 		Evento.getEventosBorrador().clear();
 		Evento.getEventosPublicados().clear();

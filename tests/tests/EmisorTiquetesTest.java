@@ -24,6 +24,7 @@ import tiquete.TiqueteEntradaMultipleEvento;
 import tiquete.TiqueteEntradaMultipleLugar;
 import tiquete.TiqueteNumerado;
 import tiquete.TiqueteSimple;
+import usuario.Usuario;
 import usuario.comprador.Organizador;
 
 class EmisorTiquetesTest {
@@ -44,6 +45,9 @@ class EmisorTiquetesTest {
 	
     @BeforeEach
     public void setUp() throws Exception {
+    	
+    	Usuario.getCorreosRegistrados().clear();
+    	Usuario.getLoginsRegistrados().clear();
     	
         List<String> restr = new ArrayList<>();
         venue1 = new Venue("V1", "Calle 1 #1-1", 500, restr);

@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 
 import evento.Evento;
 import evento.venue.Venue;
+import usuario.Usuario;
 import usuario.comprador.Organizador;
 
 class VenueTests {
@@ -25,6 +26,9 @@ class VenueTests {
 	@BeforeEach
 
 	public void setUp() throws Exception {
+		
+    	Usuario.getCorreosRegistrados().clear();
+    	Usuario.getLoginsRegistrados().clear();
 	
 		List<String> Lista = new ArrayList<>();
 		venue1 = new Venue("11", "Cra 11", 10, Lista);	

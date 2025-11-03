@@ -16,6 +16,7 @@ import evento.Evento;
 import evento.GestorEventos;
 import evento.venue.Venue;
 import usuario.Administrador;
+import usuario.Usuario;
 import usuario.comprador.Organizador;
 
 class GestionEventosTests {
@@ -23,6 +24,9 @@ class GestionEventosTests {
     @Test
     public void aprobarVenue() throws Exception {
 
+    	Usuario.getCorreosRegistrados().clear();
+    	Usuario.getLoginsRegistrados().clear();
+    	
     	Map<String, Double> sobrecargosPorTipo = new HashMap<>();
 
     	

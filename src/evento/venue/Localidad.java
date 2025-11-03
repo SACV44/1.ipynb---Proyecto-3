@@ -23,7 +23,7 @@ public abstract class Localidad {
 			throw new Exception("Falla al ingresar el evento");
 		}
 		
-		if (capacidad > eventoAsociado.getTiquetesMax() && capacidad < 0) {
+		if (capacidad > eventoAsociado.getTiquetesMax() || capacidad < 0) {
 			throw new Exception("La localidad no puede tener más cupo que el evento o ser un número negativo");
 		}
 		

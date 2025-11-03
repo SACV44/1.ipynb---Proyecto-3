@@ -9,7 +9,7 @@ public class TiqueteEntradaMultipleLugar extends TiqueteCompuesto {
 	private Localidad idLocalidad;
 	private int idPalco;
 	
-	public TiqueteEntradaMultipleLugar(String idTiquete, double precio, List<TiqueteSimple> tiquetes, Localidad idLocalidad, int idPalco) {
+	public TiqueteEntradaMultipleLugar(String idTiquete, double precio, List<TiqueteSimple> tiquetes, Localidad Localidad, int idPalco) throws Exception {
 		super(idTiquete, precio, tiquetes);
 		this.idLocalidad = idLocalidad;
 		this.idPalco = idPalco;

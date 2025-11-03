@@ -14,7 +14,7 @@ public class TiqueteDeluxe extends TiqueteSimple{
 	
 	
 	public TiqueteDeluxe(String idTiquete, double precio, LocalDate fecha, LocalTime hora, Evento eventoAsociado,
-			Localidad localidadTiquete, List<Object> beneficios, List<Object> mercancia) {
+			Localidad localidadTiquete, List<Object> beneficios, List<Object> mercancia) throws Exception {
 		super(idTiquete, precio, fecha, hora, eventoAsociado, localidadTiquete);
 		this.beneficios = beneficios;
 		this.mercancia = mercancia;

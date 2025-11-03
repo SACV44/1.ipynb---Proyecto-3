@@ -4,10 +4,12 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
+import evento.venue.LocalidadPalco;
 import evento.venue.Venue;
 import usuario.Administrador;
 import usuario.comprador.Organizador;
@@ -97,6 +99,26 @@ public class GestorEventos {
 	}
 	
 	
+	public static String asociarLocalidadPalco(String idLocalidad, double precio,Evento eventoAsociado,int capacidad,int cantidadPalcos,int tiquetesXPalco, Map<Integer, Integer> asientos) throws Exception {
+
+	    int capacidadLocs = verificarAgregarLocalidad(eventoAsociado, capacidad);
+
+	    if (capacidadLocs >= 0) {
+	        if (asientos == null || asientos.isEmpty()) {
+	            throw new Exception("Debe ingresar el catálogo de palcos con su número de asientos");
+	        }
+
+	        LocalidadPalco localidadprop = new LocalidadPalco(idLocalidad, precio, eventoAsociado, "PALCO",capacidad, cantidadPalcos, tiquetesXPalco, asientos);
+
+	        eventoAsociado.agregarLocalidad(localidadprop);
+
+	        return "La localidad con id: " + localidadprop.getIdLocalidad() + " fue añadida al evento con id " + eventoAsociado.getIdEvento();
+	    } else {
+	        throw new Exception("El evento debe tener al menos "
+	                + Math.abs(capacidadLocs) + " cupos libres para poder asociar la localidad");
+	    }
+	}
+	
 	public static List<String> validarEvento(Evento evento) {
 		
 		int capacidadnom = 0;
@@ -137,8 +159,13 @@ public class GestorEventos {
 							break;
 						}
 					}	
-				}	
-			}
+				}
+				
+			     if (loc.getTipo().equals("PALCO")) {
+			            capacidadnom += loc.getCapacidadLocalidad();
+			        }
+			    }
+			
 			
 			if(capacidadnom > evento.getVenueAsignado().getMaxCapacidad()) {
 				problemas.add("Los cupos de las localidades superan la capacidad del venue");
@@ -146,6 +173,8 @@ public class GestorEventos {
 			
 		return problemas;	
 	}
+	
+	
 	
 	
 	public static String publicarEvento(Evento evento) throws Exception {
@@ -163,6 +192,8 @@ public class GestorEventos {
 		}
 	}	
 
+	
+	
 	public static int verificarAgregarLocalidad(Evento evento, int capacidad) {
 		
 		List<Localidad> locs = evento.getLocalidades();

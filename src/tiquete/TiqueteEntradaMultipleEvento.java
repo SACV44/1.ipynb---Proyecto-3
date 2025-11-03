@@ -9,8 +9,15 @@ public class TiqueteEntradaMultipleEvento extends TiqueteCompuesto{
 	
 	
 	public TiqueteEntradaMultipleEvento(String idTiquete, double precio, List<TiqueteSimple> tiquetes,
-			List<String> idEventos, int cantidadEventos) {
+			List<String> idEventos, int cantidadEventos) throws Exception {
 		super(idTiquete, precio, tiquetes);
+		
+		if(idEventos.size() != cantidadEventos) {
+			
+			throw new Exception ("El registro de eventos no coincide, en número, con la cantidad de eventos ingresada");
+		}
+		
+		
 		this.idEventos = idEventos;
 		this.cantidadEventos = cantidadEventos;
 	}

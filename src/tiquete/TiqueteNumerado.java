@@ -11,7 +11,7 @@ public class TiqueteNumerado extends TiqueteSimple {
 	private String idAsiento;
 	
 	public TiqueteNumerado(String idTiquete, double precio, LocalDate fecha, LocalTime hora, Evento eventoAsociado,
-			Localidad localidadTiquete, String idAsiento) {
+			Localidad localidadTiquete, String idAsiento) throws Exception {
 		
 		super(idTiquete, precio, fecha, hora, eventoAsociado, localidadTiquete);
 		this.idAsiento = idAsiento;

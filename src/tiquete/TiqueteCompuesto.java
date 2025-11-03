@@ -9,7 +9,7 @@ public class TiqueteCompuesto extends Tiquete {
 	
 	private List<TiqueteSimple> tiquetes;
 
-	public TiqueteCompuesto(String idTiquete, double precio, List<TiqueteSimple> tiquetes) {
+	public TiqueteCompuesto(String idTiquete, double precio, List<TiqueteSimple> tiquetes) throws Exception {
 		super(idTiquete, precio);
 		this.tiquetes = tiquetes;
 	}

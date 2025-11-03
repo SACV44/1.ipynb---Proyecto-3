@@ -19,7 +19,7 @@ public class TiqueteSimple extends Tiquete {
 
 	
 	public TiqueteSimple(String idTiquete, double precio, LocalDate fecha, LocalTime hora, Evento eventoAsociado,
-			Localidad localidadTiquete) {
+			Localidad localidadTiquete) throws Exception {
 		
 		super(idTiquete, precio);
 		this.fecha = fecha;

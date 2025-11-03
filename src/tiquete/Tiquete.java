@@ -14,7 +14,13 @@ public abstract class Tiquete {
 	protected EstadoTiquete estado = EstadoTiquete.EMITIDO;   
 	protected Comprador propietarioActual;    
 	
-	public Tiquete(String idTiquete, double precio){
+	public Tiquete(String idTiquete, double precio) throws Exception {
+		
+		
+		if (precio<0) {
+			
+			throw new Exception("El precio no puede ser negativo");
+		}
 		
 		this.idTiquete = idTiquete;
 		this.precio = precio;	

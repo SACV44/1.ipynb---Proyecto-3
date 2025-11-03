@@ -213,8 +213,7 @@ class EmisorTiquetesTest {
         v1.addPropuestaVenue(); v1.cambiarEstadoAprobado();
         v2.addPropuestaVenue(); v2.cambiarEstadoAprobado();
 
-        Organizador org = new Organizador("Carlos","Villagrán",
-                LocalDate.of(1999,1,1), "carlos","Villa123","carlos@uniandes.edu.co");
+        Organizador org = new Organizador("Carlos","Villagrán",LocalDate.of(1999,1,1), "carlos","Villa123","carlos@uniandes.edu.co");
 
         Evento evento1 = new Evento("T1", LocalDate.of(2026,1,1), LocalTime.of(19,0), "E1", v1, org, 10);
         Evento evento2 = new Evento("T2", LocalDate.of(2026,1,2), LocalTime.of(19,0), "E2", v2, org, 10);

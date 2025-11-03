@@ -27,6 +27,7 @@ public class Usuario {
 			throw new Exception("El login ingresado ya está en uso");
 		} else {
 			this.login = login;
+			loginsRegistrados.add(login);
 		}
 		
 		this.password = password;
@@ -35,8 +36,9 @@ public class Usuario {
 			throw new Exception ("El correo ingresado ya se encuentra en uso");
 		} else {
 			this.correo = correo;
+			correosRegistrados.add(correo);
 		} 
-		
+	
 	}
 	
 	public boolean verificarPassword(String intento) {
@@ -75,6 +77,16 @@ public class Usuario {
 		return correo;
 	}
 	
+	public static List<String> getLoginsRegistrados() {
+		
+		return loginsRegistrados;
+		
+	}
 	
+	public static List<String> getCorreosRegistrados() {
+		
+		return correosRegistrados;
+		
+	}
 	
 }

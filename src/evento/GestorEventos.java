@@ -191,6 +191,23 @@ public class GestorEventos {
 			return "El evento no ha sido publicado, pues ha fallado la validación";
 		}
 	}	
+	
+	
+	
+//	public static String eliminarEvento(Evento evento) throws Exception {
+//	
+//		
+//		evento.eliminarEvento();
+//		
+//		return "El vento ha sido eliminado";
+//		
+//	}
+//	
+		
+		
+		
+//		
+//	}
 
 	
 	
@@ -217,7 +234,7 @@ public class GestorEventos {
 	}
 		
 }
-		
+	
 		
 		
 		

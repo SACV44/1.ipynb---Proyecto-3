@@ -148,7 +148,7 @@ public class Administrador extends Usuario{
 	public List<? extends Transaccion> getTransaccionesRealizadas() {
 		return transaccionesRealizadas;
 	}
-
+	
 	public static List<String> getAdminIds() {
 		return adminIds;
 	} 

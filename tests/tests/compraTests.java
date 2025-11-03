@@ -40,12 +40,12 @@ class compraTests {
     	
     	Map<String, Double> sobrecargosPorTipo = new HashMap<>();
     	
-        admin = new Administrador("Adm", "Uno", LocalDate.of(1980,1,1), "adm1", "123", "adm@x.com", 0.10, 10, 2.0, sobrecargosPorTipo);
+        admin = new Administrador("Adm", "Uno", LocalDate.of(1980,1,1), "adm1", "123", "adm@.com", 0.10, 10, 2.0, sobrecargosPorTipo);
 
-        cli = new Comprador("Cli", "Uno", LocalDate.of(2000,1,1), "cli1", "123", "cli@x.com");
+        cli = new Comprador("Cli", "Uno", LocalDate.of(2000,1,1), "cli1", "123", "cli@.com");
         cli.abonarSaldo(2000);
 
-        Organizador org = new Organizador("Org", "Uno", LocalDate.of(1990,1,1), "org5", "123", "org@x.com");
+        Organizador org = new Organizador("Org", "Uno", LocalDate.of(1990,1,1), "org5", "123", "org@.com");
         ven = new Venue("V6", "Dir", 30, List.of());
         ven.addPropuestaVenue();
         ven.cambiarEstadoAprobado();
@@ -62,7 +62,7 @@ class compraTests {
     @DisplayName("Compra básica con saldo descuenta y asigna propietario")
     @Test
     
-    void testCompraBasicaSaldo() throws Exception {
+    public void testCompraBasicaSaldo() throws Exception {
     	
     	
         LocalidadBasica lb = new LocalidadBasica("LB", 100.0, ev, 10);
@@ -85,7 +85,7 @@ class compraTests {
     @DisplayName("Compra numerada con saldo y asientos específicos")
     @Test
     
-    void testCompraNumeradaSaldo() throws Exception {
+    public void testCompraNumeradaSaldo() throws Exception {
     	
     	
         List<String> seats = Arrays.asList("A1","A2","A3","A4");

@@ -39,7 +39,7 @@ class TransferenciaYReembolsoTests {
     Evento ev;
 
     @BeforeEach
-    void setUp() throws Exception {
+    public void setUp() throws Exception {
     	
     	
     	Usuario.getCorreosRegistrados().clear();
@@ -90,10 +90,9 @@ class TransferenciaYReembolsoTests {
     @Test
     @DisplayName("Reembolso por admin anula y libera cupos")
     
-    void testReembolsoAdmin() throws Exception {
+    public void testReembolsoAdmin() throws Exception {
     	
-        LocalidadNumerada ln = new LocalidadNumerada("LN", 70.0, ev,
-                Arrays.asList("A1","A2","A3"), 3);
+        LocalidadNumerada ln = new LocalidadNumerada("LN", 70.0, ev,Arrays.asList("A1","A2","A3"), 3);
         List<TiqueteNumerado> tn = EmisorTiquetes.generarTiqueteNumerado(ev, ln, Arrays.asList("A2"));
         TiqueteNumerado t = tn.get(0);
         t.setPropietarioActual(a);

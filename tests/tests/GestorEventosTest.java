@@ -16,6 +16,7 @@ import evento.GestorEventos;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
 import evento.venue.Venue;
+import usuario.Usuario;
 import usuario.comprador.Organizador;
 
 class GestorEventosTest {
@@ -30,6 +31,12 @@ class GestorEventosTest {
 	
 	public void setUp() throws Exception {
 		
+		
+		
+    	Usuario.getCorreosRegistrados().clear();
+    	Usuario.getLoginsRegistrados().clear();
+    	
+		
 		List<String> Lista = new ArrayList<>();
 		venue1 = new Venue("11", "Cra 11", 10, Lista);	
 		Organizador organizador = new Organizador("Carlos", "Villagrán", LocalDate.of(1999, 1, 1), "carlos", "Villa123", "carlos@uniandes.edu.co");
@@ -43,12 +50,12 @@ class GestorEventosTest {
 	
     @DisplayName("validarEvento: Venue no aprobado + no disponible + sin localidades")
     @Test
-    void testValidarEvento_SinLocalidades() throws Exception {
+    public void testValidarEvento_SinLocalidades() throws Exception {
     	
         List<String> vacia = new ArrayList<>();
         Venue venue = new Venue("V1", "Calle 1", 10, vacia); 
 
-        Organizador org = new Organizador("Carlos", "Villagrán",LocalDate.of(1999, 1, 1), "carlos", "Villa123", "carlos@uniandes.edu.co");
+        Organizador org = new Organizador("Carlos", "Villagrán",LocalDate.of(1999, 1, 1), "carlosasd", "Villa123", "carlsos@uniandes.edu.co");
 
         Evento eventoOcupante = new Evento("MISA",LocalDate.of(2025, 1, 1), LocalTime.of(10, 0), "EV-OC", venue, org, 10);
         venue.addEventotoVenue(eventoOcupante);
@@ -66,13 +73,13 @@ class GestorEventosTest {
     
     @DisplayName("validarEvento: Venue no aprobado + no disponible + asientos repetidos + capacidad supera venue")
     @Test
-    void testValidarEvento_ConLocalidadesProblemaCapacidadYRepetidos() throws Exception {
+    public void testValidarEvento_ConLocalidadesProblemaCapacidadYRepetidos() throws Exception {
         
         List<String> vacia = new ArrayList<>();
 
     	Venue venue = new Venue("V2", "Calle 2", 10, vacia); 
 
-        Organizador org = new Organizador("Ana", "Pérez", LocalDate.of(1998, 5, 5), "ana", "Clave123", "ana@uniandes.edu.co");
+        Organizador org = new Organizador("Ana", "Pérez", LocalDate.of(1998, 5, 5), "anasda", "Clave123", "ana@unasdiandes.edu.co");
 
         Evento eventoOcupante = new Evento("TEATRO", LocalDate.of(2025, 2, 2), LocalTime.of(18, 0), "EV-OC2", venue, org, 10);
         venue.addEventotoVenue(eventoOcupante);

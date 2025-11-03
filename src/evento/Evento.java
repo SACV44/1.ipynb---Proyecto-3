@@ -154,6 +154,19 @@ public class Evento {
 	}
 	
 	
+//	public void eliminarEvento() throws Exception {
+//		
+//		if(!this.getEstado().equals("PUBLICADO")) {
+//			
+//			throw new Exception("No se puede eliminar un evento que no haya sido publicado");
+//		}
+//		
+//		this.Estado = "ELIMINADO";
+//		eventosPublicados.remove(this);
+//		this.tiquetesMax = 0;
+//	}
+	
+	
 	public List<Map<String, Object>> resumenEvento(){
 		
 		

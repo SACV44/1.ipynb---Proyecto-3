@@ -16,10 +16,10 @@ public class LocalidadPalco extends Localidad{
 	private Map<Integer, Integer> palcosVendidos;
 	private List<Tiquete> tiquetesVendidos;
 	
-	public LocalidadPalco(String idLocalidad, double precio, Evento eventoAsociado, String tipo, int capacidad, int cantidadPalcos, int tiquetesXPalco, Map<Integer, Integer> asientos)
+	public LocalidadPalco(String idLocalidad, double precio, Evento eventoAsociado, int capacidad, int cantidadPalcos, int tiquetesXPalco, Map<Integer, Integer> asientos)
 			throws Exception {
 		
-		super(idLocalidad, precio, eventoAsociado, tipo, capacidad);
+		super(idLocalidad, precio, eventoAsociado, "PALCO", capacidad);
 		// TODO Auto-generated constructor stub
 		
 		if (cantidadPalcos != asientos.size()) {

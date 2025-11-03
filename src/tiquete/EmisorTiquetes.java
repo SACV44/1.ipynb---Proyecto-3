@@ -29,11 +29,11 @@ public class EmisorTiquetes {
 			throw new Exception("La localidad no está asociada al evento ingresado por parámetro");	
 		}
 		
-		if(localidad.getTipo().equals("NUMERADA")) {
-			throw new Exception("Si la localidad es numerada, se deben generar tiquetes simples-numerados");
+		if (!"BASICA".equals(localidad.getTipo())) {
+		    throw new Exception("Solo se emiten tiquetes simples para localidades BASICA");
 		}
-		
 		LocalidadBasica local = (LocalidadBasica) localidad;
+		
 		
 		if(local.verificarCupo(cantidad) == false) {
 			throw new Exception("La cantidad de tiquetes que desea crear supera el cupo de la Localidad. Intente otro valor");
@@ -64,10 +64,11 @@ public class EmisorTiquetes {
 		
 		local.reservar(cantidad);
 		evento.reservarAsientos(cantidad);
-		
+	 
 		return generados;
-
 	}
+	
+	
 	
 	// Tiquetes Numerados
 	public static List<TiqueteNumerado> generarTiqueteNumerado(Evento evento, Localidad localidad, List<String> asientos) throws Exception {
@@ -80,10 +81,9 @@ public class EmisorTiquetes {
 	    	throw new Exception("La localidad no está asociada al evento ingresado por parámetro");
 	    }
 	    
-	    if (localidad.getTipo().equals("BASICA")) {
-	        throw new Exception("Si la localidad es básica, se deben generar tiquetes simples solamente");
+	    if (!"NUMERADA".equals(localidad.getTipo())) {
+	        throw new Exception("Solo se emiten tiquetes numerados para localidades NUMERADA");
 	    }
-	    
 	    LocalidadNumerada local = (LocalidadNumerada) localidad;
 
 	    Set<String> unicos = new HashSet<>(asientos);
@@ -128,6 +128,8 @@ public class EmisorTiquetes {
 	    return generados;
 	}
 
+	
+	
 	
 	public static TiqueteEntradaMultipleLugar emitirPalco(Evento evento, LocalidadPalco localidad, int idPalco, double precioPropio) throws Exception {
 	    
@@ -176,68 +178,82 @@ public class EmisorTiquetes {
 	}
 	
 	
-	public static TiqueteEntradaMultipleEvento emitirPaseTemporada(List<Evento> eventos, Map<Evento, Integer> cantidadesPorEvento, double precioPropio) throws Exception {
-		
+	
+	
+	public static TiqueteEntradaMultipleEvento emitirPaseTemporada(List<Evento> eventos,
+	        Map<Evento, Integer> cantidadesPorEvento, double precioPropio) throws Exception {
+
 	    if (eventos == null || eventos.isEmpty()) {
-	    		throw new Exception("Se deben seleccionar al menos 2 eventos");
+	        throw new Exception("Se deben seleccionar al menos 2 eventos");
 	    }
-	    
+
 	    List<TiqueteSimple> tiquetes = new ArrayList<>();
 	    List<String> idEventos = new ArrayList<>();
 
 	    for (Evento e : eventos) {
-	        int cant = cantidadesPorEvento.getOrDefault(e, 2); //se emite 2 por default
-	        List <Localidad> localidades = e.getLocalidades();
+	    	int cant = 2;
+	    	if (cantidadesPorEvento != null && cantidadesPorEvento.containsKey(e)) {
+	    	    cant = cantidadesPorEvento.get(e);
+	    	}
+	    	
+	        List<Localidad> localidades = e.getLocalidades();
 	        boolean encontro = false;
+
 	        while (encontro == false) {
-		        for (Localidad loc: localidades) {
-		        		if (loc.getTipo() == "BASICA") {
-		        			LocalidadBasica local = (LocalidadBasica) loc;
-		        			if (local.getCuposDisponibles() >= cant) {
-		        				List<TiqueteSimple> tiks = generarTiqueteSimple(e, loc, cant);
-		        				for (TiqueteSimple tik: tiks) {
-		        					tiquetes.add(tik);
-		        				}
-		        				idEventos.add(e.getIdEvento());
-		        				encontro = true;
-		        			}
-		        		} else {
-		        			LocalidadNumerada local = (LocalidadNumerada) loc;
-		        			if (local.getDisponibles() >= cant) {
-		        				
-		        				int contador = cant;
-		        				List<String> seleccionados = new ArrayList<>();
-		        				
-		        				for (String asiento: local.getAsientosTotales()) {
-		        					if (!local.getAsientosOcupados().contains(asiento)) {
-		        						seleccionados.add(asiento);
-		        						contador -= 1;
-		        						if (contador == 0) {
-			        						break;
-			        					}
-		        					}
-		        				}	
-		        				if (contador == 0) {
-		        					List<TiqueteNumerado> tiks = generarTiqueteNumerado(e, loc, seleccionados);
-		        					for (TiqueteNumerado tik: tiks) {
-		        						tiquetes.add(tik);
-		        					}
-		        					idEventos.add(e.getIdEvento());
-		        					encontro = true;
-		        				}
-		        			}	
-		        		}
-		        }
+	            for (Localidad loc : localidades) {
+	                if (loc.getTipo().equals("BASICA")) {
+	                    LocalidadBasica local = (LocalidadBasica) loc;
+	                    if (local.getCuposDisponibles() >= cant) {
+	                        List<TiqueteSimple> tiks = generarTiqueteSimple(e, loc, cant);
+	                        for (TiqueteSimple tik : tiks) { 
+	                        	tiquetes.add(tik); 
+	                        	}
+	                        idEventos.add(e.getIdEvento());
+	                        encontro = true;
+	                        break;
+	                    }
+	                    
+	                } else if (loc.getTipo().equals("NUMERADA")) {
+	                    LocalidadNumerada local = (LocalidadNumerada) loc;
+	                    if (local.getDisponibles() >= cant) {
+
+	                        int contador = cant;
+	                        List<String> seleccionados = new ArrayList<>();
+
+	                        for (String asiento : local.getAsientosTotales()) {
+	                            if (!local.getAsientosOcupados().contains(asiento)) {
+	                                seleccionados.add(asiento);
+	                                contador -= 1;
+	                                if (contador == 0) {
+	                                	break; 
+	                                	}
+	                            }
+	                        }
+	                        if (contador == 0) {
+	                            List<TiqueteNumerado> tiks = generarTiqueteNumerado(e, loc, seleccionados);
+	                            for (TiqueteNumerado tik : tiks) { tiquetes.add(tik); }
+	                            idEventos.add(e.getIdEvento());
+	                            encontro = true;
+	                            break;
+	                        }
+	                    }
+	                }
+	            }
+	            if (encontro == false) {
+	                throw new Exception("El evento " + e.getIdEvento() + " no tiene disponibilidad");
+	            }
 	        }
-	        if (idEventos.getLast() != e.getIdEvento()) {
-	        		throw new Exception ("El evento " + e + " no tiene dispoibilidad");
+
+	        if (idEventos.isEmpty() || !idEventos.get(idEventos.size() - 1).equals(e.getIdEvento())) {
+	            throw new Exception("El evento " + e.getIdEvento() + " no tiene disponibilidad");
 	        }
 	    }
-	    
+
 	    String idPaquete = generarIdPaquete();
-        
 	    return new TiqueteEntradaMultipleEvento(idPaquete, precioPropio, tiquetes, idEventos, idEventos.size());
-	} 
+	}
+	
+	
 	
 	public static TiqueteDeluxe emitirDeluxe(TiqueteSimple base, List<Object> beneficios, List<Object> mercancia, double precioDeluxe) throws Exception {
 	    if (base == null) {
@@ -251,6 +267,9 @@ public class EmisorTiquetes {
 
 	    return deluxe;
 	}
+	
+	
+	
 	
 	public static String generarIdPaquete () {
 		String idPaquete;

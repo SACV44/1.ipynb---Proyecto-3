@@ -108,7 +108,7 @@ public class GestorEventos {
 	            throw new Exception("Debe ingresar el catálogo de palcos con su número de asientos");
 	        }
 
-	        LocalidadPalco localidadprop = new LocalidadPalco(idLocalidad, precio, eventoAsociado, "PALCO",capacidad, cantidadPalcos, tiquetesXPalco, asientos);
+	        LocalidadPalco localidadprop = new LocalidadPalco(idLocalidad, precio, eventoAsociado,capacidad, cantidadPalcos, tiquetesXPalco, asientos);
 
 	        eventoAsociado.agregarLocalidad(localidadprop);
 

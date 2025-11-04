@@ -127,7 +127,6 @@ public class EventoPersistencia implements IPersistenciaEvento {
                                 jLoc.getString("idLocalidad"),
                                 jLoc.getDouble("precio"),
                                 evento,
-                                "PALCO",
                                 jLoc.optInt("capacidad", 100),
                                 cantidadPalcos,
                                 tiquetesXPalco,

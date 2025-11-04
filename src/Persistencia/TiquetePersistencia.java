@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import evento.Evento;
@@ -72,7 +73,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
     }
 
 
-    private TiqueteSimple cargarTiqueteSimple(JSONObject jT, List<Evento> eventos) {
+    private TiqueteSimple cargarTiqueteSimple(JSONObject jT, List<Evento> eventos) throws Exception {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
         LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
@@ -95,7 +96,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
         return new TiqueteSimple(id, precio, fecha, hora, evento, localidad);
     }
 
-    private TiqueteNumerado cargarTiqueteNumerado(JSONObject jT, List<Evento> eventos) {
+    private TiqueteNumerado cargarTiqueteNumerado(JSONObject jT, List<Evento> eventos) throws Exception {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
         LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
@@ -172,7 +173,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
         );
     }
 
-    private TiqueteEntradaMultipleEvento cargarTiqueteMultipleEvento(JSONObject jT, List<Evento> eventos) {
+    private TiqueteEntradaMultipleEvento cargarTiqueteMultipleEvento(JSONObject jT, List<Evento> eventos) throws Exception {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
 
@@ -193,7 +194,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
         return new TiqueteEntradaMultipleEvento(id, precio, simples, idEventos, cantidadEventos);
     }
 
-    private TiqueteEntradaMultipleLugar cargarTiqueteMultipleLugar(JSONObject jT, List<Evento> eventos) {
+    private TiqueteEntradaMultipleLugar cargarTiqueteMultipleLugar(JSONObject jT, List<Evento> eventos) throws JSONException, Exception {
         String id = jT.getString("idTiquete");
         double precio = jT.getDouble("precio");
 

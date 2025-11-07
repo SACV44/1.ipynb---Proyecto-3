@@ -2,6 +2,7 @@ package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
@@ -51,8 +52,6 @@ class compraTests {
         ven.cambiarEstadoAprobado();
 
         ev = new Evento("musical", LocalDate.of(2026,5,1), LocalTime.of(20,0), "E6", ven, org, 30);
-        
-        
         
         
     }

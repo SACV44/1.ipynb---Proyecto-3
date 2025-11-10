@@ -1,7 +1,14 @@
+/reventa/
 /Persistencia/
-/tests/
 /consola/
 /evento/
 /finanzas/
+/tests/
+<<<<<<< HEAD
+/consola/
+/evento/
+/finanzas/
+=======
+>>>>>>> refs/remotes/origin/Checho22
 /tiquete/
 /usuario/

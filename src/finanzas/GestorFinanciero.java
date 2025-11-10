@@ -11,8 +11,7 @@ import tiquete.Tiquete;
 
 public class GestorFinanciero {
 	
-	public static ArrayList<Map<String, Object>> listadoFinanciero; //nuevo
-    
+	public static ArrayList<Map<String, Object>> listadoFinanciero = new ArrayList<>(); //nuevo
     
     public static void registrarTransaccion(Map<String, Object> datos) {
         listadoFinanciero.add(datos);

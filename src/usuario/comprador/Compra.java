@@ -50,11 +50,24 @@ public class Compra extends Transaccion {
 	private static Compra registrar(Comprador comprador, String medioPago, double total, List<? extends Tiquete> emitidos, Evento evento) {
 	    Compra tx = new Compra();
 	    tx.sellarCabecera(medioPago, total, comprador, emitidos);
+	    
 	    comprador.agregarTransaccion(tx);
 	    for (Tiquete t : emitidos) {
 	    		comprador.agregarTiquete(t);
 	    	}
-	    // TODO finanzas: postear venta aquí sin tocar compra (hook futuro)
+	    
+	    Map<String, Object> registro = new HashMap<>();    //Nuevo para finanzas
+	    registro.put("idTransaccion", tx.getId());
+	    registro.put("fechaHora", tx.getFechaHora());
+	    registro.put("fecha", tx.getFecha());
+	    registro.put("tipoPago", tx.getTipoPago());
+	    registro.put("montoTotal", tx.getMontoTotal());
+	    registro.put("usuario", tx.getUsuario());
+	    registro.put("tiquetesComprados", tx.getTiquetesComprados());
+	    registro.put("evento", evento);
+
+	    finanzas.GestorFinanciero.registrarTransaccion(registro);
+	    
 	    return tx;
 	}
 

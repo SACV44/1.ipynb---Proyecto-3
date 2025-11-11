@@ -10,6 +10,7 @@ import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
 import evento.venue.LocalidadPalco;
+import reventa.Contraoferta;
 import tiquete.Tiquete;
 import usuario.Administrador;
 import usuario.Usuario;
@@ -43,12 +44,12 @@ public class Comprador extends Usuario {
 		return historicoTiquetes;
 	}
 	
-	public void abonarSaldo(int monto) {     
+	public void abonarSaldo(double monto) {     
 	    if (monto < 0) throw new IllegalArgumentException("Monto negativo");
 	    this.saldoVirtual += monto;
 	}
 	
-	public void debitarSaldo(int monto) {          
+	public void debitarSaldo(double monto) {          
 	    if (monto < 0) {
 	    	throw new IllegalArgumentException("Monto negativo");
 	    }
@@ -145,4 +146,58 @@ public class Comprador extends Usuario {
 		return Reembolso.solicitar(idTiquete, this, motivo, inventario);
 	}
 		
+	
+	// ========== PARA MARKETPLACE, BORRAR (DESACTIVAR) OFERTA EN LOGREVENTA ===============
+	
+	public void desactivarOfertaEnLogReventa(String idOferta) throws Exception{
+		Map<String, Object> oferta = reventa.LogReventa.getOfertaPorIdEnLog(idOferta);
+		if (oferta == null) {
+	        throw new Exception("No existe una oferta con el ID proporcionado.");
+	    }
+		Object vendedorOriginal = oferta.get("vendedor");
+	    if (this.equals(vendedorOriginal)) {
+	        reventa.LogReventa.desactivarOfertaEnLog(idOferta);
+	    } else {
+	        throw new Exception("No tienes permiso para eliminar esta oferta.");
+	    }
+	}
+	
+	public void crearYPublicarUnaContraoferta(double precioContraoferta, String idDeOferta) {
+		Contraoferta contraoferta = new Contraoferta(this, precioContraoferta, idDeOferta);
+		contraoferta.publicarUnaContraoferta();	
+	}
+	
+	@SuppressWarnings("unchecked")
+	public void aceptarORechazarContraoferta(String idContraoferta, String idOferta, boolean aceptar) throws Exception{
+		Map<String, Object> oferta = reventa.LogReventa.getOfertaPorIdEnLog(idOferta);
+		Object vendedorOriginal = oferta.get("vendedor");
+
+		if (this.equals(vendedorOriginal)) {
+		ArrayList<Map<String, Object>> listaContraoferta = (ArrayList<Map<String, Object>>) oferta.get("contraofertas");
+		if (listaContraoferta == null) {
+	        throw new Exception("No existe una contraoferta con el ID proporcionado.");
+	    }
+		for (Map<String, Object> c : listaContraoferta) {
+	        if (c.get("id contraoferta").equals(idContraoferta)) {
+	        	if (aceptar == true) {
+	        		c.put("aceptacion", 1);   //aceptado
+	        		Comprador comprador = (Comprador) c.get("comprador");
+	        		double precioContraoferta = (double) c.get("precio contraofertado");
+	        		comprador.debitarSaldo(precioContraoferta);
+	        		reventa.LogReventa.desactivarOfertaEnLog(idOferta);   //tambien se desactiva, ya no esta disponible
+	        		this.abonarSaldo(precioContraoferta);
+	        		//agregar la transferencia del tiqeuteeeeeeee
+	        		break;
+	        	}
+	            if (aceptar == false) {
+	            	c.put("aceptacion", 2);  //rechazado
+	            }
+	        }
+	    }
+		
+		}
+	    else {
+	        throw new Exception("No tienes permiso para eliminar esta oferta.");
+	    }
+	}
 }

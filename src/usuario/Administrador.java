@@ -6,10 +6,18 @@ import java.util.List;
 import usuario.comprador.Reembolso;
 import usuario.comprador.Transaccion;
 
+import java.io.BufferedReader;
+import java.io.Console;
+import java.io.InputStreamReader;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
+import com.sun.java_cup.internal.runtime.Scanner;
+
+import Persistencia.CentralPersistencia;
+import finanzas.VisualizadorFinanzas;
 //import finanzas.EstadosFinanciero;
 //import finanzas.GestorFinanciero;
 
@@ -163,5 +171,76 @@ public class Administrador extends Usuario{
 	    	transaccionesRealizadas.add(tx);
 	    }
 	}
+	
+	public static void main(String[] args) {
+	    CentralPersistencia.cargarTodo(); // TODO: Checho funcion de cargar datos previos
+
+	    Console console = System.console();
+	    BufferedReader br = (console == null)
+	        ? new BufferedReader(new InputStreamReader(System.in)): null;
+
+	    System.out.println("=== BOLETAMASTER - CONSOLA ADMINISTRADOR ===");
+
+	    // Autenticación
+	    String login = readLine(console, br, "Usuario: ");
+	    String pass  = readLine(console, br, "Contraseña: ");
+	    Administrador admin = CentralPersistencia.getPersistenciaUsuario().getUsuarioPersistencia().validarAdministrador(login, pass);
+
+	    if (admin == null) {
+	        System.out.println("Credenciales inválidas. Fin del programa.");
+	        return;
+	    }
+
+	    int opcion = -1;
+	    while (opcion != 0) {
+	        System.out.println("""
+	            \n--- MENÚ ADMINISTRADOR ---
+	            1. Ver estado financiero general
+	            2. Ver estado financiero por evento
+	            3. Ver log del Marketplace
+	            0. Salir
+	            """);
+	        opcion = readInt(console, br, "Seleccione una opción: ");
+
+	        switch (opcion) {
+	            case 1 -> VisualizadorFinanzas.mostrarEstadoGeneral();
+	            case 2 -> {
+	                String idEv = readLine(console, br, "ID del evento: ");
+	                VisualizadorFinanzas.mostrarEstadoPorEvento(idEv);
+	            }
+	            case 3 -> System.out.println(reventa.LogReventa.getRegistro());
+	            case 0 -> System.out.println("Saliendo...");
+	            default -> System.out.println("Opción inválida.");
+	        }
+	    }
+
+	    CentralPersistencia.guardarTodo();
+	    System.out.println("Cambios guardados. Hasta pronto!");
+	}
+
+	// ===== utilidades de entrada =====
+	private static String readLine(Console c, BufferedReader br, String prompt) {
+	    try {
+	        if (c != null) {
+	            return c.readLine(prompt);
+	        } else {
+	            System.out.print(prompt);
+	            return br.readLine();
+	        }
+	    } catch (Exception e) {
+	        return "";
+	    }
+	}
+	private static int readInt(Console c, BufferedReader br, String prompt) {
+	    while (true) {
+	        try {
+	            String s = readLine(c, br, prompt);
+	            return Integer.parseInt(s.trim());
+	        } catch (Exception e) {
+	            System.out.println("Ingrese un número válido.");
+	        }
+	    }
+	}
+
 	
 }

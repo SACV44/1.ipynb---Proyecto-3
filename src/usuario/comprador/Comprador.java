@@ -1,17 +1,24 @@
 package usuario.comprador;
 
+import java.io.BufferedReader;
+import java.io.Console;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import Persistencia.CentralPersistencia;
 import evento.Evento;
 import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
 import evento.venue.LocalidadPalco;
 import reventa.Contraoferta;
+
+import reventa.LogReventa;
+import reventa.Oferta;
 import tiquete.Tiquete;
+import tiquete.TiqueteSimple;
 import usuario.Administrador;
 import usuario.Usuario;
 

@@ -27,4 +27,3 @@ public class CentralPersistencia {
             throw new IOException();
     }
 }
-

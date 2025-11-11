@@ -37,4 +37,12 @@ public class LogReventa {
 	public static ArrayList<Map<String, Object>> getRegistro(){
 		return registro;
 	}
+	
+	public static void desactivarOfertaEnLog(String idOferta) {   //borrra la oferta pero sigue existiendo en log, o sea solo se desactiva
+		for (Map<String, Object> r : registro) {
+	        if (r.get("id oferta").equals(idOferta)) {
+	            r.put("activo", false); 
+	        }
+	}
+}
 }

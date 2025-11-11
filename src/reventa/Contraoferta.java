@@ -1,6 +1,7 @@
 package reventa;
 
 import usuario.comprador.Cliente;
+import usuario.comprador.Comprador;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -11,13 +12,13 @@ import reventa.LogReventa;
 
 public class Contraoferta {
 
-	protected Cliente comprador;
+	protected Comprador comprador;
 	protected double precioContraoferta;
 	protected String idOferta;
 	protected String idContraoferta;
 	
 	
-	public Contraoferta(Cliente comprador, double precioContraoferta, String idOferta ) {
+	public Contraoferta(Comprador comprador, double precioContraoferta, String idOferta ) {
 		this.comprador = comprador;
 		this.precioContraoferta = precioContraoferta;
 		this.idOferta = idOferta;
@@ -25,32 +26,33 @@ public class Contraoferta {
 		
 	}
 	
-	public void publicarUnaContraoferta(Contraoferta contraoferta) {
-		
-		Map<String, Object> mapaContraoferta = new HashMap<>();
-		mapaContraoferta.put("id contraoferta", contraoferta.getIdContraoferta());
-		mapaContraoferta.put("comprador", contraoferta.getComprador());
-		mapaContraoferta.put("precio contraofertado", contraoferta.getPrecioContraoferta());
+	public void publicarUnaContraoferta() {
+	    Map<String, Object> mapaContraoferta = new HashMap<>();
+	    mapaContraoferta.put("id contraoferta", this.idContraoferta);
+	    mapaContraoferta.put("comprador", this.comprador);
+	    mapaContraoferta.put("precio contraofertado", this.precioContraoferta);
+	    mapaContraoferta.put("aceptacion", 0); // 0 = no visto, 1 = aceptado, 2 = rechazado
 
-		for (Map<String, Object> r : LogReventa.getRegistro()) {
-	        if (r.get("id oferta").equals(idOferta)) {
-	        	Object obj = r.get("contraofertas");
-
+	    for (Map<String, Object> r : LogReventa.getRegistro()) {
+	        if (r.get("id oferta").equals(this.idOferta)) {
+	            Object obj = r.get("contraofertas");
 	            if (obj instanceof java.util.List<?>) {
-	                @SuppressWarnings("unchecked")											//toca cambiar de objeto a lista ya que obj  no tiene add()
+	                @SuppressWarnings("unchecked")
 	                java.util.List<Map<String, Object>> listaContraofertas =
-	                    (java.util.List<Map<String, Object>>) obj;
+	                        (java.util.List<Map<String, Object>>) obj;
 	                listaContraofertas.add(mapaContraoferta);
 	            }
 	        }
 	    }
-	    
 	}
 	
 	private String getIdContraoferta() {
 		return idContraoferta;
 	}
-	private Cliente getComprador() {
+	private String getIdOferta() {
+		return idOferta;
+	}
+	private Comprador getComprador() {
 		return comprador;
 	}
 	private double getPrecioContraoferta() {

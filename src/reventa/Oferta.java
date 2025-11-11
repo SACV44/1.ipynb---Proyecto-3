@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 import tiquete.Tiquete;
-import usuario.comprador.Cliente;
+import usuario.comprador.Comprador;
 import reventa.LogReventa;
 
 
@@ -12,11 +12,11 @@ public class Oferta {
 
 	protected String idOferta;
 	protected Tiquete tiquete;
-	protected Cliente vendedor;
+	protected Comprador vendedor;
 	protected double precio;
 	protected LocalDateTime fechaCreacion;
 	
-	public Oferta(Tiquete tiquete, Cliente vendedor, double precio) {
+	public Oferta(Tiquete tiquete, Comprador vendedor, double precio) {
 		this.setTiquete(tiquete);
 		this.setVendedor(vendedor);
 		this.setPrecio(precio);
@@ -51,11 +51,11 @@ public class Oferta {
 		this.tiquete = tiquete;
 	}
 
-	public Cliente getVendedor() {
+	public Comprador getVendedor() {
 		return vendedor;
 	}
 
-	public void setVendedor(Cliente vendedor) {
+	public void setVendedor(Comprador vendedor) {
 		this.vendedor = vendedor;
 	}
 

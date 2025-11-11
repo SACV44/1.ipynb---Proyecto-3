@@ -93,7 +93,7 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
         try (PrintWriter pw = new PrintWriter(archivo)) {
             arr.write(pw, 2, 0);
         }
-        System.out.println("✅ Archivo guardado en: " + new File(archivo).getAbsolutePath());
+        System.out.println("Archivo guardado en: " + new File(archivo).getAbsolutePath());
 
     }
 }

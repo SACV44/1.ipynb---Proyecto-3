@@ -49,7 +49,7 @@ public class Comprador extends Usuario {
 	    this.saldoVirtual += monto;
 	}
 	
-	public void debitarSaldo(int monto) {          
+	public void debitarSaldo(double monto) {          
 	    if (monto < 0) {
 	    	throw new IllegalArgumentException("Monto negativo");
 	    }
@@ -182,9 +182,11 @@ public class Comprador extends Usuario {
 	        	if (aceptar == true) {
 	        		c.put("aceptacion", 1);   //aceptado
 	        		Comprador comprador = (Comprador) c.get("comprador");
+	        		double precioContraoferta = (double) c.get("precio contraofertado");
+	        		comprador.debitarSaldo(precioContraoferta);
 	        		reventa.LogReventa.desactivarOfertaEnLog(idOferta);   //tambien se desactiva, ya no esta disponible
-	        		double precioContraofertado = (double) c.get("precio contraofertado");
-	        		this.abonarSaldo(precioContraofertado);
+	        		this.abonarSaldo(precioContraoferta);
+	        		//agregar la transferencia del tiqeuteeeeeeee
 	        		break;
 	        	}
 	            if (aceptar == false) {

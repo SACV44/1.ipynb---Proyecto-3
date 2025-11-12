@@ -269,8 +269,6 @@ public class EmisorTiquetes {
 	}
 	
 	
-	
-	
 	public static String generarIdPaquete () {
 		String idPaquete;
 	    

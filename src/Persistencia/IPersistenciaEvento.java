@@ -4,6 +4,6 @@ import java.util.List;
 import evento.Evento;
 
 public interface IPersistenciaEvento {
-	 void cargar(String archivo, List<Evento> eventos) throws IOException, Exception;
-	 void salvar(String archivo, List<Evento> eventos) throws IOException;
+	 public void cargar(String archivo, List<Evento> eventos) throws IOException, Exception;
+	 public void salvar(String archivo, List<Evento> eventos) throws IOException;
 	}

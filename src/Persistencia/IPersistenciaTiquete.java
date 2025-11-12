@@ -4,6 +4,6 @@ import java.util.List;
 import tiquete.Tiquete;
 
 public interface IPersistenciaTiquete {
-    void cargar(String archivo, List<Tiquete> tiquetes) throws IOException, Exception;
-    void salvar(String archivo, List<Tiquete> tiquetes) throws IOException;
+    public void cargar(String archivo, List<Tiquete> tiquetes) throws IOException, Exception;
+    public void salvar(String archivo, List<Tiquete> tiquetes) throws IOException;
 }

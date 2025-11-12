@@ -5,5 +5,5 @@ import java.util.List;
 
 public interface IPersistenciaUsuario {
     public void cargar(String archivo, List<Usuario> usuarios) throws IOException, Exception;
-    void salvar(String archivo, List<Usuario> usuarios) throws IOException;
+    public void salvar(String archivo, List<Usuario> usuarios) throws IOException;
 }

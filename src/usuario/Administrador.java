@@ -3,6 +3,7 @@ package usuario;
 import java.util.List;
 
 
+
 import usuario.comprador.Reembolso;
 import usuario.comprador.Transaccion;
 
@@ -16,7 +17,6 @@ import java.util.Map;
 
 import org.json.JSONObject;
 
-import com.sun.java_cup.internal.runtime.Scanner;
 
 import Persistencia.CentralPersistencia;
 import Persistencia.UsuarioPersistencia;

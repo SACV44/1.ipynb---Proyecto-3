@@ -1,66 +1,37 @@
 package Persistencia;
 
 import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
 
 /**
  * Clase utilitaria para leer y escribir archivos JSON genéricos.
  */
 public class GestorArchivos {
 
-    private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+	public static JSONArray readArrayOrEmpty(Path p) throws java.io.IOException {
+	    if (p == null || !Files.exists(p)) return new JSONArray();
+	    String s = Files.readString(p);
+	    if (s == null || s.isBlank()) return new JSONArray();
+	    return new JSONArray(s);
+	}
 
-    /**
-     * Guarda una lista de objetos en formato JSON.
-     */
-    public static <T> void guardarLista(String rutaArchivo, List<T> lista) {
-        try (FileWriter writer = new FileWriter(rutaArchivo)) {
-            gson.toJson(lista, writer);
-        } catch (IOException e) {
-            System.err.println("❌ Error guardando archivo JSON: " + rutaArchivo);
-            e.printStackTrace();
-        }
-    }
+	public static JSONObject readObjectOrEmpty(Path p) throws java.io.IOException {
+	    if (p == null || !Files.exists(p)) return new JSONObject();
+	    String s = Files.readString(p);
+	    if (s == null || s.isBlank()) return new JSONObject();
+	    return new JSONObject(s);
+	}
 
-    /**
-     * Carga una lista de objetos desde un archivo JSON.
-     */
-    public static <T> List<T> cargarLista(String rutaArchivo, Class<T> clase) {
-        try (FileReader reader = new FileReader(rutaArchivo)) {
-            return gson.fromJson(reader, TypeToken.getParameterized(List.class, clase).getType());
-        } catch (IOException e) {
-            System.out.println("⚠️ Archivo no encontrado o vacío: " + rutaArchivo);
-            return new java.util.ArrayList<>();
-        }
-    }
+	public static void writeAtomically(Path p, String json) throws java.io.IOException {
+	    if (p.getParent() != null) Files.createDirectories(p.getParent());
+	    Path tmp = Path.of(p.toString() + ".tmp");
+	    Files.writeString(tmp, json);
+	    Files.move(tmp, p, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+	}
 
-    /**
-     * Guarda un objeto único en formato JSON.
-     */
-    public static <T> void guardarObjeto(String rutaArchivo, T objeto) {
-        try (FileWriter writer = new FileWriter(rutaArchivo)) {
-            gson.toJson(objeto, writer);
-        } catch (IOException e) {
-            System.err.println("❌ Error guardando archivo JSON: " + rutaArchivo);
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Carga un objeto único desde JSON.
-     */
-    public static <T> T cargarObjeto(String rutaArchivo, Class<T> clase) {
-        try (FileReader reader = new FileReader(rutaArchivo)) {
-            return gson.fromJson(reader, clase);
-        } catch (IOException e) {
-            System.out.println("⚠️ No se pudo cargar el archivo: " + rutaArchivo);
-            return null;
-        }
-    }
 }

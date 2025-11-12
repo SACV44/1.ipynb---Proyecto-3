@@ -1,12 +1,21 @@
-package Persistencia;
+package src.Persistencia;
 
 import java.io.IOException;
+
+import Persistencia.EventoPersistencia;
+import Persistencia.IPersistenciaEvento;
+import Persistencia.IPersistenciaTiquete;
+import Persistencia.IPersistenciaUsuario;
+import Persistencia.TiquetePersistencia;
+import Persistencia.UsuarioPersistencia;
+
+
 
 public class CentralPersistencia {
 
     public static final String JSON = "JSON";
 
-    public static IPersistenciaUsuario getPersistenciaUsuario(String tipoArchivo) throws IOException {
+    public static UsuarioPersistencia getPersistenciaUsuario(String tipoArchivo) throws IOException {
         if (JSON.equals(tipoArchivo))
             return new UsuarioPersistencia();
         else

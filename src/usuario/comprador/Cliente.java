@@ -18,7 +18,7 @@ import reventa.LogReventa;
 import reventa.Oferta;
 import tiquete.Tiquete;
 import tiquete.TiqueteDeluxe;
-import usuario.Usuario;
+import usuario.Usuario; //A
 
 public class Cliente extends Comprador {
 	// Funciona el fork?

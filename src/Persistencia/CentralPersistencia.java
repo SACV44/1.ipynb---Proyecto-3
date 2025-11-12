@@ -22,14 +22,14 @@ public class CentralPersistencia {
             throw new IOException();
     }
 
-    public static IPersistenciaEvento getPersistenciaEvento(String tipoArchivo) throws IOException {
+    public static EventoPersistencia getPersistenciaEvento(String tipoArchivo) throws IOException {
         if (JSON.equals(tipoArchivo))
             return new EventoPersistencia();
         else
             throw new IOException();
     }
 
-    public static IPersistenciaTiquete getPersistenciaTiquete(String tipoArchivo) throws IOException {
+    public static TiquetePersistencia getPersistenciaTiquete(String tipoArchivo) throws IOException {
         if (JSON.equals(tipoArchivo))
             return new TiquetePersistencia();
         else

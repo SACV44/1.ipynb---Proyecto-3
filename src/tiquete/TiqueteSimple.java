@@ -3,6 +3,8 @@ package tiquete;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import org.json.JSONObject;
+
 import evento.Evento;
 import evento.venue.Localidad;
 
@@ -50,6 +52,18 @@ public class TiqueteSimple extends Tiquete {
 
 	public Localidad getLocalidadTiquete() {
 		return localidadTiquete;
+	}
+	
+	public JSONObject toJSON() {
+	    JSONObject json = new JSONObject();
+	    json.put("idTiquete", getIdTiquete());
+	    json.put("precio", getPrecio());
+	    json.put("fecha", fecha.toString());
+	    json.put("hora", hora.toString());
+	    json.put("eventoId", eventoAsociado.getIdEvento());
+	    json.put("localidadId", localidadTiquete.getIdLocalidad());
+	    json.put("paqueteId", paqueteAsociado != null ? paqueteAsociado.getIdTiquete() : JSONObject.NULL);
+	    return json;
 	}
 	
 	

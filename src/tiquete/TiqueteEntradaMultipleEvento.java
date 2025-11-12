@@ -2,6 +2,9 @@ package tiquete;
 
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class TiqueteEntradaMultipleEvento extends TiqueteCompuesto{
 
 	private List<String> idEventos;
@@ -27,6 +30,20 @@ public class TiqueteEntradaMultipleEvento extends TiqueteCompuesto{
 		return cantidadEventos;
 	}
 	
+	@Override
+	public JSONObject toJSON() {
+	    JSONObject json = new JSONObject();
+	    json.put("idTiquete", getIdTiquete());
+	    json.put("precio", getPrecio());
+	    json.put("idEventos", new JSONArray(idEventos));
+	    json.put("cantidadEventos", cantidadEventos);
+	    JSONArray tiqueteIds = new JSONArray();
+	    for (TiqueteSimple t : getTiquetes()) {
+	        tiqueteIds.put(t.getIdTiquete());
+	    }
+	    json.put("tiqueteIds", tiqueteIds);
+	    return json;
+	}
 	
 	
 	

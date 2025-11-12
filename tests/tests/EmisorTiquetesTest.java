@@ -15,11 +15,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import evento.Evento;
+import evento.GestorEventos;
 import evento.venue.LocalidadBasica;
 import evento.venue.LocalidadNumerada;
 import evento.venue.LocalidadPalco;
 import evento.venue.Venue;
 import tiquete.EmisorTiquetes;
+import tiquete.TiqueteDeluxe;
 import tiquete.TiqueteEntradaMultipleEvento;
 import tiquete.TiqueteEntradaMultipleLugar;
 import tiquete.TiqueteNumerado;
@@ -253,7 +255,7 @@ class EmisorTiquetesTest {
     @DisplayName("emitirPaseTemporada: falla si algún evento no tiene disponibilidad suficiente")
     @Test
     
-    void testEmitirPaseTemporada2() throws Exception {
+    public void testEmitirPaseTemporada2() throws Exception {
     	
         Evento escaso = new Evento("SMALL", LocalDate.of(2025,3,1), LocalTime.of(17,0), "E4", venue2, org1, 1);
         escaso.addEventoBorrador();
@@ -268,6 +270,7 @@ class EmisorTiquetesTest {
 
         assertThrows(Exception.class, () -> EmisorTiquetes.emitirPaseTemporada(Arrays.asList(evento1, escaso), cant, 300000));
     }
+    
     
     
     

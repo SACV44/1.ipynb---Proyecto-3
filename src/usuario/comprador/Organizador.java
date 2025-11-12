@@ -10,6 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 //import java.util.Map;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import Persistencia.CentralPersistencia;
 import evento.Evento;
 import evento.GestorEventos;
@@ -59,6 +62,23 @@ public class Organizador extends Comprador {
     public void setIdentificacion(String idOrganizador) {
         this.idOrganizador = idOrganizador;
     }
+    
+
+@Override
+public JSONObject toJSON() {
+    JSONObject json = new JSONObject();
+    json.put("idOrganizador", idOrganizador);
+    json.put("nombre", getNombre());
+    json.put("apellidos", getApellidos());
+    json.put("fechaNacimiento", getFechaNacimiento().toString());
+    json.put("login", getLogin());
+    json.put("password", getPassword());
+    json.put("correo", getCorreo());
+    JSONArray ev = new JSONArray();
+    for (Evento e : eventosCreados) ev.put(e.getIdEvento());
+    json.put("eventosCreadosIds", ev);
+    return json;
+}
     
     
 }

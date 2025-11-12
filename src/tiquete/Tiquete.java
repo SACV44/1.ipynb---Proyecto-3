@@ -1,6 +1,8 @@
 package tiquete;
 
 
+import org.json.JSONObject;
+
 import evento.venue.Descuento;
 import usuario.comprador.Comprador;
 
@@ -67,5 +69,14 @@ public abstract class Tiquete {
 	public void marcarTransferido() { 
 		this.estado = EstadoTiquete.TRANSFERIDO; 
 	} 
+	
+	
+	public JSONObject toJSON() {
+	    JSONObject json = new JSONObject();
+	    json.put("idTiquete", idTiquete);
+	    json.put("precio", precio);
+	    json.put("estado", estado.name());
+	    return json;
+	}
 	
 }

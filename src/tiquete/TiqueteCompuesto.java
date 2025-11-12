@@ -2,6 +2,9 @@ package tiquete;
 
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -38,6 +41,19 @@ public class TiqueteCompuesto extends Tiquete {
 	public List<TiqueteSimple> getTiquetes() {
 		return tiquetes;
 	}
+	
+	public JSONObject toJSON() {
+	    JSONObject json = new JSONObject();
+	    json.put("idTiquete", getIdTiquete());
+	    json.put("precio", getPrecio());
+	    JSONArray tiqueteIds = new JSONArray();
+	    for (TiqueteSimple t : getTiquetes()) {
+	        tiqueteIds.put(t.getIdTiquete());
+	    }
+	    json.put("tiqueteIds", tiqueteIds);
+	    return json;
+	}
+
 
 	
 }

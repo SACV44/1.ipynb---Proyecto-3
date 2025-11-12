@@ -27,5 +27,17 @@ public class Cliente extends Comprador {
 		super(nombre, apellidos, fechaNacimiento, login, password, correo);
 	}
 	
+	@Override
+	public JSONObject toJSON() {
+	    JSONObject json = new JSONObject();
+	    json.put("nombre", getNombre());
+	    json.put("apellidos", getApellidos());
+	    json.put("fechaNacimiento", getFechaNacimiento().toString());
+	    json.put("login", getLogin());
+	    json.put("password", getPassword());
+	    json.put("correo", getCorreo());
+	    return json;
+	}
+	
 	
 }

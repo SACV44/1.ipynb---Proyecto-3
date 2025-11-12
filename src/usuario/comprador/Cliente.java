@@ -5,7 +5,10 @@ import java.io.Console;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.json.JSONObject;
+
 import Persistencia.CentralPersistencia;
+import Persistencia.UsuarioPersistencia;
 import reventa.Contraoferta;
 import reventa.LogReventa;
 import reventa.Oferta;
@@ -63,9 +66,14 @@ public class Cliente extends Comprador {
 	        }
 	    }
 
-	    CentralPersistencia.guardarTodo();
+	    //CentralPersistencia.guardarTodo();
 	    System.out.println("Cambios guardados. Hasta pronto!");
+	    UsuarioPersistencia.guardarUsuario(this.toJSON());
 	}
+	public JSONObject toJSON() {
+		JSONObject obj = super.toJSON(); 
+		obj.put("tipo", "Cliente"); 
+		return obj; }
 
 	// ===== flujos =====
 	private static void verMisTiquetes(Comprador comp) {

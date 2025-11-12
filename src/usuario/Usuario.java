@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONObject;
+
 public class Usuario {
 	
 	private String nombre;
@@ -40,6 +42,17 @@ public class Usuario {
 		} 
 	
 	}
+	public JSONObject toJSON() {
+        JSONObject obj = new JSONObject();
+        obj.put("nombre", nombre);
+        obj.put("apellidos", apellidos);
+        obj.put("correo", correo);
+        obj.put("login", login);
+        obj.put("password", password);
+        //obj.put("tipo", ");
+        obj.put("fechaNacimiento", fechaNacimiento.toString());
+        return obj;
+    }
 	
 	public boolean verificarPassword(String intento) {
 	    if (intento == null) {

@@ -14,9 +14,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.json.JSONObject;
+
 import com.sun.java_cup.internal.runtime.Scanner;
 
 import Persistencia.CentralPersistencia;
+import Persistencia.UsuarioPersistencia;
 import finanzas.VisualizadorFinanzas;
 //import finanzas.EstadosFinanciero;
 //import finanzas.GestorFinanciero;
@@ -41,16 +44,35 @@ public class Administrador extends Usuario{
 		this.cargoServicio = cargoServicio;
 		this.maxTiquetesTransaccion = maxTiquetesTransaccion;
 		this.costoEmisionFijo = costoEmisionFijo;
-		this.sobrecargosPorTipo = new HashMap<String, Double>();
+		this.sobrecargosPorTipo = sobrecargosPorTipo;
 		
-		sobrecargosPorTipo.put("musical", 0.1);
-        sobrecargosPorTipo.put("cultural", 0.1);
-        sobrecargosPorTipo.put("deportivo", 0.1);
-        sobrecargosPorTipo.put("religioso", 0.1);
-		
+//		sobrecargosPorTipo.put("musical", 0.1);
+//        sobrecargosPorTipo.put("cultural", 0.1);
+//        sobrecargosPorTipo.put("deportivo", 0.1);
+//        sobrecargosPorTipo.put("religioso", 0.1);
+//		
 		this.adminId = generarAdminId();
-	}
+		UsuarioPersistencia.guardarUsuario(this.toJSON());
 
+	}
+	
+
+	
+	@Override 
+	public JSONObject toJSON() {// para persistencia 
+		JSONObject obj = super.toJSON();
+		obj.put("cargo servicio", cargoServicio); 
+		obj.put("maximo tiquetes transaccion", maxTiquetesTransaccion);
+		obj.put("costo de emision fijo", costoEmisionFijo); 
+		obj.put("sobrecargos por tipo", sobrecargosPorTipo); 
+		obj.put("tipo", "Administrador"); 
+		return obj; } 
+	public void setSobrecargosPorTipo(Administrador administrador, double pMusical, double pCultural, double pDeportivo, double pReligioso) { 
+		administrador.sobrecargosPorTipo.put("musical", pMusical); 
+		administrador.sobrecargosPorTipo.put("cultural", pCultural); 
+		administrador.sobrecargosPorTipo.put("deportivo",pDeportivo); 
+		administrador.sobrecargosPorTipo.put("religioso", pReligioso); }
+	
 	
 	/*
 	 * public double getSobrecargoSegunEvento(String tipoEvento) throws Exception {

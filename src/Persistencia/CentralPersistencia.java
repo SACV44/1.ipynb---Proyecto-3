@@ -1,4 +1,4 @@
-package src.Persistencia;
+package Persistencia;
 
 import java.io.IOException;
 

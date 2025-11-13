@@ -1,65 +1,89 @@
 [
   {
-    "idTiquete": "T1",
-    "precio": 120,
-    "estado": "ACTIVO",
-    "tipo": "TiqueteSimple",
     "fecha": "2025-12-20",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
     "hora": "20:00",
     "idEvento": "EV001",
+    "idTiquete": "T1",
     "idLocalidad": "BAS1"
   },
-
   {
-    "idTiquete": "T2",
-    "precio": 250,
-    "estado": "ACTIVO",
-    "tipo": "TiqueteNumerado",
     "fecha": "2025-12-20",
+    "precio": 250,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteNumerado",
     "hora": "20:00",
     "idEvento": "EV001",
-    "idLocalidad": "NUM1",
-    "asiento": "A1"
+    "asiento": "A1",
+    "idTiquete": "T2",
+    "idLocalidad": "NUM1"
   },
-
   {
-    "idTiquete": "T3",
+    "fecha": "2025-12-20",
     "precio": 450,
     "estado": "TRANSFERIDO",
     "tipo": "TiqueteDeluxe",
-    "fecha": "2025-12-20",
     "hora": "20:00",
     "idEvento": "EV001",
+    "idTiquete": "T3",
     "idLocalidad": "NUM1",
-    "beneficios": ["Meet & Greet", "Backstage"],
-    "mercancia": ["Camiseta", "Poster"]
+    "beneficios": [
+      "Meet & Greet",
+      "Backstage"
+    ],
+    "mercancia": [
+      "Camiseta",
+      "Poster"
+    ]
   },
-
   {
-    "idTiquete": "T4",
-    "precio": 600,
-    "estado": "ACTIVO",
-    "tipo": "TiqueteEntradaMultipleLugar",
     "componentes": ["T1"],
-    "idLocalidad": "PAL1",
-    "idPalco": 1
+    "precio": 600,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteEntradaMultipleLugar",
+    "idPalco": 1,
+    "idTiquete": "T4"
   },
-
   {
-    "idTiquete": "T5",
+    "componentes": [
+      "T1",
+      "T2"
+    ],
     "precio": 300,
-    "estado": "ACTIVO",
+    "estado": "EMITIDO",
     "tipo": "TiqueteCompuesto",
-    "componentes": ["T1", "T2"]
+    "idTiquete": "T5"
   },
-
   {
-    "idTiquete": "T6",
+    "componentes": ["T1"],
+    "idEventos": ["EV001"],
+    "cantidadEventos": 1,
     "precio": 350,
     "estado": "ANULADO",
     "tipo": "TiqueteEntradaMultipleEvento",
-    "componentes": ["T1"],
-    "idEventos": ["EV001"],
-    "cantidadEventos": 1
+    "idTiquete": "T6"
+  },
+  {
+    "fecha": "2025-12-20",
+    "precio": 250,
+    "estado": "TRANSFERIDO",
+    "tipo": "TiqueteNumerado",
+    "hora": "20:00",
+    "idEvento": "EV001",
+    "asiento": "A1",
+    "idTiquete": "N8423655",
+    "idLocalidad": "NUM1"
+  },
+  {
+    "fecha": "2025-12-20",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "EV001",
+    "idTiquete": "37670839",
+    "idLocalidad": "BAS1"
   }
 ]

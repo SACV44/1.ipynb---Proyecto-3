@@ -38,104 +38,103 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
         }
 
         JSONArray arr = new JSONArray(contenido);
+        System.out.println("[UsuarioPersistencia] Se cargaron " + arr.length() + " usuarios desde " + archivo);
 
         for (int i = 0; i < arr.length(); i++) {
 
             JSONObject j = arr.getJSONObject(i);
 
-            // Validar
-            if (!j.has("nombre") || !j.has("apellidos") ||
-                !j.has("fechaNacimiento") || !j.has("login") ||
-                !j.has("password") || !j.has("correo")) {
+            String tipo       = j.optString("tipo", "Cliente");
+            String nombre     = j.optString("nombre", null);
+            String apellidos  = j.optString("apellidos", null);
+            String fechaStr   = j.optString("fechaNacimiento", null);
+            LocalDate fechaNac = (fechaStr == null || fechaStr.isBlank()) ? null : LocalDate.parse(fechaStr);
+            String login      = j.optString("login", null);
+            String password   = j.optString("password", null);
+            String correo     = j.optString("correo", null);
 
-                System.out.println("[UsuarioPersistencia] Entrada de usuarios.json ignorada por campos incompletos en índice " + i + ": " + j);
+            if (login == null) {
+                System.out.println("[UsuarioPersistencia] Usuario sin login en posición " + i + ". Se omite.");
                 continue;
             }
-
-            String tipo       = j.optString("tipo", "Cliente");
-            String nombre     = j.getString("nombre");
-            String apellidos  = j.getString("apellidos");
-            LocalDate fechaNac = LocalDate.parse(j.getString("fechaNacimiento"));
-            String login      = j.getString("login");
-            String password   = j.getString("password");
-            String correo     = j.getString("correo");
 
             Usuario u = null;
 
             switch (tipo.toLowerCase()) {
 
-                case "administrador": {
-                    double cargoServicio     = j.optDouble("cargoServicio", 0.10);
-                    int maxT                 = j.optInt("maxTiquetesTransaccion", 4);
-                    double costoEmisionFijo  = j.optDouble("costoEmisionFijo", 0.0);
+            case "administrador": {
+                // claves nuevas
+                double cargoServicio = j.optDouble("cargoServicio",
+                        j.optDouble("cargo servicio", 0.1));
+                int maxT = j.optInt("maxTiquetesTransaccion",
+                        j.optInt("maximo tiquetes transaccion", 4));
+                double costoEmisionFijo = j.optDouble("costoEmisionFijo",
+                        j.optDouble("costo de emision fijo", 0.0));
 
-                    Map<String, Double> sobrecargos = new HashMap<>();
-
-                    if (j.has("sobrecargosPorTipo")) {
-                        JSONObject jMap = j.getJSONObject("sobrecargosPorTipo");
-                        for (String key : jMap.keySet()) {
-                            sobrecargos.put(key, jMap.getDouble(key));
-                        }
+                Map<String, Double> sobrecargos = new HashMap<>();
+                // mapa viejo 
+                JSONObject jMapViejo = j.optJSONObject("sobrecargos por tipo");
+                if (jMapViejo != null) {
+                    for (String key : jMapViejo.keySet()) {
+                        sobrecargos.put(key, jMapViejo.getDouble(key));
                     }
-
-                    u = new Administrador(
-                            nombre,
-                            apellidos,
-                            fechaNac,
-                            login,
-                            password,
-                            correo,
-                            cargoServicio,
-                            maxT,
-                            costoEmisionFijo,
-                            sobrecargos
-                    );
-                    break;
                 }
 
-                case "organizador": {
-                    Organizador o = new Organizador(
-                            nombre,
-                            apellidos,
-                            fechaNac,
-                            login,
-                            password,
-                            correo
-                    );
-                    // rest
-                    if (j.has("idOrganizador")) {
-                        o.setIdentificacion(j.getString("idOrganizador"));
-                    }
-                    u = o;
-                    break;
-                }
-
-                case "cliente":
-                default: {
-                    u = new Cliente(
-                            nombre,
-                            apellidos,
-                            fechaNac,
-                            login,
-                            password,
-                            correo
-                    );
-                    break;
-                }
+                u = new Administrador(
+                        nombre,
+                        apellidos,
+                        fechaNac,
+                        login,
+                        password,
+                        correo,
+                        cargoServicio,
+                        maxT,
+                        costoEmisionFijo,
+                        sobrecargos
+                );
+                break;
             }
 
-            // Saldo
-            if (u instanceof Comprador && j.has("saldoVirtual")) {
+            case "organizador": {
+                Organizador o = new Organizador(
+                        nombre,
+                        apellidos,
+                        fechaNac,
+                        login,
+                        password,
+                        correo
+                );
+                if (j.has("idOrganizador")) {
+                    o.setIdentificacion(j.getString("idOrganizador"));
+                }
+                u = o;
+                break;
+            }
+
+            case "cliente":
+            default: {
+                u = new Cliente(
+                        nombre,
+                        apellidos,
+                        fechaNac,
+                        login,
+                        password,
+                        correo
+                );
+                break;
+            }
+            }
+
+            // Restaurar saldoVirtual
+            if (u instanceof Comprador c) {
                 int saldo = j.optInt("saldoVirtual", 0);
                 if (saldo > 0) {
-                    ((Comprador) u).abonarSaldo(saldo);
+                    c.abonarSaldo(saldo);
                 }
             }
 
             usuarios.add(u);
         }
-
-        System.out.println("[UsuarioPersistencia] Se cargaron " + usuarios.size() + " usuarios desde " + archivo);
     }
 
     @Override
@@ -159,23 +158,27 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
                 j.put("cargoServicio", a.getCargoServicio());
                 j.put("maxTiquetesTransaccion", a.getMaxTiquetesTransaccion());
                 j.put("costoEmisionFijo", a.getCostoEmisionFijo());
-                j.put("adminId", a.getAdminId());
 
+                Map<String, Double> mapa = a.getSobrecargosPorTipo();
+                if (mapa != null) {
+                    j.put("sobrecargos por tipo", new JSONObject(mapa));
+                }
 
-                j.put("saldoVirtual", 0);
-            }
+                j.put("adminId", a.getAdminId()); 
 
-
-             else if (u instanceof Organizador o) {
-                j.put("tipo", "Organizador");
-                j.put("idOrganizador", o.getIdentificacion());
-                if (o instanceof Comprador c) {
+                if (u instanceof Comprador c) {
                     j.put("saldoVirtual", c.getSaldoVirtual());
                 }
+
+            } else if (u instanceof Organizador o) {
+                j.put("tipo", "Organizador");
+                j.put("idOrganizador", o.getIdentificacion());
+                j.put("saldoVirtual", o.getSaldoVirtual());
 
             } else if (u instanceof Cliente c) {
                 j.put("tipo", "Cliente");
                 j.put("saldoVirtual", c.getSaldoVirtual());
+
             } else {
                 j.put("tipo", "Usuario");
             }
@@ -186,7 +189,5 @@ public class UsuarioPersistencia implements IPersistenciaUsuario {
         try (PrintWriter pw = new PrintWriter(archivo)) {
             arr.write(pw, 2, 0);
         }
-
-        System.out.println("[UsuarioPersistencia] Usuarios guardados en " + archivo);
     }
 }

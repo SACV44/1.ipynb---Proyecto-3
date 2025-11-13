@@ -93,6 +93,7 @@ public class Cliente extends Comprador {
 		pUsu.cargar(R_USUARIOS, usuarios);
 		pEv.cargar(R_EVENTOS, eventos);
 		pTiq.cargar(R_TIQUETES, tiquetes);
+		
 
 		// Cargar listado financiero si existe
 		if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {

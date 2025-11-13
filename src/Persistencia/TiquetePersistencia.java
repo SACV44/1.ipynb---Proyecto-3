@@ -269,10 +269,15 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 jT.put("cantidadEventos", tme.getCantidadEventos());
             }
 
+         // ------- Compuestos / múltiple por lugar -------
             if (t instanceof TiqueteEntradaMultipleLugar tml) {
-                jT.put("idLocalidad", tml.getIdLocalidad().getIdLocalidad());
+                Localidad loc = tml.getIdLocalidad();
+                if (loc != null) {
+                    jT.put("idLocalidad", loc.getIdLocalidad());
+                }
                 jT.put("idPalco", tml.getIdPalco());
             }
+
 
             arr.put(jT);
         }

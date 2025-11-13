@@ -18,13 +18,25 @@ public class Usuario {
 	private static List<String> loginsRegistrados = new ArrayList<String>();
 	private static List<String> correosRegistrados = new ArrayList<String>();
 	
-	public Usuario(String nombre, String apellidos, LocalDate fechaNacimiento, String login, String password,
-			String correo) throws Exception {
-		super();
-		this.nombre = nombre;
-		this.apellidos = apellidos;
-		this.fechaNacimiento = fechaNacimiento;
+	public Usuario(String nombre, String apellidos, LocalDate fechaNacimiento,
+            String login, String password, String correo) throws Exception {
+
+		/*
+		 * if (loginsRegistrados.contains(login)) { throw new
+		 * Exception("El login ingresado ya está en uso"); }
+		 */
 		
+		 this.nombre = nombre;
+		 this.apellidos = apellidos;
+		 this.fechaNacimiento = fechaNacimiento;
+		
+		 this.login = login;        // ←← IMPORTANTE, NO LO TENÍAS
+		 this.password = password;  // ←← IMPORTANTE
+		 this.correo = correo;      // ←← IMPORTANTE
+		
+		 Usuario.loginsRegistrados.add(login);
+	}
+
 		/*
 		 * // if (loginsRegistrados.contains(login)) { // throw new
 		 * Exception("El login ingresado ya está en uso"); // } else { // this.login =
@@ -33,7 +45,6 @@ public class Usuario {
 		 * ("El correo ingresado ya se encuentra en uso"); // } else { // this.correo =
 		 * correo; // correosRegistrados.add(correo); // }
 		 */	
-	}
 	
 	public JSONObject toJSON() {
         JSONObject obj = new JSONObject();

@@ -1,41 +1,37 @@
 [
   {
-    "tipo": "Cliente",
-    "nombre": "Juan",
     "apellidos": "Perez",
-    "fechaNacimiento": "2000-01-01",
-    "login": "cli",
     "password": "123",
+    "tipo": "Cliente",
+    "saldoVirtual": 51961,
+    "fechaNacimiento": "2000-01-01",
     "correo": "cli@mail.com",
-    "saldoVirtual": 50000
+    "login": "cli",
+    "nombre": "Juan"
   },
   {
-    "tipo": "Organizador",
-    "nombre": "Omar",
     "apellidos": "Gomez",
-    "fechaNacimiento": "1980-03-10",
-    "login": "org",
     "password": "abc",
+    "tipo": "Organizador",
+    "saldoVirtual": 0,
+    "fechaNacimiento": "1980-03-10",
     "correo": "org@mail.com",
-    "idOrganizador": "ORG000123",
-    "saldoVirtual": 0
+    "login": "org",
+    "nombre": "Omar",
+    "idOrganizador": "ORG000123"
   },
   {
-    "tipo": "Administrador",
-    "nombre": "Ana",
     "apellidos": "Lopez",
-    "fechaNacimiento": "1990-02-05",
-    "login": "admin",
+    "costoEmisionFijo": 1000,
+    "sobrecargos por tipo": {},
     "password": "admin",
+    "tipo": "Administrador",
+    "maxTiquetesTransaccion": 4,
+    "fechaNacimiento": "1990-02-05",
     "correo": "admin@mail.com",
     "cargoServicio": 0.1,
-    "maxTiquetesTransaccion": 4,
-    "costoEmisionFijo": 1000,
-    "sobrecargosPorTipo": {
-        "musical": 0.1,
-        "cultural": 0.1,
-        "deportivo": 0.1,
-        "religioso": 0.1
-    }
+    "adminId": "AD5096309",
+    "login": "admin",
+    "nombre": "Ana"
   }
 ]

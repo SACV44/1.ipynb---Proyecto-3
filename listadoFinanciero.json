@@ -1,0 +1,18 @@
+{
+  "listadoFinanciero": [
+    {
+      "fecha": "2025-11-01",
+      "montoTotal": 300,
+      "usuario": "Carlos",
+      "evento": "EV001",
+      "tiquetesComprados": ["T1", "T2"]
+    },
+    {
+      "fecha": "2025-11-02",
+      "montoTotal": 600,
+      "usuario": "Maria",
+      "evento": "EV001",
+      "tiquetesComprados": ["T3"]
+    }
+  ]
+}

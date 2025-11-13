@@ -18,6 +18,7 @@ import org.json.JSONObject;
 
 
 import Persistencia.CentralPersistencia;
+import Persistencia.GestorFinancieroPersistencia;
 import Persistencia.IPersistenciaEvento;
 import Persistencia.IPersistenciaUsuario;
 import Persistencia.UsuarioPersistencia;
@@ -209,8 +210,10 @@ private static void ejecutarConsolaAdministrador() throws Exception {
 
 BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-final String R_USUARIOS = "usuarios.json";
-final String R_EVENTOS  = "eventos.json";
+final String R_USUARIOS  = "usuarios.json";
+final String R_EVENTOS   = "eventos.json";
+final String R_FINANZAS  = "listadoFinanciero.json";
+
 
 List<Usuario> usuarios = new ArrayList<>();
 List<Evento> eventos   = new ArrayList<>();
@@ -220,6 +223,12 @@ IPersistenciaEvento  pEv  = CentralPersistencia.getPersistenciaEvento(CentralPer
 
 pUsu.cargar(R_USUARIOS, usuarios);
 pEv.cargar(R_EVENTOS, eventos);
+
+// Cargar listado financiero si existe
+if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {
+    GestorFinancieroPersistencia.cargarEstadosFinancieros(R_FINANZAS);
+}
+
 
 System.out.println("\n===== BOLETAMASTER - ADMINISTRADOR =====");
 
@@ -257,11 +266,13 @@ case 5 -> editarSobrecargos(br, admin);
 case 6 -> editarParametros(br, admin);
 case 7 -> verTransacciones();
 case 8 -> {
-   pUsu.salvar(R_USUARIOS, usuarios);
-   pEv.salvar(R_EVENTOS, eventos);
-   System.out.println("Datos guardados. Saliendo...");
-   salir = true;
-}
+	   pUsu.salvar(R_USUARIOS, usuarios);
+	   pEv.salvar(R_EVENTOS, eventos);
+	   GestorFinancieroPersistencia.guardarEstadosFinancieros(R_FINANZAS);
+	   System.out.println("Datos guardados. Saliendo...");
+	   salir = true;
+	}
+
 default -> System.out.println("Opción inválida.");
 }
 }

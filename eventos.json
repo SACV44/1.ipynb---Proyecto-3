@@ -1,0 +1,57 @@
+[
+  {
+    "tipo": "musical",
+    "fecha": "2025-12-20",
+    "hora": 20,
+    "idEvento": "EV001",
+    "estado": "PUBLICADO",
+    "capacidadEvento": 8000,
+
+    "organizador": {
+      "idOrganizador": "ORG0000001",
+      "nombre": "Oscar",
+      "apellidos": "Perez",
+      "fechaNacimiento": "1990-05-10",
+      "login": "org",
+      "password": "123",
+      "correo": "org@mail.com"
+    },
+
+    "venue": {
+      "venueId": "V001",
+      "direccion": "Estadio Central",
+      "maxCapacidad": 8000,
+      "estado": true,
+      "restricciones": ["No fumar", "No mascotas", "No armas"]
+    },
+
+    "localidades": [
+      {
+        "idLocalidad": "BAS1",
+        "precio": 120.0,
+        "tipo": "LocalidadBasica",
+        "capacidad": 3000
+      },
+      {
+        "idLocalidad": "NUM1",
+        "precio": 250.0,
+        "tipo": "LocalidadNumerada",
+        "capacidad": 100,
+        "asientosTotales": ["A1","A2","A3","A4","A5","B1","B2"]
+      },
+      {
+        "idLocalidad": "PAL1",
+        "precio": 600.0,
+        "tipo": "LocalidadPalco",
+        "capacidad": 15,
+        "cantidadPalcos": 3,
+        "tiquetesXPalco": 5,
+        "palcosDisponibles": {
+          "1": 5,
+          "2": 5,
+          "3": 5
+        }
+      }
+    ]
+  }
+]

@@ -73,9 +73,11 @@ public class Cliente extends Comprador {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 	
 		// Archivos JSON
-		final String R_USUARIOS = "usuarios.json";
-		final String R_EVENTOS  = "eventos.json";
-		final String R_TIQUETES = "tiquetes.json";
+		final String R_USUARIOS  = "usuarios.json";
+		final String R_EVENTOS   = "eventos.json";
+		final String R_TIQUETES  = "tiquetes.json";
+		final String R_FINANZAS  = "listadoFinanciero.json";
+
 		
 		// Listas en memoria
 		List<Usuario> usuarios = new ArrayList<>();
@@ -91,6 +93,12 @@ public class Cliente extends Comprador {
 		pUsu.cargar(R_USUARIOS, usuarios);
 		pEv.cargar(R_EVENTOS, eventos);
 		pTiq.cargar(R_TIQUETES, tiquetes);
+
+		// Cargar listado financiero si existe
+		if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {
+		    GestorFinancieroPersistencia.cargarEstadosFinancieros(R_FINANZAS);
+		}
+
 		
 		System.out.println("\n===== BOLETAMASTER - CLIENTE =====");
 	
@@ -133,11 +141,12 @@ public class Cliente extends Comprador {
 			case 6 -> transferirTiquete(br, cliente, usuarios, tiquetes, pTiq);
 			case 7 -> solicitarReembolso(br, cliente, tiquetes, pTiq);
 			case 8 -> {
-			pUsu.salvar(R_USUARIOS, usuarios);
-			pTiq.salvar(R_TIQUETES, tiquetes);
-			salir = true;
-		}
-		default -> System.out.println("Opción inválida.");
+			    pUsu.salvar(R_USUARIOS, usuarios);
+			    pTiq.salvar(R_TIQUETES, tiquetes);
+			    GestorFinancieroPersistencia.guardarEstadosFinancieros(R_FINANZAS);
+			    salir = true;
+			}
+			default -> System.out.println("Opción inválida.");
 		}
 		}
 		

@@ -1,0 +1,65 @@
+[
+  {
+    "idTiquete": "T1",
+    "precio": 120,
+    "estado": "ACTIVO",
+    "tipo": "TiqueteSimple",
+    "fecha": "2025-12-20",
+    "hora": "20:00",
+    "idEvento": "EV001",
+    "idLocalidad": "BAS1"
+  },
+
+  {
+    "idTiquete": "T2",
+    "precio": 250,
+    "estado": "ACTIVO",
+    "tipo": "TiqueteNumerado",
+    "fecha": "2025-12-20",
+    "hora": "20:00",
+    "idEvento": "EV001",
+    "idLocalidad": "NUM1",
+    "asiento": "A1"
+  },
+
+  {
+    "idTiquete": "T3",
+    "precio": 450,
+    "estado": "TRANSFERIDO",
+    "tipo": "TiqueteDeluxe",
+    "fecha": "2025-12-20",
+    "hora": "20:00",
+    "idEvento": "EV001",
+    "idLocalidad": "NUM1",
+    "beneficios": ["Meet & Greet", "Backstage"],
+    "mercancia": ["Camiseta", "Poster"]
+  },
+
+  {
+    "idTiquete": "T4",
+    "precio": 600,
+    "estado": "ACTIVO",
+    "tipo": "TiqueteEntradaMultipleLugar",
+    "componentes": ["T1"],
+    "idLocalidad": "PAL1",
+    "idPalco": 1
+  },
+
+  {
+    "idTiquete": "T5",
+    "precio": 300,
+    "estado": "ACTIVO",
+    "tipo": "TiqueteCompuesto",
+    "componentes": ["T1", "T2"]
+  },
+
+  {
+    "idTiquete": "T6",
+    "precio": 350,
+    "estado": "ANULADO",
+    "tipo": "TiqueteEntradaMultipleEvento",
+    "componentes": ["T1"],
+    "idEventos": ["EV001"],
+    "cantidadEventos": 1
+  }
+]

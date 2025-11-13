@@ -1,0 +1,54 @@
+[
+  {
+    "tipo": "Administrador",
+    "nombre": "Admin",
+    "apellidos": "Master",
+    "fechaNacimiento": "1980-01-01",
+    "login": "admin",
+    "password": "123",
+    "correo": "admin@mail.com",
+    "cargo servicio": 0.10,
+    "maximo tiquetes transaccion": 10,
+    "costo de emision fijo": 5.0,
+    "sobrecargos por tipo": {
+      "musical": 0.10,
+      "cultural": 0.05,
+      "deportivo": 0.08,
+      "religioso": 0.02
+    }
+  },
+
+  {
+    "tipo": "Organizador",
+    "idOrganizador": "ORG0000001",
+    "nombre": "Oscar",
+    "apellidos": "Perez",
+    "fechaNacimiento": "1990-05-10",
+    "login": "org",
+    "password": "123",
+    "correo": "org@mail.com",
+    "eventosCreadosIds": ["EV001"]
+  },
+
+  {
+    "tipo": "Cliente",
+    "nombre": "Carlos",
+    "apellidos": "Lopez",
+    "fechaNacimiento": "2000-10-12",
+    "login": "cli",
+    "password": "123",
+    "correo": "cli@mail.com",
+    "saldoVirtual": 1000
+  },
+
+  {
+    "tipo": "Cliente",
+    "nombre": "Maria",
+    "apellidos": "Diaz",
+    "fechaNacimiento": "1999-03-18",
+    "login": "cli2",
+    "password": "123",
+    "correo": "cli2@mail.com",
+    "saldoVirtual": 500
+  }
+]

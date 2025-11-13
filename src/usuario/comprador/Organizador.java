@@ -17,6 +17,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import Persistencia.CentralPersistencia;
+import Persistencia.GestorFinancieroPersistencia;
 import Persistencia.IPersistenciaEvento;
 import Persistencia.IPersistenciaUsuario;
 import evento.Evento;
@@ -104,8 +105,10 @@ private static void ejecutarConsolaOrganizador() throws Exception {
 
 	BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-	final String R_USUARIOS = "usuarios.json";
-	final String R_EVENTOS  = "eventos.json";
+	final String R_USUARIOS  = "usuarios.json";
+	final String R_EVENTOS   = "eventos.json";
+	final String R_FINANZAS  = "listadoFinanciero.json";
+
 
 	List<Usuario> usuarios = new ArrayList<>();
 	List<Evento> eventos   = new ArrayList<>();
@@ -115,6 +118,12 @@ private static void ejecutarConsolaOrganizador() throws Exception {
 
 	pUsu.cargar(R_USUARIOS, usuarios);
 	pEv.cargar(R_EVENTOS, eventos);
+
+	// Cargar listado financiero si existe
+	if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {
+	    GestorFinancieroPersistencia.cargarEstadosFinancieros(R_FINANZAS);
+	}
+
 
 	System.out.println("\n===== Boletamaster - ORGANIZADOR =====");
 
@@ -154,11 +163,13 @@ private static void ejecutarConsolaOrganizador() throws Exception {
 		case 7 -> mostrarEventosOrganizador(org, eventos);
 		case 8 -> verFinanzasOrganizador(br, org);
 		case 9 -> {
-			pEv.salvar(R_EVENTOS, eventos);
-			pUsu.salvar(R_USUARIOS, usuarios);
-			System.out.println("Datos guardados. Saliendo...");
-			salir = true;
+		    pEv.salvar(R_EVENTOS, eventos);
+		    pUsu.salvar(R_USUARIOS, usuarios);
+		    GestorFinancieroPersistencia.guardarEstadosFinancieros(R_FINANZAS);
+		    System.out.println("Datos guardados. Saliendo...");
+		    salir = true;
 		}
+
 		default -> System.out.println("Opción inválida.");
 		}
 	}

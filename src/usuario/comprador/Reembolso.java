@@ -58,7 +58,13 @@ public class Reembolso extends Transaccion {
             }
         }
         if (t == null) throw new IllegalArgumentException("Tiquete no encontrado");
-        return solicitar(t, solicitante, motivo);
+        Reembolso r = new Reembolso();
+
+        solicitante.agregarTransaccion(r);
+
+        return r;
+
+        
     }
 
     // ----- 4.3) Resolver solicitud -----

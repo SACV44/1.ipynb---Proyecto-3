@@ -94,6 +94,7 @@ public class Cliente extends Comprador {
 		pEv.cargar(R_EVENTOS, eventos);
 		pTiq.cargar(R_TIQUETES, tiquetes);
 		
+		
 
 		// Cargar listado financiero si existe
 		if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {
@@ -109,6 +110,11 @@ public class Cliente extends Comprador {
 			System.out.println("Credenciales inválidas.");
 			return;
 		}
+		
+		for (Transaccion tx : cliente.getTransaccionesRealizadas()) {
+		    System.out.println(tx.getId() + " - " + tx.getClass().getSimpleName());
+		}
+
 	
 		boolean salir = false;
 		while (!salir) {

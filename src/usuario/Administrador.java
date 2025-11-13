@@ -229,8 +229,10 @@ public class Administrador extends Usuario{
                     verTransacciones();
                 } else if (opcion == 4) {
                     aprobarVenues(admin, console, br);
-                } else if (opcion == 5) {
-                    aprobarPromotor(console, br);
+         
+                    
+                    //APROBAR ORGANIZADOR
+                    
                 } else if (opcion == 6) {
                     guardar(console, br);
                 } else if (opcion == 0) {

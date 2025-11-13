@@ -52,7 +52,7 @@ public class Administrador extends Usuario{
 //        sobrecargosPorTipo.put("religioso", 0.1);
 //		
 		this.adminId = generarAdminId();
-		UsuarioPersistencia.guardarUsuario(this.toJSON());
+		//UsuarioPersistencia.guardarUsuario(this.toJSON());
 
 	}
 	

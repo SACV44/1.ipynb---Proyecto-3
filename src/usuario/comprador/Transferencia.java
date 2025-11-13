@@ -3,11 +3,14 @@ package usuario.comprador;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 
+import finanzas.GestorFinanciero;
 import tiquete.Tiquete;
 import tiquete.Tiquete.EstadoTiquete;
 import tiquete.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Transferencia extends Transaccion{
 	
@@ -92,15 +95,23 @@ public class Transferencia extends Transaccion{
 	    t.marcarTransferido();
 
 	    Transferencia tx = new Transferencia();
-	    List<Tiquete> lista = new ArrayList<>();
-	    lista.add(t);
-	    tx.sellarCabecera("TRANSFERENCIA", 0.0, emisor, lista);
-	    tx.emisor = emisor;
-	    tx.receptor = receptor;
+	    tx.sellarCabecera("TRANSFERENCIA", 0.0, emisor, List.of(t));
 
+	    // registrar en emisor y receptor
 	    emisor.agregarTransaccion(tx);
 	    receptor.agregarTransaccion(tx);
-	    receptor.agregarTiquete(t);
+
+	    Map<String,Object> reg = new HashMap<>();
+	    reg.put("idTransaccion", tx.getId());
+	    reg.put("fechaHora", tx.getFechaHora());
+	    reg.put("fecha", tx.getFecha());
+	    reg.put("tipoPago", tx.getTipoPago());
+	    reg.put("montoTotal", tx.getMontoTotal());
+	    reg.put("usuario", tx.getUsuario());
+	    reg.put("tiquetesComprados", tx.getTiquetesComprados());
+	    reg.put("evento", tx.getEvento());
+
+	    GestorFinanciero.registrarTransaccion(reg);
 	    return tx;
 	}
 

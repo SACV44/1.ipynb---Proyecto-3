@@ -1,7 +1,9 @@
 package usuario.comprador;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import evento.Evento;
 import evento.venue.Localidad;
@@ -59,12 +61,26 @@ public class Reembolso extends Transaccion {
         }
         if (t == null) throw new IllegalArgumentException("Tiquete no encontrado");
         Reembolso r = new Reembolso();
+        r.sellarCabecera("REEMBOLSO", t.getPrecio(), solicitante, List.of(t));
+        r.motivo = motivo;
+        r.estado = EstadoReembolso.PENDIENTE;
 
         solicitante.agregarTransaccion(r);
 
-        return r;
+ 
+        Map<String,Object> reg = new HashMap<>();
+        reg.put("idTransaccion", r.getId());
+        reg.put("fechaHora", r.getFechaHora());
+        reg.put("fecha", r.getFecha());
+        reg.put("tipoPago", r.getTipoPago());
+        reg.put("montoTotal", r.getMontoTotal());
+        reg.put("usuario", r.getUsuario());
+        reg.put("tiquetesComprados", r.getTiquetesComprados());
+        reg.put("evento", r.getEvento());
 
-        
+        finanzas.GestorFinanciero.registrarTransaccion(reg);
+
+        return r;
     }
 
     // ----- 4.3) Resolver solicitud -----

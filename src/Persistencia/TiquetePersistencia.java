@@ -268,6 +268,9 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 }
                 jT.put("idPalco", tml.getIdPalco());
             }
+            if (t.getPropietarioActual() != null) {
+                jT.put("propietarioLogin", t.getPropietarioActual().getLogin());
+            }
 
             arr.put(jT);
         }

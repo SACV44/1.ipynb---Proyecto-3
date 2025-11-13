@@ -1,43 +1,37 @@
 [
   {
-    "tipo": "Administrador",
-    "nombre": "Admin",
     "apellidos": "Master",
-    "fechaNacimiento": "1990-01-01",
-    "login": "admin",
+    "costoEmisionFijo": 50,
+    "sobrecargos por tipo": {},
     "password": "admin123",
+    "tipo": "Administrador",
+    "maxTiquetesTransaccion": 4,
+    "fechaNacimiento": "1990-01-01",
     "correo": "admin@mail.com",
     "cargoServicio": 0.1,
-    "maxTiquetesTransaccion": 4,
-    "costoEmisionFijo": 50.0,
-    "sobrecargosPorTipo": {
-      "musical": 0.1,
-      "cultural": 0.05,
-      "deportivo": 0.08,
-      "religioso": 0.04
-    },
-    "adminId": "AD0000001",
-    "saldoVirtual": 0
+    "adminId": "AD1439707",
+    "login": "admin",
+    "nombre": "Admin"
   },
   {
-    "tipo": "Organizador",
-    "nombre": "Oscar",
     "apellidos": "Perez",
-    "fechaNacimiento": "1995-04-20",
-    "login": "org1",
     "password": "123",
+    "tipo": "Organizador",
+    "saldoVirtual": 0,
+    "fechaNacimiento": "1995-04-20",
     "correo": "org@mail.com",
-    "idOrganizador": "ORG0000001",
-    "saldoVirtual": 0
+    "login": "org1",
+    "nombre": "Oscar",
+    "idOrganizador": "ORG0000001"
   },
   {
-    "tipo": "Cliente",
-    "nombre": "Cliente",
     "apellidos": "Prueba",
-    "fechaNacimiento": "2000-02-02",
-    "login": "cli",
     "password": "123",
+    "tipo": "Cliente",
+    "saldoVirtual": 4636,
+    "fechaNacimiento": "2000-02-02",
     "correo": "cli@mail.com",
-    "saldoVirtual": 5000
+    "login": "cli",
+    "nombre": "Cliente"
   }
 ]

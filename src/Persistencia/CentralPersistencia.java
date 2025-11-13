@@ -14,12 +14,13 @@ public class CentralPersistencia {
 
     public static final String JSON = "JSON";
 
-    public static UsuarioPersistencia getPersistenciaUsuario(String tipoArchivo) throws IOException {
+    public static IPersistenciaUsuario getPersistenciaUsuario(String tipoArchivo) throws IOException {
         if (JSON.equals(tipoArchivo))
             return new UsuarioPersistencia();
         else
             throw new IOException();
     }
+
 
     public static EventoPersistencia getPersistenciaEvento(String tipoArchivo) throws IOException {
         if (JSON.equals(tipoArchivo))

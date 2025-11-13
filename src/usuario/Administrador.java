@@ -56,7 +56,6 @@ public class Administrador extends Usuario{
 
 	}
 	
-
 	
 	@Override 
 	public JSONObject toJSON() {// para persistencia 
@@ -66,12 +65,15 @@ public class Administrador extends Usuario{
 		obj.put("costo de emision fijo", costoEmisionFijo); 
 		obj.put("sobrecargos por tipo", sobrecargosPorTipo); 
 		obj.put("tipo", "Administrador"); 
-		return obj; } 
+		return obj; 
+	}
+	
 	public void setSobrecargosPorTipo(Administrador administrador, double pMusical, double pCultural, double pDeportivo, double pReligioso) { 
 		administrador.sobrecargosPorTipo.put("musical", pMusical); 
 		administrador.sobrecargosPorTipo.put("cultural", pCultural); 
 		administrador.sobrecargosPorTipo.put("deportivo",pDeportivo); 
-		administrador.sobrecargosPorTipo.put("religioso", pReligioso); }
+		administrador.sobrecargosPorTipo.put("religioso", pReligioso); 
+	}
 	
 	
 	/*

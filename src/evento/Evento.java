@@ -244,6 +244,11 @@ public class Evento {
 	    		comprasRealizadas.add(tx);
 	    }
 	}
+
+
+	public void setEstado(String string) {
+		this.Estado = string;
+	}
 	
 
 }

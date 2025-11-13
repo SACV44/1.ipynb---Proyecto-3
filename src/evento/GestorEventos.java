@@ -212,26 +212,38 @@ public class GestorEventos {
 	
 	
 	public static int verificarAgregarLocalidad(Evento evento, int capacidad) {
-		
-		List<Localidad> locs = evento.getLocalidades();
-		int totales = evento.getTiquetesMax();
-		totales -= capacidad;
-		
-		if (!locs.isEmpty()) { //verifica que no haya mas cupo en localidades que en la totalidad del evento
-			for (Localidad loc: locs) {
-				if (loc.getTipo().equals("BASICA")) {
-					LocalidadBasica locb = (LocalidadBasica) loc;
-					totales -= locb.getCuposTotales();
-				} else {
-					LocalidadNumerada locn = (LocalidadNumerada) loc;
-					totales -= locn.getAsientosTotales().size();
-				}
-			}
-			return totales;
-		} else {
-			return totales;
-		}
+
+	    List<Localidad> locs = evento.getLocalidades();
+	    int totales = evento.getTiquetesMax();
+	    totales -= capacidad;
+
+	    if (!locs.isEmpty()) { 
+	        for (Localidad loc : locs) {
+
+	            String tipo = loc.getTipo();
+
+	            if ("BASICA".equalsIgnoreCase(tipo)) {
+	                // Localidad básica
+	                LocalidadBasica locb = (LocalidadBasica) loc;
+	                totales -= locb.getCuposTotales();
+	            } 
+	            else if ("NUMERADA".equalsIgnoreCase(tipo)) {
+	                // Localidad numerada
+	                LocalidadNumerada locn = (LocalidadNumerada) loc;
+	                totales -= locn.getAsientosTotales().size();
+	            } 
+	            else if ("PALCO".equalsIgnoreCase(tipo)) {
+	                // Localidad de palco
+	                totales -= loc.getCapacidadLocalidad();
+	                
+	            }
+	           
+	        }
+	    }
+
+	    return totales;
 	}
+
 		
 }
 	

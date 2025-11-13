@@ -3,7 +3,6 @@ package Persistencia;
 import java.io.IOException;
 import java.util.List;
 
-import evento.Evento;
 import tiquete.Tiquete;
 
 public interface IPersistenciaTiquete {

@@ -2,37 +2,39 @@ package Persistencia;
 
 import java.io.IOException;
 
-import Persistencia.EventoPersistencia;
-import Persistencia.IPersistenciaEvento;
-import Persistencia.IPersistenciaTiquete;
-import Persistencia.IPersistenciaUsuario;
-import Persistencia.TiquetePersistencia;
-import Persistencia.UsuarioPersistencia;
-
-
 public class CentralPersistencia {
 
     public static final String JSON = "JSON";
 
     public static IPersistenciaUsuario getPersistenciaUsuario(String tipoArchivo) throws IOException {
-        if (JSON.equals(tipoArchivo))
+        if (JSON.equals(tipoArchivo)) {
             return new UsuarioPersistencia();
-        else
-            throw new IOException();
+        } else {
+            throw new IOException("Tipo de archivo no soportado para usuarios: " + tipoArchivo);
+        }
     }
 
-
-    public static EventoPersistencia getPersistenciaEvento(String tipoArchivo) throws IOException {
-        if (JSON.equals(tipoArchivo))
+    public static IPersistenciaEvento getPersistenciaEvento(String tipoArchivo) throws IOException {
+        if (JSON.equals(tipoArchivo)) {
             return new EventoPersistencia();
-        else
-            throw new IOException();
+        } else {
+            throw new IOException("Tipo de archivo no soportado para eventos: " + tipoArchivo);
+        }
     }
 
-    public static TiquetePersistencia getPersistenciaTiquete(String tipoArchivo) throws IOException {
-        if (JSON.equals(tipoArchivo))
+    public static IPersistenciaTiquete getPersistenciaTiquete(String tipoArchivo) throws IOException {
+        if (JSON.equals(tipoArchivo)) {
             return new TiquetePersistencia();
-        else
-            throw new IOException();
+        } else {
+            throw new IOException("Tipo de archivo no soportado para tiquetes: " + tipoArchivo);
+        }
+    }
+
+    public static GestorFinancieroPersistencia getGestorFinanciero(String tipoArchivo) throws IOException {
+        if (JSON.equals(tipoArchivo)) {
+            return new GestorFinancieroPersistencia();
+        } else {
+            throw new IOException("Tipo de archivo no soportado para gestor financiero: " + tipoArchivo);
+        }
     }
 }

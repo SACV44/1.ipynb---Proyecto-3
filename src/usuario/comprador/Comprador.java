@@ -24,10 +24,10 @@ import usuario.Usuario;
 
 public class Comprador extends Usuario {
 	
-	private int saldoVirtual;
+	protected int saldoVirtual;
 	
-	private List<Transaccion> transaccionesRealizadas;
-	private List<Tiquete> historicoTiquetes;
+	protected List<Transaccion> transaccionesRealizadas;
+	protected List<Tiquete> historicoTiquetes;
 	
 	public Comprador(String nombre, String apellidos, LocalDate fechaNacimiento, String login, String password,
 			String correo) throws Exception {

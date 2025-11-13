@@ -33,7 +33,6 @@ public class Organizador extends Comprador {
 		
 		this.eventosCreados = new ArrayList<Evento>();
 		this.idOrganizador = generarIdOrganizador();
-		
 	}
     
     private String generarIdOrganizador() {
@@ -80,5 +79,6 @@ public class Organizador extends Comprador {
 	    return json;
 	}
     
+	
     
 }

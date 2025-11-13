@@ -13,7 +13,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import evento.Evento;
-import evento.*;
 import evento.venue.Descuento;
 import evento.venue.Localidad;
 import evento.venue.LocalidadBasica;

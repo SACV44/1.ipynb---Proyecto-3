@@ -1,37 +1,43 @@
 [
   {
-    "apellidos": "Perez",
-    "password": "123",
-    "tipo": "Cliente",
-    "saldoVirtual": 51961,
-    "fechaNacimiento": "2000-01-01",
-    "correo": "cli@mail.com",
-    "login": "cli",
-    "nombre": "Juan"
-  },
-  {
-    "apellidos": "Gomez",
-    "password": "abc",
-    "tipo": "Organizador",
-    "saldoVirtual": 0,
-    "fechaNacimiento": "1980-03-10",
-    "correo": "org@mail.com",
-    "login": "org",
-    "nombre": "Omar",
-    "idOrganizador": "ORG000123"
-  },
-  {
-    "apellidos": "Lopez",
-    "costoEmisionFijo": 1000,
-    "sobrecargos por tipo": {},
-    "password": "admin",
     "tipo": "Administrador",
-    "maxTiquetesTransaccion": 4,
-    "fechaNacimiento": "1990-02-05",
+    "nombre": "Admin",
+    "apellidos": "Master",
+    "fechaNacimiento": "1990-01-01",
+    "login": "admin",
+    "password": "admin123",
     "correo": "admin@mail.com",
     "cargoServicio": 0.1,
-    "adminId": "AD5096309",
-    "login": "admin",
-    "nombre": "Ana"
+    "maxTiquetesTransaccion": 4,
+    "costoEmisionFijo": 50.0,
+    "sobrecargosPorTipo": {
+      "musical": 0.1,
+      "cultural": 0.05,
+      "deportivo": 0.08,
+      "religioso": 0.04
+    },
+    "adminId": "AD0000001",
+    "saldoVirtual": 0
+  },
+  {
+    "tipo": "Organizador",
+    "nombre": "Oscar",
+    "apellidos": "Perez",
+    "fechaNacimiento": "1995-04-20",
+    "login": "org1",
+    "password": "123",
+    "correo": "org@mail.com",
+    "idOrganizador": "ORG0000001",
+    "saldoVirtual": 0
+  },
+  {
+    "tipo": "Cliente",
+    "nombre": "Cliente",
+    "apellidos": "Prueba",
+    "fechaNacimiento": "2000-02-02",
+    "login": "cli",
+    "password": "123",
+    "correo": "cli@mail.com",
+    "saldoVirtual": 5000
   }
 ]

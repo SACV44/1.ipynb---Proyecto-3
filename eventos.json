@@ -1,55 +1,54 @@
 [
   {
-    "tipo": "musical",
-    "fecha": "2025-12-20",
+    "tipo": "MUSICAL",
+    "fecha": "2025-12-01",
     "hora": 20,
-    "idEvento": "EV001",
+    "idEvento": "E1",
     "estado": "PUBLICADO",
-    "capacidadEvento": 8000,
-
+    "capacidadEvento": 5000,
     "organizador": {
-      "idOrganizador": "ORG0000001",
       "nombre": "Oscar",
       "apellidos": "Perez",
-      "fechaNacimiento": "1990-05-10",
-      "login": "org",
+      "login": "org1",
       "password": "123",
-      "correo": "org@mail.com"
+      "correo": "org@mail.com",
+      "fechaNacimiento": "1995-04-20",
+      "idOrganizador": "ORG0000001"
     },
-
     "venue": {
-      "venueId": "V001",
-      "direccion": "Estadio Central",
-      "maxCapacidad": 8000,
+      "venueId": "V1",
+      "direccion": "Calle 123",
+      "maxCapacidad": 5000,
       "estado": true,
-      "restricciones": ["No fumar", "No mascotas", "No armas"]
+      "restricciones": []
     },
-
     "localidades": [
       {
         "idLocalidad": "BAS1",
         "precio": 120.0,
         "tipo": "LocalidadBasica",
-        "capacidad": 3000
+        "capacidad": 1000,
+        "idEvento": "E1"
       },
       {
         "idLocalidad": "NUM1",
         "precio": 250.0,
         "tipo": "LocalidadNumerada",
-        "capacidad": 100,
-        "asientosTotales": ["A1","A2","A3","A4","A5","B1","B2"]
+        "capacidad": 1000,
+        "idEvento": "E1",
+        "asientosTotales": [ "A1", "A2", "A3", "A4", "A5" ]
       },
       {
         "idLocalidad": "PAL1",
         "precio": 600.0,
         "tipo": "LocalidadPalco",
-        "capacidad": 15,
-        "cantidadPalcos": 3,
-        "tiquetesXPalco": 5,
+        "capacidad": 100,
+        "idEvento": "E1",
+        "cantidadPalcos": 2,
+        "tiquetesXPalco": 4,
         "palcosDisponibles": {
-          "1": 5,
-          "2": 5,
-          "3": 5
+          "1": 4,
+          "2": 4
         }
       }
     ]

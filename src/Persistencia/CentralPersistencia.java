@@ -10,7 +10,6 @@ import Persistencia.TiquetePersistencia;
 import Persistencia.UsuarioPersistencia;
 
 
-
 public class CentralPersistencia {
 
     public static final String JSON = "JSON";

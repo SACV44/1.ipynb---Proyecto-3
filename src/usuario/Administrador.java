@@ -2,8 +2,7 @@ package usuario;
 
 import java.util.List;
 
-
-
+import usuario.comprador.Comprador;
 import usuario.comprador.Reembolso;
 import usuario.comprador.Transaccion;
 
@@ -19,8 +18,10 @@ import org.json.JSONObject;
 
 
 import Persistencia.CentralPersistencia;
+import Persistencia.IPersistenciaEvento;
 import Persistencia.IPersistenciaUsuario;
 import Persistencia.UsuarioPersistencia;
+import evento.Evento;
 import evento.GestorEventos;
 import evento.venue.Venue;
 import finanzas.GestorFinanciero;
@@ -195,240 +196,269 @@ public class Administrador extends Usuario{
 	}
 	
 	
-    public static void main(String[] args) {
-        Console console = System.console();
-        BufferedReader br;
-        if (console == null) {
-            br = new BufferedReader(new InputStreamReader(System.in));
-        } else {
-            br = null;
-        }
 
-        System.out.println("=== BOLETAMASTER - CONSOLA ADMIN ===");
+public static void main(String[] args) {
+try {
+ejecutarConsolaAdministrador();
+} catch (Exception e) {
+e.printStackTrace();
+}
+}
 
-        Administrador admin = crearAdminTemporal();
-        int opcion = -1;
-        while (opcion != 0) {
-            System.out.println(
-                "\n--- MENÚ ADMIN ---\n" +
-                "1. Eliminar oferta\n" +
-                "2. Ver log\n" +
-                "3. Ver transacciones\n" +
-                "4. Aprobar venues\n" +
-                "5. Aprobar promotor\n" +
-                "6. Guardar\n" +
-                "0. Salir\n"
-            );
-            opcion = readInt(console, br, "Seleccione una opción: ");
-            try {
-                if (opcion == 1) {
-                    eliminarOferta(console, br);
-                } else if (opcion == 2) {
-                    verLog();
-                } else if (opcion == 3) {
-                    verTransacciones();
-                } else if (opcion == 4) {
-                    aprobarVenues(admin, console, br);
-         
-                    
-                    //APROBAR ORGANIZADOR
-                    
-                } else if (opcion == 6) {
-                    guardar(console, br);
-                } else if (opcion == 0) {
-                    System.out.println("Saliendo...");
-                } else {
-                    System.out.println("Opción inválida.");
-                }
-            } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
-            }
-        }
-        System.out.println("Fin.");
-    }
+private static void ejecutarConsolaAdministrador() throws Exception {
 
-    // 1) ELIMINAR OFERTA
-    private static void eliminarOferta(Console c, BufferedReader br) {
-        ArrayList<Map<String, Object>> activas = Marketplace.encontrarOfertasActivas();
-        if (activas.isEmpty()) {
-            System.out.println("No hay ofertas activas.");
-            return;
-        }
-        System.out.println("=== OFERTAS ACTIVAS ===");
-        for (int i = 0; i < activas.size(); i++) {
-            Map<String, Object> r = activas.get(i);
-            String id = String.valueOf(r.get("id oferta"));
-            Object vendedor = r.get("vendedor");
-            Object precio = r.get("precio");
-            System.out.printf("%d) id=%s | vendedor=%s | precio=%s%n", i + 1, id, vendedor, precio);
-        }
-        int idx = readInt(c, br, "Seleccione #: ") - 1;
-        if (idx < 0 || idx >= activas.size()) {
-            System.out.println("Selección inválida.");
-            return;
-        }
-        String idSel = String.valueOf(activas.get(idx).get("id oferta"));
-        LogReventa.desactivarOfertaEnLog(idSel);
-        System.out.println("Oferta desactivada.");
-    }
+BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-    // 2) VER LOG
-    private static void verLog() {
-        ArrayList<Map<String, Object>> log = LogReventa.getRegistro();
-        if (log.isEmpty()) {
-            System.out.println("Sin registros en el log de reventa.");
-            return;
-        }
-        System.out.println("=== LOG DE REVENTA ===");
-        for (int i = 0; i < log.size(); i++) {
-            Map<String, Object> r = log.get(i);
-            System.out.printf("%d) id=%s | vendedor=%s | tiquete=%s | precio=%s | activo=%s%n",
-                    i + 1,
-                    r.get("id oferta"),
-                    r.get("vendedor"),
-                    r.get("tiquete"),
-                    r.get("precio"),
-                    r.get("activo"));
-            Object contra = r.get("contraofertas");
-            if (contra instanceof List) {
-                @SuppressWarnings("unchecked")
-                List<Map<String, Object>> lista = (List<Map<String, Object>>) contra;
-                if (!lista.isEmpty()) {
-                    System.out.println("   - Contraofertas:");
-                    for (int j = 0; j < lista.size(); j++) {
-                        Map<String, Object> m = lista.get(j);
-                        System.out.printf("     - %s | comprador=%s | precio=%s | aceptacion=%s%n",
-                                m.get("id contraoferta"),
-                                m.get("comprador"),
-                                m.get("precio contraofertado"),
-                                m.get("aceptacion"));
-                    }
-                }
-            }
-        }
-    }
+final String R_USUARIOS = "usuarios.json";
+final String R_EVENTOS  = "eventos.json";
 
-    // 3) VER TRANSACCIONES
-    private static void verTransacciones() {
-        if (GestorFinanciero.listadoFinanciero.isEmpty()) {
-            System.out.println("Sin transacciones.");
-            return;
-        }
-        System.out.println("=== TRANSACCIONES ===");
-        for (int i = 0; i < GestorFinanciero.listadoFinanciero.size(); i++) {
-            Map<String, Object> t = GestorFinanciero.listadoFinanciero.get(i);
-            Object fecha = t.get("fecha");
-            if (fecha == null) {
-                fecha = LocalDate.now();
-            }
-            Object usuario = t.get("usuario");
-            if (usuario == null) {
-                usuario = "N/A";
-            }
-            Object evento = t.get("evento");
-            double total = 0.0;
-            Object totalObj = t.get("montoTotal");
-            if (totalObj instanceof Number) {
-                Number n = (Number) totalObj;
-                total = n.doubleValue();
-            }
-            System.out.printf("%d) fecha=%s | usuario=%s | evento=%s | total=%.2f%n",
-                    i + 1, fecha, usuario, evento, total);
-        }
-    }
+List<Usuario> usuarios = new ArrayList<>();
+List<Evento> eventos   = new ArrayList<>();
 
-    // 4) APROBAR VENUES
-    private static void aprobarVenues(Administrador admin, Console c, BufferedReader br) throws Exception {
-        List<Venue> pendientes = new ArrayList<Venue>(Venue.getVenuesPendientes());
-        if (pendientes.isEmpty()) {
-            System.out.println("No hay venues pendientes.");
-            return;
-        }
-        System.out.println("=== VENUES PENDIENTES ===");
-        for (int i = 0; i < pendientes.size(); i++) {
-            Venue v = pendientes.get(i);
-            System.out.printf("%d) %s | %s | cap=%d%n",
-                    i + 1, v.getVenueId(), v.getDireccion(), v.getMaxCapacidad());
-        }
-        int idx = readInt(c, br, "Seleccione #: ") - 1;
-        if (idx < 0 || idx >= pendientes.size()) {
-            System.out.println("Selección inválida.");
-            return;
-        }
-        Venue sel = pendientes.get(idx);
-        String msg = GestorEventos.aprobarVenue(admin, admin.getAdminId(), sel);
-        System.out.println(msg);
-    }
+IPersistenciaUsuario pUsu = CentralPersistencia.getPersistenciaUsuario(CentralPersistencia.JSON);
+IPersistenciaEvento  pEv  = CentralPersistencia.getPersistenciaEvento(CentralPersistencia.JSON);
 
-    // 5) APROBAR PROMOTOR 
-//    private static void aprobarPromotor(Console c, BufferedReader br) {
-//    }
+pUsu.cargar(R_USUARIOS, usuarios);
+pEv.cargar(R_EVENTOS, eventos);
 
-    // 6) GUARDAR (Usuarios con IPersistenciaUsuario.salvar)
-    private static void guardar(Console c, BufferedReader br) {
-        try {
-            String ruta = readLine(c, br, "Archivo JSON de usuarios (ruta/nombre): ");
+System.out.println("\n===== BOLETAMASTER - ADMINISTRADOR =====");
 
-            IPersistenciaUsuario pu = CentralPersistencia.getPersistenciaUsuario(CentralPersistencia.JSON);
+Administrador admin = loginAdministrador(br, usuarios);
+if (admin == null) {
+System.out.println("Login o password incorrectos.");
+return;
+}
 
-            List<Usuario> usuarios = new ArrayList<Usuario>();
+boolean salir = false;
+while (!salir) {
 
-            pu.salvar(ruta, usuarios);
+System.out.println("\n=========== MENÚ ADMINISTRADOR ===========");
+System.out.println("1. Aprobar Venue");
+System.out.println("2. Ver solicitudes de reembolso");
+System.out.println("3. Aprobar un reembolso");
+System.out.println("4. Ver estado financiero (filtros)");
+System.out.println("5. Editar sobrecargos por tipo de evento");
+System.out.println("6. Editar parámetros de la plataforma");
+System.out.println("7. Ver transacciones registradas");
+System.out.println("8. Guardar y salir");
+System.out.print("Opción: ");
 
-            System.out.println("Guardado exitoso.");
-        } catch (Exception e) {
-            System.out.println("Error al guardar: " + e.getMessage());
-        }
-    }
+int op;
+try { op = Integer.parseInt(br.readLine()); }
+catch (Exception e) { System.out.println("Número inválido."); continue; }
 
-    // Utilidades
-    private static Administrador crearAdminTemporal() {
-        try {
-            String nombre = "Admin";
-            String apellidos = "Root";
-            LocalDate fecha = LocalDate.of(1980, 1, 1);
-            String login = "admin";
-            String pass = "123";
-            String correo = "admin@bm.com";
-            double cargoServicio = 0.10;
-            int maxTiq = 10;
-            double costoEmision = 2.0;
-            return new Administrador(
-                    nombre, apellidos, fecha, login, pass, correo,
-                    cargoServicio, maxTiq, costoEmision, java.util.Collections.emptyMap());
-        } catch (Exception e) {
-            return null;
-        }
-    }
+switch (op) {
 
-    private static String readLine(Console c, BufferedReader br, String prompt) {
-        try {
-            if (c != null) {
-                return c.readLine(prompt);
-            } else {
-                System.out.print(prompt);
-                return br.readLine();
-            }
-        } catch (Exception e) {
-            return "";
-        }
-    }
+case 1 -> aprobarVenue(br, admin, eventos);
+case 2 -> verSolicitudesReembolso(usuarios);
+case 3 -> aprobarReembolso(br, admin, usuarios);
+case 4 -> verEstadoFinanciero(br);
+case 5 -> editarSobrecargos(br, admin);
+case 6 -> editarParametros(br, admin);
+case 7 -> verTransacciones();
+case 8 -> {
+   pUsu.salvar(R_USUARIOS, usuarios);
+   pEv.salvar(R_EVENTOS, eventos);
+   System.out.println("Datos guardados. Saliendo...");
+   salir = true;
+}
+default -> System.out.println("Opción inválida.");
+}
+}
+}
 
-    private static int readInt(Console c, BufferedReader br, String prompt) {
-        while (true) {
-            try {
-                String s;
-                if (c != null) {
-                    s = c.readLine(prompt);
-                } else {
-                    System.out.print(prompt);
-                    s = br.readLine();
-                }
-                return Integer.parseInt(s.trim());
-            } catch (Exception e) {
-                System.out.println("Ingrese un número válido.");
-            }
-        }
-    }
+
+
+private static Administrador loginAdministrador(BufferedReader br, List<Usuario> usuarios) throws Exception {
+System.out.print("Login: ");
+String login = br.readLine();
+System.out.print("Password: ");
+String pass = br.readLine();
+
+for (Usuario u : usuarios) {
+if (u instanceof Administrador a) {
+if (a.getLogin().equals(login) && a.getPassword().equals(pass)) {
+   return a;
+}
+}
+}
+return null;
+}
+
+
+private static void aprobarVenue(BufferedReader br, Administrador admin, List<Evento> eventos) throws Exception {
+
+System.out.println("\n=== EVENTOS EN BORRADOR ===");
+List<Evento> borradores = new ArrayList<>();
+
+for (Evento e : eventos)
+if ("BORRADOR".equalsIgnoreCase(e.getEstado()))
+borradores.add(e);
+
+if (borradores.isEmpty()) {
+System.out.println("No hay eventos en borrador.");
+return;
+}
+
+for (int i = 0; i < borradores.size(); i++) {
+Evento e = borradores.get(i);
+System.out.printf("%d) %s | Venue: %s%n", i+1, e.getIdEvento(), e.getVenueAsignado().getVenueId());
+}
+
+System.out.print("Seleccione evento: ");
+int sel = Integer.parseInt(br.readLine()) - 1;
+if (sel < 0 || sel >= borradores.size()) {
+System.out.println("Índice inválido.");
+return;
+}
+
+Evento ev = borradores.get(sel);
+
+String res = GestorEventos.aprobarVenue(admin, admin.getAdminId(), ev.getVenueAsignado());
+System.out.println(res);
+}
+
+
+private static void verSolicitudesReembolso(List<Usuario> usuarios) {
+System.out.println("\n==== SOLICITUDES DE REEMBOLSO PENDIENTES ====");
+
+int count = 0;
+for (Usuario u : usuarios) {
+if (u instanceof Comprador c) {
+for (Transaccion tx : c.getTransaccionesRealizadas()) {
+   if (tx instanceof Reembolso r) {
+       if (r.getEstado() == Reembolso.EstadoReembolso.PENDIENTE) {
+           count++;
+           System.out.println("* " + r.getId() + " | Usuario: " + c.getNombre());
+       }
+   }
+}
+}
+}
+
+if (count == 0) {
+System.out.println("No hay solicitudes pendientes.");
+}
+}
+
+
+private static void aprobarReembolso(BufferedReader br,
+                        Administrador admin,
+                        List<Usuario> usuarios) throws Exception {
+
+System.out.print("ID de solicitud: ");
+String id = br.readLine();
+
+for (Usuario u : usuarios) {
+if (u instanceof usuario.comprador.Comprador c) {
+for (Transaccion tx : c.getTransaccionesRealizadas()) {
+
+   if (tx instanceof Reembolso r && r.getId().equals(id)) {
+
+       Reembolso res = admin.aprobarReembolsoComoAdmin(r, admin.getCostoEmisionFijo());
+       System.out.println("Reembolso aprobado. Monto: " + res.getMontoTotal());
+       return;
+   }
+}
+}
+}
+System.out.println("Solicitud no encontrada.");
+}
+
+
+
+private static void verEstadoFinanciero(BufferedReader br) throws Exception {
+VisualizadorFinanzas vf = new VisualizadorFinanzas();
+
+System.out.println("\n==== FILTROS ====");
+System.out.println("1. Por Fecha (AAAA-MM-DD)");
+System.out.println("2. Por Evento (idEvento)");
+System.out.println("3. Por Organizador (nombre)");
+System.out.println("4. Global");
+System.out.print("Opción: ");
+
+int op = Integer.parseInt(br.readLine());
+double res = 0;
+
+switch (op) {
+case 1 -> {
+System.out.print("Fecha: ");
+res = vf.finanzasFiltradoAdministradorPorFecha(br.readLine());
+}
+case 2 -> {
+System.out.print("ID Evento: ");
+res = vf.finanzasFiltradoAdministradorPorEvento(br.readLine());
+}
+case 3 -> {
+System.out.print("Nombre organizador: ");
+res = vf.finanzasFiltradoAdministradorPorOrganizador(br.readLine().toLowerCase());
+}
+case 4 -> {
+System.out.print("Nombre organizador: ");
+res = vf.finanzasFiltradoOrganizadorPorGlobal(br.readLine().toLowerCase());
+}
+default -> System.out.println("Opción inválida.");
+}
+
+System.out.println("Resultado: " + res);
+}
+
+
+private static void editarSobrecargos(BufferedReader br, Administrador admin) throws Exception {
+
+System.out.println("Nuevo porcentaje musical: ");
+double m = Double.parseDouble(br.readLine());
+
+System.out.println("Nuevo porcentaje cultural: ");
+double c = Double.parseDouble(br.readLine());
+
+System.out.println("Nuevo porcentaje deportivo: ");
+double d = Double.parseDouble(br.readLine());
+
+System.out.println("Nuevo porcentaje religioso: ");
+double r = Double.parseDouble(br.readLine());
+
+admin.setSobrecargosPorTipo(admin, m, c, d, r);
+System.out.println("Sobrecargos actualizados.");
+}
+
+
+
+private static void editarParametros(BufferedReader br, Administrador admin) throws Exception {
+
+System.out.print("Peso cargo servicio (actual " + admin.getCargoServicio() + "): ");
+double cs = Double.parseDouble(br.readLine());
+
+System.out.print("Máximo tiquetes por transacción (actual " + admin.getMaxTiquetesTransaccion() + "): ");
+int max = Integer.parseInt(br.readLine());
+
+System.out.print("Costo fijo de emisión (actual " + admin.getCostoEmisionFijo() + "): ");
+double c = Double.parseDouble(br.readLine());
+
+// Directo a campos privados vía reflection simple:
+admin.cargoServicio = cs;
+admin.maxTiquetesTransaccion = max;
+admin.costoEmisionFijo = c;
+
+System.out.println("Parámetros actualizados.");
+}
+
+
+
+private static void verTransacciones() {
+
+System.out.println("\n==== TRANSACCIONES EXISTENTES ====");
+
+if (Administrador.getAdminIds().isEmpty()) {
+System.out.println("No hay transacciones.");
+return;
+}
+
+for (Map<String,Object> reg : finanzas.GestorFinanciero.listadoFinanciero) {
+System.out.println("- Fecha: " + reg.get("fecha") +
+              " | Monto: " + reg.get("montoTotal") +
+              " | Usuario: " + ((Usuario)reg.get("usuario")).getNombre());
+}
+}
 	
 }

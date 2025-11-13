@@ -418,7 +418,6 @@ public class Cliente extends Comprador {
 
 //  HELPERS INTERNOS
 
-
 	private static Administrador buscarAdministrador(List<Usuario> usuarios) {
 		for (Usuario u : usuarios)
 			if (u instanceof Administrador a) return a;

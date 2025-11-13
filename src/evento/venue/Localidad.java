@@ -15,18 +15,16 @@ public abstract class Localidad {
 	public Localidad(String idLocalidad, double precio, Evento eventoAsociado, String tipo, int capacidad) throws Exception{
 		
 		
-		if (precio < 0) {
-			throw new Exception("El precio no puede ser negativo");
-		}
-		
-		if(eventoAsociado == null) {
-			throw new Exception("Falla al ingresar el evento");
-		}
-		
-		if (capacidad > eventoAsociado.getTiquetesMax() || capacidad < 0) {
-			throw new Exception("La localidad no puede tener más cupo que el evento o ser un número negativo");
-		}
-		
+		/*
+		 * if (precio < 0) { throw new Exception("El precio no puede ser negativo"); }
+		 * 
+		 * if(eventoAsociado == null) { throw new
+		 * Exception("Falla al ingresar el evento"); }
+		 * 
+		 * if (capacidad > eventoAsociado.getTiquetesMax() || capacidad < 0) { throw new
+		 * Exception("La localidad no puede tener más cupo que el evento o ser un número negativo"
+		 * ); }
+		 */
 		this.idLocalidad = idLocalidad;
 		this.precio = precio;
 		this.eventoAsociado = eventoAsociado;

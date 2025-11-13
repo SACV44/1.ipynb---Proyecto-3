@@ -1,6 +1,8 @@
 /Persistencia/
+/consola/
+/evento/
+/finanzas/
+/reventa/
+/tests/
 /tiquete/
 /usuario/
-/consola/
-/tests/
-/evento/

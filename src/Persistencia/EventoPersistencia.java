@@ -34,7 +34,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 
 	        JSONObject jEvento = jEventos.getJSONObject(i);
 
-	        // ====== Organizador ======
+	        //Org
 	        JSONObject jOrg = jEvento.getJSONObject("organizador");
 	        LocalDate fechaOrg = null;
 
@@ -55,7 +55,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	            organizador.setIdentificacion(jOrg.getString("idOrganizador"));
 	        }
 
-	        // ====== Venue ======
+	        // Venue
 	        JSONObject jVenue = jEvento.getJSONObject("venue");
 
 	        List<String> restricciones = new ArrayList<>();
@@ -77,7 +77,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	            try { venue.cambiarEstadoAprobado(); } catch (Exception ignored) {}
 	        }
 
-	        // ====== Evento ======
+	        // Evento
 	        LocalDate fechaEvento = LocalDate.parse(jEvento.getString("fecha"));
 	        int horaEntera = jEvento.getInt("hora");
 	        LocalTime horaEvento = LocalTime.of(horaEntera, 0);
@@ -96,7 +96,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	            evento.setEstado(jEvento.getString("estado"));
 	        }
 
-	        // ====== LOCALIDADES ======
+	        // Localidades
 	        JSONArray jLocalidades = jEvento.optJSONArray("localidades");
 	        if (jLocalidades != null) {
 	            for (int j = 0; j < jLocalidades.length(); j++) {
@@ -105,9 +105,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	                String tipoLoc = jLoc.getString("tipo");
 	                Localidad localidad;
 
-	                // =============================
-	                // SWITCH CORREGIDO
-	                // =============================
+	                
 	                switch (tipoLoc.toUpperCase()) {
 
 	                    case "BASICA":
@@ -172,9 +170,7 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	                        throw new Exception("Tipo de localidad desconocido: " + tipoLoc);
 	                }
 
-	                // =============================
-	                // DESCUENTO (FUERA DEL SWITCH)
-	                // =============================
+	                
 	                if (jLoc.has("descuento")) {
 
 	                    JSONObject jDesc = jLoc.getJSONObject("descuento");
@@ -202,12 +198,10 @@ public class EventoPersistencia implements IPersistenciaEvento {
 	                    } catch (Exception ignored) {}
 	                }
 
-	                // Agregar localidad al evento
 	                evento.agregarLocalidad(localidad);
 	            }
 	        }
 
-	        // Agregar evento final a la lista
 	        eventos.add(evento);
 	    }
 	}

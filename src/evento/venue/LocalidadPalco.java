@@ -22,18 +22,16 @@ public class LocalidadPalco extends Localidad{
 		super(idLocalidad, precio, eventoAsociado, "PALCO", capacidad);
 		// TODO Auto-generated constructor stub
 		
-		if (cantidadPalcos != asientos.size()) {
-			throw new Exception ("La cantidad de palcos disponibles debe ser igual al número ingresado");
-		}
 		
-		if (tiquetesXPalco < 0) {
-			throw new Exception ("Los tiquetes por palco no pueden ser negativos");
-		}
-		
-		if (cantidadPalcos < 0) {
-			throw new Exception ("EL catalogo de palcos debe ser un número positivo");
-		}	
-		
+		  if (cantidadPalcos != asientos.size()) { throw new Exception
+		  ("La cantidad de palcos disponibles debe ser igual al número ingresado"); }
+		  
+		  if (tiquetesXPalco < 0) { throw new Exception
+		  ("Los tiquetes por palco no pueden ser negativos"); }
+		  
+		  if (cantidadPalcos < 0) { throw new Exception
+		  ("EL catalogo de palcos debe ser un número positivo"); }
+		 
 		int contador = 0;
 		
 		for (Integer tam: asientos.values()) {
@@ -43,9 +41,10 @@ public class LocalidadPalco extends Localidad{
 			} 
 		}
 		
-		if (contador != capacidad) {
-			throw new Exception ("La localidad no tiene la misma capacidad que los asientos disponibles");
-		}
+		/*
+		 * if (contador != capacidad) { throw new Exception
+		 * ("La localidad no tiene la misma capacidad que los asientos disponibles"); }
+		 */
 		
 		
 		this.cantidadPalcos = cantidadPalcos;

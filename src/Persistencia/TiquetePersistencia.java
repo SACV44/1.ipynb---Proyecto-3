@@ -26,7 +26,7 @@ import tiquete.TiqueteEntradaMultipleLugar;
 
 public class TiquetePersistencia implements IPersistenciaTiquete {
 
-    // Ajusta el nombre si tu archivo de eventos se llama distinto
+
     private static final String RUTA_EVENTOS = "eventos.json";
 
     @Override
@@ -46,7 +46,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
 
         JSONArray jTiquetes = new JSONArray(contenido);
 
-        // ================== CARGAR EVENTOS ==================
+        // Cargar ev
         List<Evento> eventos = new ArrayList<>();
         IPersistenciaEvento pEv = CentralPersistencia.getPersistenciaEvento(CentralPersistencia.JSON);
         pEv.cargar(RUTA_EVENTOS, eventos);
@@ -60,7 +60,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
         Map<String, Tiquete> indice = new HashMap<>();
         List<JSONObject> compuestosPendientes = new ArrayList<>();
 
-        // =============== PRIMERA PASADA: simples / numerados / deluxe ===============
+        
         for (int i = 0; i < jTiquetes.length(); i++) {
 
             JSONObject jT = jTiquetes.getJSONObject(i);
@@ -70,7 +70,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
 
             Tiquete t = null;
 
-            // --------- TiqueteSimple ---------
+            // TiqueteSimple
             if (tipo.equals("TiqueteSimple")) {
 
                 LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
@@ -84,7 +84,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 t = new TiqueteSimple(idT, precio, fecha, hora, ev, loc);
             }
 
-            // --------- TiqueteNumerado ---------
+            //TiqueteNumerado
             else if (tipo.equals("TiqueteNumerado")) {
 
                 LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
@@ -99,7 +99,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 t = new TiqueteNumerado(idT, precio, fecha, hora, ev, loc, asiento);
             }
 
-            // --------- TiqueteDeluxe ---------
+            // TiqueteDeluxe 
             else if (tipo.equals("TiqueteDeluxe")) {
 
                 LocalDate fecha = LocalDate.parse(jT.getString("fecha"));
@@ -129,7 +129,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 t = new TiqueteDeluxe(idT, precio, fecha, hora, ev, loc, beneficios, mercancia);
             }
 
-            // --------- Compuestos (se dejan para después) ---------
+            //Compuestos TODO
             else if (tipo.equals("TiqueteCompuesto") ||
                      tipo.equals("TiqueteEntradaMultipleEvento") ||
                      tipo.equals("TiqueteEntradaMultipleLugar")) {
@@ -154,7 +154,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
             }
         }
 
-        // =============== SEGUNDA PASADA: compuestos y múltiple ===============
+        // compuestos y múltiple
         for (JSONObject jT : compuestosPendientes) {
 
             String tipo = jT.getString("tipo");
@@ -174,12 +174,12 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
 
             Tiquete t;
 
-            // ----- TiqueteCompuesto -----
+            // TiqueteCompuesto
             if (tipo.equals("TiqueteCompuesto")) {
                 t = new TiqueteCompuesto(idT, precio, componentes);
             }
 
-            // ----- TiqueteEntradaMultipleEvento -----
+            // TiqueteEntradaMultipleEvento
             else if (tipo.equals("TiqueteEntradaMultipleEvento")) {
 
                 List<String> idEventos = new ArrayList<>();
@@ -193,7 +193,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 t = new TiqueteEntradaMultipleEvento(idT, precio, componentes, idEventos, cantidadEventos);
             }
 
-            // ----- TiqueteEntradaMultipleLugar -----
+            // TiqueteEntradaMultipleLugar
             else if (tipo.equals("TiqueteEntradaMultipleLugar")) {
 
                 String idLocalidad = jT.getString("idLocalidad");
@@ -236,7 +236,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
             jT.put("estado", t.getEstado().name());
             jT.put("tipo", t.getClass().getSimpleName());
 
-            // ------- Datos comunes de TiqueteSimple (y subclases) -------
+            // Datos 
             if (t instanceof TiqueteSimple ts) {
                 jT.put("fecha", ts.getFecha().toString());
                 jT.put("hora", ts.getHora().toString());
@@ -244,18 +244,18 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
                 jT.put("idLocalidad", ts.getLocalidadTiquete().getIdLocalidad());
             }
 
-            // ------- Numerado -------
+            //  Num 
             if (t instanceof TiqueteNumerado tn) {
                 jT.put("asiento", tn.getIdAsiento());
             }
 
-            // ------- Deluxe -------
+            // Deluxe
             if (t instanceof TiqueteDeluxe td) {
                 jT.put("beneficios", new JSONArray(td.getBeneficios()));
                 jT.put("mercancia", new JSONArray(td.getMercancia()));
             }
 
-            // ------- Compuestos (incluye múltiple) -------
+            // Compuetsos 
             if (t instanceof TiqueteCompuesto tc) {
                 JSONArray comp = new JSONArray();
                 for (TiqueteSimple sub : tc.getTiquetes()) {
@@ -282,7 +282,7 @@ public class TiquetePersistencia implements IPersistenciaTiquete {
         }
     }
 
-    // ===================== AUXILIARES =======================
+    // helpers
 
     private Localidad buscarLocalidad(Evento e, String idLocalidad) {
         if (e == null) return null;

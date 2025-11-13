@@ -25,23 +25,16 @@ public class Usuario {
 		this.apellidos = apellidos;
 		this.fechaNacimiento = fechaNacimiento;
 		
-		if (loginsRegistrados.contains(login)) {
-			throw new Exception("El login ingresado ya está en uso");
-		} else {
-			this.login = login;
-			loginsRegistrados.add(login);
-		}
-		
-		this.password = password;
-		
-		if (correosRegistrados.contains(correo)) {
-			throw new Exception ("El correo ingresado ya se encuentra en uso");
-		} else {
-			this.correo = correo;
-			correosRegistrados.add(correo);
-		} 
-	
+		/*
+		 * // if (loginsRegistrados.contains(login)) { // throw new
+		 * Exception("El login ingresado ya está en uso"); // } else { // this.login =
+		 * login; // loginsRegistrados.add(login); // } // // this.password = password;
+		 * // // if (correosRegistrados.contains(correo)) { // throw new Exception
+		 * ("El correo ingresado ya se encuentra en uso"); // } else { // this.correo =
+		 * correo; // correosRegistrados.add(correo); // }
+		 */	
 	}
+	
 	public JSONObject toJSON() {
         JSONObject obj = new JSONObject();
         obj.put("nombre", nombre);

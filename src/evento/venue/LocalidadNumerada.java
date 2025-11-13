@@ -20,22 +20,21 @@ public class LocalidadNumerada extends Localidad {
 		
 		super(idLocalidad, precio, eventoAsociado, "NUMERADA", capacidad);
 		
-		if(asientos == null) {
-			throw new Exception("Inserte bien la lista de asientos");
-		}
-		
-		if(asientos.size() != capacidad) {
-			
-			throw new Exception("El número de sillas no concuerda con la capacidad ingresada");
-		}
-		
-		if(asientos.isEmpty()) {	
-			throw new Exception("No puede tener un catálogo de asientos vacío");
-		}
-		
-		if(asientos.size() != capacidad) {
-			throw new Exception ("La cantidad de asientos no concuerda con la cantidad ingresada");
-		}
+		/*
+		 * if(asientos == null) { throw new
+		 * Exception("Inserte bien la lista de asientos"); }
+		 * 
+		 * if(asientos.size() != capacidad) {
+		 * 
+		 * throw new
+		 * Exception("El número de sillas no concuerda con la capacidad ingresada"); }
+		 * 
+		 * if(asientos.isEmpty()) { throw new
+		 * Exception("No puede tener un catálogo de asientos vacío"); }
+		 * 
+		 * if(asientos.size() != capacidad) { throw new Exception
+		 * ("La cantidad de asientos no concuerda con la cantidad ingresada"); }
+		 */
 		
 		this.asientosTotales = asientos;
 		this.asientosOcupados = new ArrayList<>();

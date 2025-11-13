@@ -207,4 +207,17 @@ public class Comprador extends Usuario {
 	        throw new Exception("No tienes permiso para eliminar esta oferta.");
 	    }
 	}
+	
+
+	private List<String> tiquetesIdsPersistidos = new ArrayList<>();
+
+	public void setTiquetesIdsPersistidos(List<String> ids) {
+	    this.tiquetesIdsPersistidos = ids;
+	}
+
+	public List<String> getTiquetesIdsPersistidos() {
+	    return tiquetesIdsPersistidos;
+	}
+
+	
 }

@@ -93,9 +93,15 @@ public class Cliente extends Comprador {
 		pUsu.cargar(R_USUARIOS, usuarios);
 		pEv.cargar(R_EVENTOS, eventos);
 		pTiq.cargar(R_TIQUETES, tiquetes);
+		reconstruirHistoricoTiquetes(usuarios, tiquetes);
 		
+		for (Tiquete t: tiquetes) {
+			System.out.println(t.getIdTiquete());
+			System.out.println(t.getPropietarioActual());
+		}
 		
 
+		
 		// Cargar listado financiero si existe
 		if (GestorFinancieroPersistencia.existeArchivo(R_FINANZAS)) {
 		    GestorFinancieroPersistencia.cargarEstadosFinancieros(R_FINANZAS);
@@ -458,5 +464,30 @@ public class Cliente extends Comprador {
 		}
 	}
 
+	private static void reconstruirHistoricoTiquetes(List<Usuario> usuarios, List<Tiquete> tiquetes) {
+
+	    // Mapa idTiquete -> Tiquete
+	    Map<String, Tiquete> mapaTiq = new HashMap<>();
+	    for (Tiquete t : tiquetes) {
+	        mapaTiq.put(t.getIdTiquete(), t);
+	    }
+
+	    for (Usuario u : usuarios) {
+	        if (u instanceof Comprador c) {
+	            List<String> ids = c.getTiquetesIdsPersistidos();
+	            if (ids == null) continue;
+
+	            for (String id : ids) {
+	                Tiquete t = mapaTiq.get(id);
+	                if (t != null) {
+	                    c.agregarTiquete(t);
+	                    t.setPropietarioActual(c);
+	                }
+	            }
+	        }
+	    }
+	}
+
+	
 }
 

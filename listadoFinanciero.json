@@ -1,1 +1,14 @@
-{"listadoFinanciero": []}
+{"listadoFinanciero": [{
+  "idTransaccion": "b3e6dacd-b392-4dc3-a5d2-8c3ce704f407",
+  "fecha": "2025-11-13",
+  "fechaHora": "2025-11-13T03:11:33.476792",
+  "idEvento": "E1",
+  "usuarioLogin": "cli",
+  "tipoPago": "SALDO",
+  "tiquetes": [
+    "94796010",
+    "27918136"
+  ],
+  "usuarioNombre": "Cliente",
+  "montoTotal": 364
+}]}

@@ -1,2 +1,24 @@
 [
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "94796010",
+    "propietarioLogin": "cli",
+    "idLocalidad": "BAS1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "27918136",
+    "propietarioLogin": "cli",
+    "idLocalidad": "BAS1"
+  }
 ]

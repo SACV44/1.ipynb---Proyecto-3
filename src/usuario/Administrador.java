@@ -401,12 +401,11 @@ System.out.print("ID Evento: ");
 res = vf.finanzasFiltradoAdministradorPorEvento(br.readLine());
 }
 case 3 -> {
-System.out.print("Nombre organizador: ");
+System.out.print("login del organizador: ");
 res = vf.finanzasFiltradoAdministradorPorOrganizador(br.readLine().toLowerCase());
 }
 case 4 -> {
-System.out.print("Nombre organizador: ");
-res = vf.finanzasFiltradoOrganizadorPorGlobal(br.readLine().toLowerCase());
+res = vf.finanzasTiquetera();
 }
 default -> System.out.println("Opción inválida.");
 }

@@ -18,105 +18,119 @@ import tiquete.Tiquete;
 public class VisualizadorFinanzas {
 	
 	
-	public double filtrador(String tipoFiltro,  String valorFiltro) {
-		
-		String tipo = tipoFiltro.toLowerCase();		
-		double resultado = 0;
-		
-		if(tipo.equals("fecha")) {                  // formato (yyyy-MM-dd)
-			resultado += finanzasFiltradoAdministradorPorFecha(valorFiltro);
-		}
-		if(tipo.equals("evento")) {              //id del evento
-			resultado += finanzasFiltradoAdministradorPorEvento(valorFiltro);
-		}
-		if(tipo.equals("organizador")) {              // nombre del organizador
-			resultado += finanzasFiltradoAdministradorPorOrganizador(valorFiltro);
-		}
-		if(tipo.equals("global")) {              
-			resultado += finanzasFiltradoOrganizadorPorGlobal(valorFiltro);  // nombre del organizador
-		}
-		return resultado;
+//	public double filtrador(String tipoFiltro,  String valorFiltro) {
+//		
+//		String tipo = tipoFiltro.toLowerCase();		
+//		double resultado = 0;
+//		
+//		if(tipo.equals("fecha")) {                  // formato (yyyy-MM-dd)
+//			resultado += finanzasFiltradoAdministradorPorFecha(valorFiltro);
+//		}
+//		if(tipo.equals("evento")) {              //id del evento
+//			resultado += finanzasFiltradoAdministradorPorEvento(valorFiltro);
+//		}
+//		if(tipo.equals("organizador")) {              // nombre del organizador
+//			resultado += finanzasFiltradoAdministradorPorOrganizador(valorFiltro);
+//		}
+//		if(tipo.equals("global")) {              
+//			resultado += finanzasFiltradoOrganizadorPorGlobal(valorFiltro);  // nombre del organizador
+//		}
+//		return resultado;
+//	}
+//	
+	
+	
+	public double finanzasFiltradoAdministradorPorFecha(String fechaValor) {
+
+	    LocalDate fechaFiltro = LocalDate.parse(fechaValor);
+	    double totalGananciaAdmin = 0;
+
+	    for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
+	        Object fechaObj = registro.get("fecha");
+	        if (fechaObj == null) continue;
+	        LocalDate fechaRegistro;
+	        try {
+	            fechaRegistro = LocalDate.parse(fechaObj.toString());
+	        } catch (Exception e) {
+	            continue; 
+	        }
+	        if (!fechaRegistro.equals(fechaFiltro)) continue;
+	        Object ganAdminObj = registro.get("Ganancias admin");
+	        if (ganAdminObj == null) continue; 
+	        totalGananciaAdmin += Double.parseDouble(ganAdminObj.toString());
+	    }
+
+	    return totalGananciaAdmin;
 	}
-	
-	
-	// ================ DE ADMIN ==================================
-	
-	@SuppressWarnings("unchecked")
-	public double finanzasFiltradoAdministradorPorFecha(String fechaValor){ 
-		LocalDate fecha = LocalDate.parse(fechaValor);
-		double gananciasTiquetera = 0;
-		for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
-		    LocalDate fechaDelRegistro = (LocalDate)registro.get("fecha");
 
-		    if (fecha.equals(fechaDelRegistro)) {
-	            double precioTotal = (double) registro.get("montoTotal");
-		         
-	            Object obj = registro.get("tiquetesComprados");
-	            List<? extends Tiquete> listaTiquetes = Collections.emptyList();                   //va a convertir la lista de object a list<..>
 
-	            if (obj instanceof List<?>) {
-	                List<?> lista = (List<?>) obj;
-	                if (!lista.isEmpty() && lista.get(0) instanceof Tiquete) {
-	                    listaTiquetes = (List<? extends Tiquete>) lista;                     //suppress warring para aca
-	                }
-	            }		         
-	            gananciasTiquetera += GestorFinanciero.calcularGananciaAdmin(precioTotal, listaTiquetes);        
-		    }
-		}
-		return gananciasTiquetera;
-    }
 
-	@SuppressWarnings("unchecked")
 
-	public double finanzasFiltradoAdministradorPorEvento(String eventoValor){ 
-		double gananciasTiquetera = 0;
+	public double finanzasFiltradoAdministradorPorEvento(String idEvento) {
+	    double gananciaAdmin = 0;
+	    for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
+
+	        Object evObj = registro.get("idEvento");
+	        if (evObj == null) continue;
+
+	        String idEvRegistro = evObj.toString();
+	        if (!idEvRegistro.equals(idEvento)) continue;
+
+	        Object gAdminObj = registro.get("Ganancias admin");
+	        if (gAdminObj == null) continue;  
+
+	        double gAdmin;
+	        if (gAdminObj instanceof Number n) {
+	            gAdmin = n.doubleValue();
+	        } else {
+	            continue;
+	        }
+	        gananciaAdmin += gAdmin;
+	    }
+	    return gananciaAdmin;
+	}
+
+
+	public double finanzasFiltradoAdministradorPorOrganizador(String loginOrganizador) {
+	    double gananciaAdmin = 0;
+	    for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
 	
-		for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
-		
-			Evento ev = (Evento)registro.get("evento");
-			String idEv = ev.getIdEvento();
+	        Object loginOrgObj = registro.get("Organizador login");
+	        if (loginOrgObj == null) continue;
+	        String loginOrg = loginOrgObj.toString().toLowerCase();
+	        if (!loginOrg.equals(loginOrganizador.toLowerCase())) continue;
+	        Object gAdminObj = registro.get("Ganancias admin");
+	        if (gAdminObj == null) continue;
+
+	        double gAdmin;
+	        if (gAdminObj instanceof Number n) {
+	            gAdmin = n.doubleValue();
+	        } else {
+	            continue;
+	        }
+	        gananciaAdmin += gAdmin;
+	    }
+	    return gananciaAdmin;
+	}
+	public double finanzasTiquetera() {
+	    double totalGananciasAdmin = 0;
 	    
-			if (eventoValor.equals(idEv)) {
-				double precioTotal = (double) registro.get("montoTotal");
-	         
-				Object obj = registro.get("tiquetesComprados");
-				List<? extends Tiquete> listaTiquetes = Collections.emptyList();                   //va a convertir la lista de object a list<..>
+	    for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
+	        Object gAdminObj = registro.get("Ganancias admin");
+	        if (gAdminObj == null) continue;
+	        double gAdmin;
 
-				if (obj instanceof List<?>) {
-					List<?> lista = (List<?>) obj;
-					if (!lista.isEmpty() && lista.get(0) instanceof Tiquete) {
-						listaTiquetes = (List<? extends Tiquete>) lista;                     //suppress warring para aca
-					}
-				}		         
-				gananciasTiquetera += GestorFinanciero.calcularGananciaAdmin(precioTotal, listaTiquetes);        
-			}
-		}
-	
-		return gananciasTiquetera;
+	        if (gAdminObj instanceof Number n) {
+	            gAdmin = n.doubleValue();
+	        } else {
+	            continue;
+	        }
+	        totalGananciasAdmin += gAdmin;
+	    }
+	    return totalGananciasAdmin;
 	}
 
-	@SuppressWarnings("unchecked")
-	public double finanzasFiltradoAdministradorPorOrganizador(String organizadorValor){ 
-		double gananciasTiquetera = 0;
-		for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
-			Evento ev = (Evento)registro.get("evento");
-			String OrganizadorRegistro = ev.getOrganizadorAsignado().getNombre().toLowerCase();
-		    if (organizadorValor.equals(OrganizadorRegistro)) {
-	            double precioTotal = (double) registro.get("montoTotal");
-		         
-	            Object obj = registro.get("tiquetesComprados");
-	            List<? extends Tiquete> listaTiquetes = Collections.emptyList();                   //va a convertir la lista de object a list<..>
-	            if (obj instanceof List<?>) {
-	                List<?> lista = (List<?>) obj;
-	                if (!lista.isEmpty() && lista.get(0) instanceof Tiquete) {
-	                    listaTiquetes = (List<? extends Tiquete>) lista;                     //suppress warring para aca
-	                }
-	            }		         
-	            gananciasTiquetera += GestorFinanciero.calcularGananciaAdmin(precioTotal, listaTiquetes);        
-		    }
-		}
-		return gananciasTiquetera;
-    }
+
 	
 
 	// ================ DE ORGANIZADOR ==================================

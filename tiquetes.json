@@ -120,7 +120,6 @@
     "idEvento": "E1",
     "asiento": "A1",
     "idTiquete": "N4311676",
-    "propietarioLogin": "cli",
     "idLocalidad": "NUM1"
   },
   {
@@ -132,7 +131,17 @@
     "idEvento": "E1",
     "asiento": "A2",
     "idTiquete": "N5337731",
-    "propietarioLogin": "cli",
     "idLocalidad": "NUM1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "TRANSFERIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "20588107",
+    "propietarioLogin": "org1",
+    "idLocalidad": "BAS1"
   }
 ]

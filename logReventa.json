@@ -1,0 +1,25 @@
+[
+  {
+    "contraofertas": [],
+    "precio": 111,
+    "vendedorLogin": "cli",
+    "fechaCreacion": "2025-11-13T23:46:20.886925400",
+    "idOferta": "f85967d9-9baa-492f-9771-9c01c082a435",
+    "idTiquete": "32596026",
+    "activa": true
+  },
+  {
+    "precio": 577,
+    "idOferta": "91b1660a-5c43-4384-83f0-9574c382088a",
+    "idTiquete": "32596026",
+    "activa": true,
+    "vendedorLogin": "cli"
+  },
+  {
+    "precio": 22,
+    "idOferta": "e2fcc789-8d22-4361-adda-04118fe21380",
+    "idTiquete": "20588107",
+    "activa": true,
+    "vendedorLogin": "cli"
+  }
+]

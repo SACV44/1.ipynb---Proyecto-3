@@ -55,6 +55,8 @@ public class Compra extends Transaccion {
 	    for (Tiquete t : emitidos) {
 	    		comprador.agregarTiquete(t);
 	    	}
+	    double gananciaAdmin = finanzas.GestorFinanciero.calcularGananciaAdmin(total, emitidos);
+	    double gananciaOrg = finanzas.GestorFinanciero.calcularGananciaOrganizador(total, emitidos);
 	    
 	    Map<String, Object> registro = new HashMap<>();    //Nuevo para finanzas
 	    registro.put("idTransaccion", tx.getId());
@@ -65,6 +67,10 @@ public class Compra extends Transaccion {
 	    registro.put("usuario", tx.getUsuario());
 	    registro.put("tiquetesComprados", tx.getTiquetesComprados());
 	    registro.put("evento", evento);
+	    registro.put("Organizador login", evento.getOrganizadorAsignado().getLogin());
+	    registro.put("Ganancias admin", gananciaAdmin);
+	    registro.put("Ganancias org", gananciaOrg);
+
 
 	    finanzas.GestorFinanciero.registrarTransaccion(registro);
 	    

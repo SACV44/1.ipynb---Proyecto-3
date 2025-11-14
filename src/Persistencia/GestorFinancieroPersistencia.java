@@ -25,7 +25,6 @@ public class GestorFinancieroPersistencia {
 
  
     public static void guardarEstadosFinancieros(String archivo) throws IOException {
-        JSONObject raiz = new JSONObject();
         JSONArray arr = new JSONArray();
 
         for (Map<String, Object> registro : GestorFinanciero.listadoFinanciero) {
@@ -74,35 +73,26 @@ public class GestorFinancieroPersistencia {
             arr.put(jReg);
         }
 
-        raiz.put(LISTADO, arr);
-
         try (PrintWriter pw = new PrintWriter(archivo)) {
-            raiz.write(pw, 2, 0);
+            arr.write(pw, 2, 0);
         }
     }
 
 
     public static void cargarEstadosFinancieros(String archivo) throws IOException {
         File f = new File(archivo);
-        if (!f.exists()) {
-            return;
-        }
+        if (!f.exists()) return;
 
         String jsonCompleto = new String(Files.readAllBytes(f.toPath()));
-        if (jsonCompleto.isBlank()) {
-            return;
-        }
+        if (jsonCompleto.isBlank()) return;
 
-        JSONObject raiz = new JSONObject(jsonCompleto);
-        JSONArray arr = raiz.optJSONArray(LISTADO);
-        if (arr == null) return;
+        JSONArray arr = new JSONArray(jsonCompleto);
 
         GestorFinanciero.listadoFinanciero = new ArrayList<>();
 
         for (int i = 0; i < arr.length(); i++) {
             JSONObject jTransaccion = arr.getJSONObject(i);
-            Map<String, Object> mapa = jTransaccion.toMap();  // todo plano
-            GestorFinanciero.listadoFinanciero.add(mapa);
+            GestorFinanciero.listadoFinanciero.add(jTransaccion.toMap());
         }
 
         System.out.println("[GestorFinancieroPersistencia] Se cargaron "

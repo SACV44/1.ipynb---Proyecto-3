@@ -372,23 +372,33 @@ private static void verFinanzasOrganizador(BufferedReader br,
 	System.out.println("\n====== MIS FINANZAS (ORGANIZADOR) ======");
 	System.out.println("1. Ganancia GLOBAL");
 	System.out.println("2. Ganancia por CONCIERTO");
-	System.out.println("3. Volver");
+	System.out.println("3. Ganancia por CONCIERTO Y LOCALIDAD");
+	System.out.println("4. Volver");
 	System.out.print("Opción: ");
 	
 	int op = Integer.parseInt(br.readLine());
 	
 	switch (op) {
 	case 1 -> {
-	double g = vf.finanzasFiltradoOrganizadorPorGlobal(org.getNombre().toLowerCase());
-	System.out.println("Ganancia total: " + g);
+	double g = vf.finanzasFiltradoOrganizadorPorGlobal(org.getLogin());
+	System.out.println("Ganancia global:  " + g);
 	}
 	case 2 -> {
 	System.out.print("ID del evento: ");
 	String idEv = br.readLine();
-	double g = vf.finanzasFiltradoOrganizadorPorConcierto(idEv, org.getNombre().toLowerCase());
+	double g = vf.finanzasFiltradoOrganizadorPorConcierto(idEv, org.getLogin());
 	System.out.println("Ganancia para " + idEv + ": " + g);
 	}
-	case 3 -> volver = true;
+	
+	case 3 -> {
+        System.out.print("ID del evento: ");
+        String idEv = br.readLine();
+        System.out.print("ID de la localidad: ");
+        String idLoc = br.readLine();
+        double g = vf.finanzasFiltradoOrganizadorPorConciertoYLocalidad(idEv, idLoc, org.getLogin());
+        System.out.println("Ganancia para el evento " + idEv + " en la localidad " + idLoc +  ": " + g); 
+        }
+	case 4 -> volver = true;
 	default -> System.out.println("Opción inválida.");
 	}
 	}

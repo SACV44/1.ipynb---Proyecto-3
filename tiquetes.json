@@ -7,7 +7,6 @@
     "hora": "20:00",
     "idEvento": "E1",
     "idTiquete": "94796010",
-    "propietarioLogin": "cli",
     "idLocalidad": "BAS1"
   },
   {
@@ -18,7 +17,122 @@
     "hora": "20:00",
     "idEvento": "E1",
     "idTiquete": "27918136",
-    "propietarioLogin": "cli",
     "idLocalidad": "BAS1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "09932505",
+    "idLocalidad": "BAS1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "80795754",
+    "idLocalidad": "BAS1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 600,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "55968183",
+    "idLocalidad": "PAL1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 600,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "94813636",
+    "idLocalidad": "PAL1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 600,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "78787866",
+    "idLocalidad": "PAL1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 600,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "13462663",
+    "idLocalidad": "PAL1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 250,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteNumerado",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "asiento": "A1",
+    "idTiquete": "N2760767",
+    "idLocalidad": "NUM1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 120,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteSimple",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "idTiquete": "40025761",
+    "idLocalidad": "BAS1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 250,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteNumerado",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "asiento": "A2",
+    "idTiquete": "N7230082",
+    "idLocalidad": "NUM1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 250,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteNumerado",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "asiento": "A1",
+    "idTiquete": "N4311676",
+    "propietarioLogin": "cli",
+    "idLocalidad": "NUM1"
+  },
+  {
+    "fecha": "2025-12-01",
+    "precio": 250,
+    "estado": "EMITIDO",
+    "tipo": "TiqueteNumerado",
+    "hora": "20:00",
+    "idEvento": "E1",
+    "asiento": "A2",
+    "idTiquete": "N5337731",
+    "propietarioLogin": "cli",
+    "idLocalidad": "NUM1"
   }
 ]

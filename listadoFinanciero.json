@@ -1,14 +1,114 @@
-{"listadoFinanciero": [{
-  "idTransaccion": "b3e6dacd-b392-4dc3-a5d2-8c3ce704f407",
-  "fecha": "2025-11-13",
-  "fechaHora": "2025-11-13T03:11:33.476792",
-  "idEvento": "E1",
-  "usuarioLogin": "cli",
-  "tipoPago": "SALDO",
-  "tiquetes": [
-    "94796010",
-    "27918136"
-  ],
-  "usuarioNombre": "Cliente",
-  "montoTotal": 364
-}]}
+[
+  {
+    "idTransaccion": "b3e6dacd-b392-4dc3-a5d2-8c3ce704f407",
+    "fecha": "2025-11-13",
+    "fechaHora": "2025-11-13T03:11:33.476792",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "tipoPago": "SALDO",
+    "tiquetes": [
+      "94796010",
+      "27918136"
+    ],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 364
+  },
+  {
+    "idTransaccion": "2dbfa16f-30ba-49c8-81b3-47daf83f32ec",
+    "fecha": "2025-11-13",
+    "fechaHora": "2025-11-13T17:27:52.327786",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "tipoPago": "SALDO",
+    "tiquetes": [
+      "09932505",
+      "80795754"
+    ],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 364
+  },
+  {
+    "idTransaccion": "53c36d04-012b-4e0d-be54-1b418d205c0f",
+    "fecha": "2025-11-13",
+    "fechaHora": "2025-11-13T17:59:50.749720200",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "tipoPago": "SALDO",
+    "tiquetes": [
+      "55968183",
+      "94813636",
+      "78787866",
+      "13462663"
+    ],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 2840
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "65b4be33-5b45-45ad-93f1-1200f1336f59",
+    "fecha": "2025-11-13",
+    "fechaHora": "2025-11-13T18:23:24.530260900",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "tipoPago": "SALDO",
+    "tiquetes": ["N2760767"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 325
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "288eb151-75cc-4c26-9c40-99754da951da",
+    "fecha": "2025-11-13",
+    "Ganancias admin": 62,
+    "fechaHora": "2025-11-13T20:23:08.590873400",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "Ganancias org": 120,
+    "tipoPago": "SALDO",
+    "tiquetes": ["40025761"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 182
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "637c652f-ced4-4c5b-8e45-46cfab6e488d",
+    "fecha": "2025-11-13",
+    "Ganancias admin": 75,
+    "fechaHora": "2025-11-13T20:23:20.160348900",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "Ganancias org": 250,
+    "tipoPago": "SALDO",
+    "tiquetes": ["N7230082"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 325
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "bfc5e698-f84d-49fe-8b95-a2587e8cdb58",
+    "fecha": "2025-11-13",
+    "Ganancias admin": 75,
+    "fechaHora": "2025-11-13T20:52:55.668329900",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "Ganancias org": 250,
+    "tipoPago": "SALDO",
+    "tiquetes": ["N4311676"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 325
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "dfbe5ce6-1a27-4844-8739-66815e05c7ce",
+    "fecha": "2025-11-13",
+    "Ganancias admin": 75,
+    "fechaHora": "2025-11-13T20:53:27.536919500",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "Ganancias org": 250,
+    "tipoPago": "SALDO",
+    "tiquetes": ["N5337731"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 325
+  }
+]

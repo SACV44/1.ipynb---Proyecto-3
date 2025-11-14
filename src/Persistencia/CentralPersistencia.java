@@ -37,4 +37,8 @@ public class CentralPersistencia {
             throw new IOException("Tipo de archivo no soportado para gestor financiero: " + tipoArchivo);
         }
     }
+    public static IPersistenciaLogReventa getPersistenciaLogReventa(String tipoArchivo) throws IOException {
+        if (JSON.equals(tipoArchivo)) return new LogReventaPersistencia();
+        throw new IOException("Tipo no soportado para LogReventa");
+    }
 }

@@ -18,6 +18,7 @@ import Persistencia.CentralPersistencia;
 import Persistencia.EventoPersistencia;
 import Persistencia.GestorFinancieroPersistencia;
 import Persistencia.IPersistenciaEvento;
+import Persistencia.IPersistenciaLogReventa;
 import Persistencia.IPersistenciaTiquete;
 import Persistencia.IPersistenciaUsuario;
 import Persistencia.TiquetePersistencia;
@@ -77,23 +78,30 @@ public class Cliente extends Comprador {
 		final String R_EVENTOS   = "eventos.json";
 		final String R_TIQUETES  = "tiquetes.json";
 		final String R_FINANZAS  = "listadoFinanciero.json";
+		final String R_LOG_REVENTA = "logReventa.json";
 
 		
 		// Listas en memoria
 		List<Usuario> usuarios = new ArrayList<>();
 		List<Evento> eventos   = new ArrayList<>();
 		List<Tiquete> tiquetes = new ArrayList<>();
+		ArrayList<Map<String,Object>> registroLog = new ArrayList<>();
+
 		
 		// Persistencias
 		IPersistenciaUsuario pUsu   = CentralPersistencia.getPersistenciaUsuario(CentralPersistencia.JSON);
 		IPersistenciaEvento  pEv    = CentralPersistencia.getPersistenciaEvento(CentralPersistencia.JSON);
 		IPersistenciaTiquete pTiq   = CentralPersistencia.getPersistenciaTiquete(CentralPersistencia.JSON);
+		IPersistenciaLogReventa pLog = CentralPersistencia.getPersistenciaLogReventa(CentralPersistencia.JSON);
+
 		
 		// Carga inicial
 		pUsu.cargar(R_USUARIOS, usuarios);
 		pEv.cargar(R_EVENTOS, eventos);
 		pTiq.cargar(R_TIQUETES, tiquetes);
 		reconstruirHistoricoTiquetes(usuarios, tiquetes);
+		pLog.cargar(R_LOG_REVENTA, registroLog);
+		System.out.println("Se cargaron " + registroLog.size() + " ofertas desde el JSON");
 		
 		for (Tiquete t: tiquetes) {
 			System.out.println(t.getIdTiquete());
@@ -136,6 +144,7 @@ public class Cliente extends Comprador {
 		System.out.println("6. Transferir tiquete");
 		System.out.println("7. Solicitar reembolso");
 		System.out.println("8. Guardar y salir");
+		System.out.println("9. Marketplace");
 		System.out.print("Opción: ");
 		
 		int op;
@@ -159,11 +168,197 @@ public class Cliente extends Comprador {
 			    GestorFinancieroPersistencia.guardarEstadosFinancieros(R_FINANZAS);
 			    salir = true;
 			}
+			case 9 -> accederMarketplace(br, cliente, tiquetes, pLog, R_LOG_REVENTA, registroLog);
 			default -> System.out.println("Opción inválida.");
 		}
 		}
 		
 		System.out.println("Hasta luego.");
+	}
+
+	
+	//marketplacee
+	private static void accederMarketplace(BufferedReader br, Cliente cliente, List<Tiquete> tiquetes,
+			IPersistenciaLogReventa pLog,
+	        String rutaLog,
+	        List<Map<String,Object>> registroLog) throws Exception {
+
+	    boolean volver = false;
+
+	    while (!volver) {
+	        System.out.println("\n===== MARKETPLACE =====");
+	        System.out.println("1. Ver ofertas disponibles");
+	        System.out.println("2. Publicar una oferta");
+	        System.out.println("3. Volver");
+	        System.out.print("Opción: ");
+
+	        int op = Integer.parseInt(br.readLine());
+
+	        switch (op) {
+	            case 1 -> Cliente.verOfertasMarketplace(registroLog);
+	            case 2 -> publicarOfertaMarketplace(br, cliente,pLog, rutaLog, tiquetes, registroLog);
+	            case 3 -> volver = true;
+	            default -> System.out.println("Opción inválida.");
+	        }
+	    }
+	}
+	
+//	private static void publicarOfertaMarketplace(
+//	        BufferedReader br, 
+//	        Cliente cliente,
+//	        IPersistenciaLogReventa pLog,
+//	        String rutaLog,
+//	        List<Tiquete> tiquetes
+//	) throws Exception {
+//
+//	    // buscar tiquetes del cliente
+//	    List<Tiquete> propios = new ArrayList<>();
+//	    for (Tiquete t : tiquetes) {
+//	        if (t.getPropietarioActual() == cliente) {
+//	            propios.add(t);
+//	        }
+//	    }
+//
+//	    if (propios.isEmpty()) {
+//	        System.out.println("No tienes tiquetes para ofertar.");
+//	        return;
+//	    }
+//
+//	    System.out.println("\n==== MIS TIQUETES ====");
+//	    for (int i = 0; i < propios.size(); i++) {
+//	        Tiquete t = propios.get(i);
+//	        System.out.printf("%d) %s | %s | %.2f%n",
+//	            i+1, t.getIdTiquete(), t.getEstado(), t.getPrecio());
+//	    }
+//
+//	    System.out.print("Seleccione número de tiquete: ");
+//	    int idx = Integer.parseInt(br.readLine()) - 1;
+//
+//	    if (idx < 0 || idx >= propios.size()) {
+//	        System.out.println("Índice inválido.");
+//	        return;
+//	    }
+//
+//	    Tiquete tSel = propios.get(idx);
+//
+//	    System.out.print("Precio de oferta: ");
+//	    double precio = Double.parseDouble(br.readLine());
+//
+//	    Oferta oferta = new Oferta(tSel, cliente, precio);
+//	    oferta.registrarOferta(oferta); // registra en LogReventa
+//
+//	    System.out.println("Ofertas en registro:");
+//	    for (Map<String,Object> o : LogReventa.getRegistro()) {
+//	        System.out.println(o.get("idOferta") + " | " + o.get("tiquete") + " | " + o.get("precio") + " | " + o.get("activa"));
+//	    }
+//	    System.out.println("Intentando guardar log...");
+//	    pLog.salvar(rutaLog, LogReventa.getRegistro());
+//	    System.out.println("Log guardado exitosamente.");
+//	    
+//	    System.out.println("\n✔ Oferta registrada.");
+//	}
+//
+
+	   
+	public static void verOfertasMarketplace(List<Map<String,Object>> registroLog) {
+
+	    System.out.println("===== OFERTAS DISPONIBLES =====");
+
+	    boolean hay = false;
+
+	    for (Map<String,Object> oferta : registroLog) {
+
+	        Boolean activa = (Boolean) oferta.get("activa");
+	        if (activa != null && activa.booleanValue() == true) {
+
+	            hay = true;
+
+	            Object precioObj = oferta.get("precio");
+	            double precio = (precioObj instanceof Number) ? ((Number) precioObj).doubleValue() : 0.0;
+
+	            System.out.printf(
+	                "Oferta %s | Tiquete %s | Precio %.2f | Vendedor %s\n",
+	                oferta.get("idOferta"),
+	                oferta.get("idTiquete"),
+	                precio,
+	                oferta.get("vendedorLogin")
+	            );
+	        }
+	    }
+
+	    if (!hay) {
+	        System.out.println("No hay ofertas activas disponibles.");
+	    }
+	}
+
+
+	private static void publicarOfertaMarketplace(BufferedReader br, Cliente cliente,IPersistenciaLogReventa pLog,
+	        String rutaLog,List<Tiquete> tiquetes, List<Map<String,Object>>registroLog) throws Exception {
+
+	    List<Tiquete> propios = new ArrayList<>();
+	    for (Tiquete t : tiquetes) {
+	        if (t.getPropietarioActual() == cliente) {
+	            propios.add(t);
+	        }
+	    }
+
+	    if (propios.isEmpty()) {
+	        System.out.println("No tienes tiquetes para ofertar.");
+	        return;
+	    }
+
+	    System.out.println("\n==== MIS TIQUETES ====");
+	    for (int i = 0; i < propios.size(); i++) {
+	        Tiquete t = propios.get(i);
+	        System.out.printf("%d) %s | %s | %.2f%n",
+	            i+1, t.getIdTiquete(), t.getEstado(), t.getPrecio());
+	    }
+
+	    System.out.print("Seleccione número de tiquete: ");
+	    int idx = Integer.parseInt(br.readLine()) - 1;
+
+	    if (idx < 0 || idx >= propios.size()) {
+	        System.out.println("Índice inválido.");
+	        return;
+	    }
+
+	    Tiquete tSel = propios.get(idx);
+
+	    System.out.print("Precio de oferta: ");
+	    double precio = Double.parseDouble(br.readLine());
+
+	    if (tSel == null || tSel.getIdTiquete() == null) {
+	        System.out.println("Error: el tiquete seleccionado no es válido.");
+	        return;
+	    }
+
+	    Oferta oferta = new Oferta(tSel, cliente, precio);
+	    oferta.registrarEnLog((ArrayList<Map<String,Object>>) registroLog);
+
+	    ArrayList<Map<String, Object>> registro = LogReventa.getRegistro();
+	    boolean existe = false;
+	    for (Map<String,Object> r : registro) {
+	        if (tSel.getIdTiquete().equals(r.get("idTiquete")) && Boolean.TRUE.equals(r.get("activa"))) {
+	            existe = true;
+	            break;
+	        }
+	    }
+
+	    if (!existe) {
+	        Map<String,Object> mapa = new HashMap<>();
+	        mapa.put("idOferta", oferta.getIdOferta());
+	        mapa.put("idTiquete", tSel.getIdTiquete());
+	        mapa.put("precio", precio);
+	        mapa.put("vendedorLogin", cliente.getLogin());
+	        mapa.put("activa", true);
+	        registro.add(mapa);
+	    }
+
+	    //System.out.println("Intentando guardar log...");
+	    pLog.salvar(rutaLog, (ArrayList<Map<String,Object>>) registroLog);
+	   // System.out.println("Log guardado exitosamente.");
+
+	    System.out.println("Oferta registrada.");
 	}
 
 

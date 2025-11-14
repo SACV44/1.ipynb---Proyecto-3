@@ -9,7 +9,7 @@
     "fechaNacimiento": "1990-01-01",
     "correo": "admin@mail.com",
     "cargoServicio": 0.1,
-    "adminId": "AD5114956",
+    "adminId": "AD4572086",
     "login": "admin",
     "nombre": "Admin"
   },
@@ -28,11 +28,14 @@
   {
     "apellidos": "Prueba",
     "password": "123",
-    "saldoVirtual": 99404,
+    "saldoVirtual": 99222,
     "tipo": "Cliente",
     "fechaNacimiento": "2000-02-02",
     "correo": "cli@mail.com",
-    "tiquetesIds": ["20588107"],
+    "tiquetesIds": [
+      "20588107",
+      "32596026"
+    ],
     "login": "cli",
     "nombre": "Cliente"
   }

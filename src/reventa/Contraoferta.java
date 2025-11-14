@@ -4,6 +4,7 @@ import usuario.comprador.Cliente;
 import usuario.comprador.Comprador;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -27,24 +28,23 @@ public class Contraoferta {
 	}
 	
 	public void publicarUnaContraoferta() {
-	    Map<String, Object> mapaContraoferta = new HashMap<>();
-	    mapaContraoferta.put("id contraoferta", this.idContraoferta);
-	    mapaContraoferta.put("comprador", this.comprador);
-	    mapaContraoferta.put("precio contraofertado", this.precioContraoferta);
-	    mapaContraoferta.put("aceptacion", 0); // 0 = no visto, 1 = aceptado, 2 = rechazado
+
+	    Map<String, Object> mapa = new HashMap<>();
+	    mapa.put("idContraoferta", this.idContraoferta);
+	    mapa.put("compradorLogin", this.comprador.getLogin());
+	    mapa.put("precioContraofertado", this.precioContraoferta);
+	    mapa.put("aceptacion", 0);
 
 	    for (Map<String, Object> r : LogReventa.getRegistro()) {
-	        if (r.get("id oferta").equals(this.idOferta)) {
-	            Object obj = r.get("contraofertas");
-	            if (obj instanceof java.util.List<?>) {
-	                @SuppressWarnings("unchecked")
-	                java.util.List<Map<String, Object>> listaContraofertas =
-	                        (java.util.List<Map<String, Object>>) obj;
-	                listaContraofertas.add(mapaContraoferta);
-	            }
+	        if (r.get("idOferta").equals(this.idOferta)) {
+	            @SuppressWarnings("unchecked")
+				List<Map<String,Object>> lista =
+	                (List<Map<String,Object>>) r.get("contraofertas");
+	            lista.add(mapa);
 	        }
 	    }
 	}
+
 	
 	private String getIdContraoferta() {
 		return idContraoferta;

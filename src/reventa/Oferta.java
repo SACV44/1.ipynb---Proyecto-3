@@ -1,6 +1,9 @@
 package reventa;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 import tiquete.Tiquete;
@@ -26,6 +29,16 @@ public class Oferta {
 	
 	public void registrarOferta(Oferta oferta) {
 		LogReventa.registrarTiqueteEnLog(oferta);
+	}
+	public void registrarEnLog(ArrayList<Map<String,Object>> registroLog) {
+	    Map<String,Object> mapa = new HashMap<>();
+	    mapa.put("idOferta", this.getIdOferta());
+	    mapa.put("idTiquete", this.getTiquete().getIdTiquete());
+	    mapa.put("precio", this.getPrecio());
+	    mapa.put("vendedorLogin", this.getVendedor().getLogin());
+	    mapa.put("activa", true);
+
+	    registroLog.add(mapa);  
 	}
 	
 

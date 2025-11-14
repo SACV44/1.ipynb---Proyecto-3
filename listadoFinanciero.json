@@ -124,5 +124,19 @@
     "tiquetes": ["20588107"],
     "usuarioNombre": "Cliente",
     "montoTotal": 182
+  },
+  {
+    "Organizador login": "org1",
+    "idTransaccion": "c120b5cd-16d8-42a1-86ba-47ceb39b9880",
+    "fecha": "2025-11-13",
+    "Ganancias admin": 62,
+    "fechaHora": "2025-11-13T22:49:45.082435600",
+    "idEvento": "E1",
+    "usuarioLogin": "cli",
+    "Ganancias org": 120,
+    "tipoPago": "SALDO",
+    "tiquetes": ["32596026"],
+    "usuarioNombre": "Cliente",
+    "montoTotal": 182
   }
 ]

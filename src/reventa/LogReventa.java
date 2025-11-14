@@ -11,18 +11,20 @@ public class LogReventa {
 	private static ArrayList<Map<String, Object>> registro = new ArrayList<>();   //solo Admin puede ingresar a ver (restriccion en consola(?)
 
 	public static void registrarTiqueteEnLog(Oferta oferta) {
-		Map<String, Object> mapaOferta = new HashMap<>();
-		ArrayList<Map<String, Object>> listaDeContraofertas = new ArrayList<>();
-		mapaOferta.put("id oferta", oferta.getIdOferta());
-		mapaOferta.put("vendedor", oferta.getVendedor());
-		mapaOferta.put("tiquete", oferta.getTiquete());
-		mapaOferta.put("precio", oferta.getPrecio()); 
-		mapaOferta.put("activo", true); 
 
-		mapaOferta.put("contraofertas", listaDeContraofertas);
+	    Map<String, Object> mapa = new HashMap<>();
 
-		registro.add(mapaOferta);
+	    mapa.put("idOferta", oferta.getIdOferta());
+	    mapa.put("idTiquete", oferta.getTiquete().getIdTiquete());
+	    mapa.put("vendedorLogin", oferta.getVendedor().getLogin());
+	    mapa.put("precio", oferta.getPrecio());
+	    mapa.put("fechaCreacion", oferta.getFechaCreacion().toString());
+	    mapa.put("contraofertas", new ArrayList<Map<String,Object>>());
+	    mapa.put("activa", true);
+
+	    registro.add(mapa);
 	}
+
 		
 	public static Map<String, Object> getOfertaPorIdEnLog(String idOferta) {
 	    for (Map<String, Object> r : registro) {
@@ -41,7 +43,7 @@ public class LogReventa {
 	public static void desactivarOfertaEnLog(String idOferta) {   //borrra la oferta pero sigue existiendo en log, o sea solo se desactiva
 		for (Map<String, Object> r : registro) {
 	        if (r.get("id oferta").equals(idOferta)) {
-	            r.put("activo", false); 
+	            r.put("activa", false); 
 	        }
 	}
 }
